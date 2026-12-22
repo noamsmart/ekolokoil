@@ -1,0 +1,30 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -1229,9 +1229,16 @@
+   if (lv < ORIGIN_LEVELS.length) return ORIGIN_LEVELS[lv];
+   return ORIGIN_LEVELS[ORIGIN_LEVELS.length - 1] + (lv - (ORIGIN_LEVELS.length - 1)) * ORIGIN_LAST_LEVEL_POINTS;
+ }
++function originLevelTarget(p) {
++  const lv = Math.max(1, (p && p.level | 0) || 1);
++  return Math.max(1, originLevelPoints(lv + 1) - originLevelPoints(lv));
++}
++// Faster first ten levels, with the discount tapering to the original curve.
++// Each entry is the XP needed to advance from that level, not cumulative XP.
++const BEGINNER_LEVEL_TARGETS = [0, 600, 800, 1000, 1350, 1850, 2400, 3100, 3900, 4900, 6200];
+ function levelTarget(p) {
+   const lv = Math.max(1, (p && p.level | 0) || 1);
+-  return Math.max(1, originLevelPoints(lv + 1) - originLevelPoints(lv));
++  return lv < BEGINNER_LEVEL_TARGETS.length ? BEGINNER_LEVEL_TARGETS[lv] : originLevelTarget(p);
+ }
+ 
+ function activityQuestXp(quest) {
+@@ -1257,7 +1264,8 @@
+     minutes += 0.55 * questions;
+     challenge += 0.12;
+   }
+-  const threshold = levelTarget({ level });
++  // Keep earned quest XP unchanged; otherwise cheaper early levels also pay less.
++  const threshold = originLevelTarget({ level });
+   const scale = 0.128 + 0.004 * Math.min(24, level - 1);
+   const points = threshold * scale * (1 + 0.45 * Math.sqrt(minutes)) * challenge;
+   return Math.max(5, 5 * Math.round(Math.min(threshold * 0.8, points) / 5));
