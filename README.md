@@ -98,6 +98,8 @@ python3 scripts/apply_quest_icon_cache_overlay.py --check
 python3 scripts/apply_quest_icon_cache_overlay.py
 python3 scripts/apply_quest_icon_flash_overlay.py --check
 python3 scripts/apply_quest_icon_flash_overlay.py
+python3 scripts/apply_sandworm_avatar_cache_overlay.py --check
+python3 scripts/apply_sandworm_avatar_cache_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
@@ -126,3 +128,5 @@ The current approved native quest icon sheet and quest-artwork catalog map 317 t
 The quest icon cache overlay updates the two MapPanel variants with the exact native icon asset revision marker. The tracked primary MapPanel is required; the untracked alternative is optional and checked if supplied. Refresh the client after restoring to load the revised book/leaf icon sheet.
 
 The quest icon flash-prevention overlay follows the cache revision overlay and passes the native quest group type to the panel artwork selector. It preselects the book or leaf frame for newly mapped quest groups, preserves valid legacy groups, and suppresses undefined interim frames. Both exact variant outputs were syntax-checked, checksum-verified against the scoped live release, and checked for idempotence. The alternate build remains optional.
+
+The corrected native sandworm crawl animation replaces the two actual tracked `ANI_3050.json` assets. The manifest overlay now accepts the exact previous rows or adds the corrected rows on a fresh restore, validating the new art's sizes and Git blob hashes. The Avatar loader overlay changes only the species-3050 cache revision in both known builds (primary required, alternate optional); other species are unchanged. Both artwork files, both loader outputs and the scoped manifest output were checked against the live release hashes.
