@@ -1,0 +1,139 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -71,6 +71,9 @@
+ }
+ const QUEST_VIEW = new WeakMap();
+ const METHODS = loadJson('methods.json', {});
++// Public export: load the independently reviewed quiz catalog without republishing internal method records.
++const PUBLIC_QUIZ_LIST = loadJson('quiz-list.json', null);
++if (Array.isArray(PUBLIC_QUIZ_LIST?.quizzes)) METHODS['quiz.list'] = PUBLIC_QUIZ_LIST;
+ const ME_TEMPLATE = loadJson('me-template.json', { me: {}, params: {}, vars: {} });
+ const ITEMS_FULL = loadJson('items-full.json', []);
+ const ITEMS_INFO = loadJson('items-info.json', { items: [] });
+@@ -3632,8 +3635,13 @@
+ function setQuestState(p, taskId, state, progress) {
+   const st = p.questStates || (p.questStates = {});
+   const cur = questStateOf(p, taskId);
++  const saved = st[taskId];
+   st[taskId] = { state: state == null ? cur.state : state, progress: progress == null ? cur.progress : progress };
++  if (saved && typeof saved === 'object' && Number.isFinite(saved.gameBaseline)) st[taskId].gameBaseline = saved.gameBaseline;
+   return st[taskId];
++}
++function lomiQuestEligible(p, q) {
++  return !q.lomiContract || (p.tutorialDone && (!q.requiresQuest || questStateOf(p,q.requiresQuest).state === QUEST_STATE.FINISHED));
+ }
+ function questSourceFor(view) {
+   const groupId = Math.trunc(Number(view && view.groupId) || 0);
+@@ -3644,7 +3652,22 @@
+   const source = questSourceFor(selectedView);
+   const offset = Math.max(0, Math.trunc(Number(selectedView && selectedView.offset) || 0));
+   const limit = Math.max(0, Math.min(100, Math.trunc(Number(selectedView && selectedView.limit) || 0)));
+-  const rows = limit > 0 ? source.slice(offset, offset + limit) : source;
++  let rows = limit > 0 ? source.slice(offset, offset + limit) : source;
++  // Preserve current catalogs unchanged; future large catalogs are bounded to the native journal schema (2,000 max).
++  // All active/ready and legacy tasks outrank undiscovered tasks. Group pages remain explicitly accessible.
++  if (!selectedView && rows.length > 1000) {
++    const lv = Math.max(1,Number(p.level)||1);
++    const rank = q => {
++      const st = questStateOf(p,q.taskId).state;
++      if(st===QUEST_STATE.IN_PROGRESS||st===QUEST_STATE.FULFILLED)return 0;
++      if(!q.lomiContract)return 1;
++      if(st===QUEST_STATE.INIT && q.level<=lv+1 && lomiQuestEligible(p,q))return 2;
++      if(st===QUEST_STATE.INIT && q.level<=lv+1)return 3;
++      if(st===QUEST_STATE.INIT)return 4;
++      return 5;
++    };
++    rows=rows.slice().sort((a,b)=>rank(a)-rank(b) || Math.abs(lv-a.level)-Math.abs(lv-b.level) || a.groupPriority-b.groupPriority || a.priority-b.priority || a.taskId-b.taskId).slice(0,1000);
++  }
+   const level = Math.max(1, Math.trunc(Number(p.level) || 1));
+   const out = [];
+   for (const q of rows) {
+@@ -3652,7 +3675,7 @@
+     let state = s.state || 1;
+     // משימה שהרמה שלה גבוהה מרמת השחקן עדיין לא זמינה (הלקוח מסתיר ומציג נפתחת ברמה N).
+     // משימה שכבר התחילה או הושלמה נשארת במצב שלה.
+-    if (state === QUEST_STATE.INIT && Math.max(1, Math.trunc(Number(q.level) || 1)) > level) state = QUEST_STATE.PENDING_LEVEL;
++    if (state === QUEST_STATE.INIT && (Math.max(1, Math.trunc(Number(q.level) || 1)) > level || !lomiQuestEligible(p,q))) state = QUEST_STATE.PENDING_LEVEL;
+     out.push(Object.assign({}, q, { state: state, progress: s.progress || 0 }));
+   }
+   return out;
+@@ -3742,7 +3765,8 @@
+     return (p.bag || []).some((b) => Number(b.itemId) === itemId) ? questTargetOf(q) : 0;
+   }
+   if (Math.trunc(Number(q.gameId) || 0) > 0) {
+-    return Math.min(gameCountOf(p, q.gameId), questTargetOf(q));
++    const base = q.freshGame ? Number((p.questStates || {})[q.taskId]?.gameBaseline) || 0 : 0;
++    return Math.min(Math.max(0, gameCountOf(p, q.gameId)-base), questTargetOf(q));
+   }
+   return Math.max(0, Math.trunc(Number(q.progress) || 0));
+ }
+@@ -3857,7 +3881,7 @@
+       group.minLevel = Math.min(group.minLevel, level);
+       group.maxLevel = Math.max(group.maxLevel, level);
+       let state = questStateOf(p, quest.taskId).state;
+-      if (state === QUEST_STATE.INIT && level > Math.max(1, Math.trunc(Number(p.level) || 1))) state = QUEST_STATE.PENDING_LEVEL;
++      if (state === QUEST_STATE.INIT && (level > Math.max(1, Math.trunc(Number(p.level) || 1)) || !lomiQuestEligible(p,quest))) state = QUEST_STATE.PENDING_LEVEL;
+       if (state === QUEST_STATE.PENDING_LEVEL) group.locked++;
+       else if (state === QUEST_STATE.INIT) group.available++;
+       else if (state === QUEST_STATE.IN_PROGRESS) group.active++;
+@@ -3907,6 +3931,7 @@
+     // רמת השחקן נמוכה מרמת המשימה — עדיין לא זמינה
+     if (questStateOf(p, taskId).state === QUEST_STATE.INIT && Math.max(1, Math.trunc(Number(q.level) || 1)) > Math.max(1, Math.trunc(Number(p.level) || 1))) return sendErr(c, seq, 'REQUIREMENTS_NOT_MET');
+     const cur = questStateOf(p, taskId);
++    if (q.lomiContract && cur.state === QUEST_STATE.INIT && (!lomiQuestEligible(p,q) || !roomNpcIds(p).has(Number(q.startNpc)))) return sendErr(c,seq,'REQUIREMENTS_NOT_MET');
+     // משימה שכבר הושלמה ושולמה — לא מאפשרים לקבל אותה שוב (מניעת תשלום כפול)
+     if (cur.state === QUEST_STATE.FINISHED) {
+       return sendOk(c, seq, { task: Object.assign({}, q, { state: QUEST_STATE.FINISHED, progress: cur.progress }) });
+@@ -3915,6 +3940,7 @@
+     const s = cur.state === QUEST_STATE.FULFILLED
+       ? setQuestState(p, taskId, QUEST_STATE.FULFILLED, null)
+       : setQuestState(p, taskId, QUEST_STATE.IN_PROGRESS, null);
++    if (q.freshGame && cur.state === QUEST_STATE.INIT) s.gameBaseline = gameCountOf(p,q.gameId);
+     persist(p);
+     // רענון מצבים: משימת דיבור שהשחקן כבר עומד בחדר ה-NPC תסמן מיד כהושלמה
+     questRefresh(p, { push: true });
+@@ -3965,6 +3991,11 @@
+     if (q.taskId>=70901 && (Math.max(1,p.level|0)<Math.max(1,q.level|0) || (s.state!==QUEST_STATE.IN_PROGRESS && s.state!==QUEST_STATE.FULFILLED))) return sendErr(c,seq,'QUEST_NOT_COMPLETED');
+     // אי אפשר לקחת פרס על משימה שלא הושלמה — מחשבים את ההתקדמות מחדש
+     const prog = questProgressOf(p, q);
++    if (q.lomiContract && (!lomiQuestEligible(p,q) || !roomNpcIds(p).has(Number(q.endNpc)))) return sendErr(c,seq,'QUEST_NOT_COMPLETED',{progress:prog,target:questTargetOf(q)});
++    if (q.lomiContract && q.collect.length && !questCollectState(p,q).done) {
++      setQuestState(p,taskId,QUEST_STATE.IN_PROGRESS,prog);persist(p);
++      return sendErr(c,seq,'QUEST_NOT_COMPLETED',{progress:prog,target:questTargetOf(q)});
++    }
+     if (s.state !== QUEST_STATE.FULFILLED && !questComplete(p, q)) {
+       setQuestState(p, taskId, QUEST_STATE.IN_PROGRESS, prog);
+       persist(p);
+@@ -5845,6 +5876,9 @@
+     if (!s || (s.playerId && s.playerId !== p.playerId)) { console.log('[petflow] quiz.over player=' + p.playerId + ' session=MISSING -> NOT_FOUND'); return sendErr(c, seq, 'NOT_FOUND'); }
+     quizSessionDrop(token);
+     const quizId = s.quizId;
++    const curriculumQuiz = (QUESTS_BY_GAME_ID.get(quizId)||[]).some(q=>q.lomiContract&&q.type===7);
++    const curriculumPaid = curriculumQuiz ? ((p.eco ||= {}).curriculumQuizPaid ||= {}) : null;
++    const wasCurriculumPass = curriculumQuiz && !!curriculumPaid[quizId];
+     // הניקוד נקבע לפי התשובות שנשלחו לשרת ב-quiz.answer, לא לפי מה שהלקוח שולח בסיום
+     const answers = s.answers;
+     // FIX(2026-12-20 alan fixround1, petadopt): the real client sends its answers
+@@ -5885,15 +5919,18 @@
+       passSave(p.playerId, quizId, passTs);
+       passRecorded = true;
+     }
+-    progressBump(p, 'quizzesDone', 1); // FIX(2026-12-20 alan fixround3, w8a item41): quiz completion metric for the daily quiz quest
+-    const gold = Math.min(500, score * 10);
++    if (!curriculumQuiz || (passRecorded && !wasCurriculumPass)) progressBump(p, 'quizzesDone', 1);
++    // New curriculum quizzes are educational and repeatable, but pay their game reward only once after a genuine 75% pass.
++    const curriculumPay = !curriculumQuiz || (passRecorded && !wasCurriculumPass);
++    if (curriculumQuiz && curriculumPay) curriculumPaid[quizId] = true;
++    const gold = curriculumPay ? Math.min(500, score * 10) : 0;
+     p.gold += gold;
+-    const xp = score * 5;
++    const xp = curriculumPay ? score * 5 : 0;
+     const up = addXp(p, xp);
+     // משימת חידון (סוג 7) — התקדמות נספרת לפי סיבובי חידון שהושלמו
+     const affectedQuests = QUESTS_BY_GAME_ID.get(quizId) || [];
+     const before = new Map(affectedQuests.map((quest) => [quest.taskId, questStateOf(p, quest.taskId).state]));
+-    questBumpGame(p, quizId, score);
++    if (!curriculumQuiz || passRecorded) questBumpGame(p, quizId, score);
+     const quests = [];
+     for (const quest of affectedQuests) {
+       const state = questStateOf(p, quest.taskId).state;

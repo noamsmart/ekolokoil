@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה לוחות סולאריים פוטו-וולטאיים עושים?</question>
+      <answer id="1">מייצרים רוח מאור</answer>
+      <answer id="2">ממירים אור לחשמל</answer>
+      <answer id="3">שומרים עננים בתוך סוללה</answer>
+      <answer id="4">מייצרים מים מלוחים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מהו מקור אנרגיה מתחדשת?</question>
+      <answer id="1">חפץ שאי אפשר להשתמש בו</answer>
+      <answer id="2">סוללה חד פעמית בכל מצב</answer>
+      <answer id="3">רק דלק פוסילי</answer>
+      <answer id="4">מקור שמתחדש בטבע בתנאים המתאימים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איזה תנאי מקטין בדרך כלל את תפוקת לוח סולארי?</question>
+      <answer id="1">ניקוי לכלוך מהלוח</answer>
+      <answer id="2">צל משמעותי על הלוח</answer>
+      <answer id="3">זווית מתאימה לאור</answer>
+      <answer id="4">אור שמש על הלוח</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מהו שימוש יעיל יותר באנרגיה לתאורה רגילה?</question>
+      <answer id="1">כיסוי מנורה כך שצריך יותר אור</answer>
+      <answer id="2">נורה חסכונית מתאימה</answer>
+      <answer id="3">חימום חדר במקום תאורה</answer>
+      <answer id="4">שימוש בכל המנורות גם כשאין צורך</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה אפשר ללמוד ממד צריכת חשמל?</question>
+      <answer id="1">כמה אנרגיה חשמלית נצרכה</answer>
+      <answer id="2">כמה מים יש בכוס</answer>
+      <answer id="3">איזה צבע קריר יותר</answer>
+      <answer id="4">איזה כוכב נראה בלילה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה מקור האנרגיה הראשוני של טורבינת רוח?</question>
+      <answer id="1">קרקע עומדת</answer>
+      <answer id="2">מים קפואים</answer>
+      <answer id="3">מנורה כבויה</answer>
+      <answer id="4">תנועת האוויר</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>למה סוללה נטענת יכולה לעזור במערכת סולארית?</question>
+      <answer id="1">לאגור חשמל לשימוש מאוחר יותר</answer>
+      <answer id="2">לייצר חשמל בלי לקבל אנרגיה</answer>
+      <answer id="3">להגדיל את כמות אור השמש</answer>
+      <answer id="4">להחליף את הלוחות בלי מקור חשמל אחר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה חשוב לעשות לפני תיקון מכשיר חשמלי?</question>
+      <answer id="1">לפנות לגורם מוסמך ולא לנסות לבד</answer>
+      <answer id="2">לתקן כשהמכשיר מחובר</answer>
+      <answer id="3">להרטיב את המכשיר</answer>
+      <answer id="4">לגעת בחיבורים חשופים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה אפשר לבדוק כדי להשוות שימוש בחשמל בשתי משימות?</question>
+      <answer id="1">רק שם היצרן</answer>
+      <answer id="2">רק צבע המכשירים</answer>
+      <answer id="3">האנרגיה שנצרכה לכל משימה</answer>
+      <answer id="4">רק מקום החנות</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>למה חיסכון באנרגיה בנוסף לאנרגיה מתחדשת מועיל?</question>
+      <answer id="1">הוא מבטל את אור השמש</answer>
+      <answer id="2">הוא גורם לכל המכשירים לעבוד תמיד יותר</answer>
+      <answer id="3">הוא מפחית את כמות האנרגיה שצריך לספק</answer>
+      <answer id="4">הוא מגדיל בהכרח את הפסולת</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

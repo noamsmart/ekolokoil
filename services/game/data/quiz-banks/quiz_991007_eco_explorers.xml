@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה עושים לפני שמכניסים אריזה לפח מיחזור?</question>
+      <answer id="1">בודקים את סימון הפח וההנחיה המקומית</answer>
+      <answer id="2">מוסיפים מים לאריזה</answer>
+      <answer id="3">בוחרים תמיד את הפח הקרוב</answer>
+      <answer id="4">מכניסים גם את שאריות האוכל</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה ההבדל בין תיקון למיחזור?</question>
+      <answer id="1">תיקון פירושו זריקה</answer>
+      <answer id="2">מיחזור הוא תמיד קנייה</answer>
+      <answer id="3">תיקון מחזיר חפץ לשימוש, מיחזור מעבד חומר</answer>
+      <answer id="4">שניהם תמיד דורשים שריפה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איזה חומר אורגני מתאים בדרך כלל לקומפוסט ביתי?</question>
+      <answer id="1">קליפת תפוח</answer>
+      <answer id="2">סוללה</answer>
+      <answer id="3">עט פלסטיק</answer>
+      <answer id="4">שבר זכוכית</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה כדאי לעשות עם סוללה משומשת?</question>
+      <answer id="1">לזרוק לנחל</answer>
+      <answer id="2">להעביר לנקודת איסוף מתאימה</answer>
+      <answer id="3">לפתוח אותה לבד</answer>
+      <answer id="4">להכניס לקומפוסט</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה היתרון בתכנון רשימת קניות לפני שקונים אוכל?</question>
+      <answer id="1">יותר מזון שנזרק</answer>
+      <answer id="2">פחות קניות מיותרות ופחות בזבוז</answer>
+      <answer id="3">יותר חבילות ריקות</answer>
+      <answer id="4">פחות מקום לאוכל בבית</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה חשוב להפריד שאריות אוכל מנייר שנועד למיחזור?</question>
+      <answer id="1">כדי שהנייר ישנה צבע מעצמו</answer>
+      <answer id="2">כדי להפוך את הנייר לשקוף</answer>
+      <answer id="3">לכלוך עלול להקשות על עיבוד הנייר</answer>
+      <answer id="4">כדי להגדיל את משקל האוויר</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזה פתרון מתאים כשנשארו ירקות תקינים?</question>
+      <answer id="1">להשתמש בארוחה מתאימה לפני שיתקלקלו</answer>
+      <answer id="2">לפתוח אריזה חדשה ולשכוח אותם</answer>
+      <answer id="3">לייבש בלי לבדוק אם בטוח</answer>
+      <answer id="4">להשליך לפח כי אינם חדשים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מהי פסולת אלקטרונית?</question>
+      <answer id="1">קליפות ירקות</answer>
+      <answer id="2">נייר עטיפה</answer>
+      <answer id="3">ענפים יבשים</answer>
+      <answer id="4">ציוד חשמלי או אלקטרוני שנזרק</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה מצמצם את הצורך לייצר חומרי גלם חדשים?</question>
+      <answer id="1">החלפה של כל חפץ תקין</answer>
+      <answer id="2">זריקה בלי הפרדה</answer>
+      <answer id="3">הכפלת אריזות</answer>
+      <answer id="4">שימוש בחומרים ממוחזרים כשמתאים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>איזו פעולה נמצאת לפני שלב המיחזור בהפחתת פסולת?</question>
+      <answer id="1">הגדלת כמות האשפה</answer>
+      <answer id="2">מניעת קנייה מיותרת</answer>
+      <answer id="3">ניקוי שביל לאחר זריקה</answer>
+      <answer id="4">השלכה לפח רגיל</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

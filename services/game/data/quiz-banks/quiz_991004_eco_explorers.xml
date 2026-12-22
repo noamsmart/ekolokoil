@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מי נמצא במצפה ההשראה?</question>
+      <answer id="1">דיזי גרינליף</answer>
+      <answer id="2">מאמא קולט</answer>
+      <answer id="3">דידה פאזל</answer>
+      <answer id="4">מייק בוננזה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מי נמצא בשדרת הכוכבים?</question>
+      <answer id="1">קוקו</answer>
+      <answer id="2">טום גרינפינגרס</answer>
+      <answer id="3">שוקולד ג'ים</answer>
+      <answer id="4">הית'קליף</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מי מזוהה עם הטלסקופ שבחלל?</question>
+      <answer id="1">קסיופיאה מרסו</answer>
+      <answer id="2">גילה הלטאה</answer>
+      <answer id="3">לומי גרינליף</answer>
+      <answer id="4">ררריק</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מי מזוהה עם חדר הקשר?</question>
+      <answer id="1">מאמא קולט</answer>
+      <answer id="2">דולצינאה</answer>
+      <answer id="3">מקס</answer>
+      <answer id="4">קי-לו וואטי</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מי מזוהה עם מעבדת הגיאולוגיה?</question>
+      <answer id="1">בופי</answer>
+      <answer id="2">רון הונקי</answer>
+      <answer id="3">קפטן דולפינפין</answer>
+      <answer id="4">אמרלד גרינליף</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מי נמצא במנחת של יורי?</question>
+      <answer id="1">צ'רלס</answer>
+      <answer id="2">אדגר</answer>
+      <answer id="3">יורי ריוסוביץ</answer>
+      <answer id="4">בונגו קולט</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מי נמצא בכיכר העיר של אקולופוליס?</question>
+      <answer id="1">ליף לייף</answer>
+      <answer id="2">גרינליפוס</answer>
+      <answer id="3">פנגאיה</answer>
+      <answer id="4">ג'ני ספיידז</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מי נמצא בבית הקברות במדבר?</question>
+      <answer id="1">סמרה וליף לייף</answer>
+      <answer id="2">דידה ובונגו</answer>
+      <answer id="3">הזוג דאסטודאסט</answer>
+      <answer id="4">מקס ובופי</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איזה מקום מזוהה עם אתלטיקוס אולימפיקוס?</question>
+      <answer id="1">ג'ימנזיום</answer>
+      <answer id="2">טלסקופ</answer>
+      <answer id="3">בית קפה</answer>
+      <answer id="4">מכרה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מי נקשר לצוקי הקרח לפי שם המקום?</question>
+      <answer id="1">קוקו</answer>
+      <answer id="2">פנגאיה</answer>
+      <answer id="3">סמרה</answer>
+      <answer id="4">סינה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

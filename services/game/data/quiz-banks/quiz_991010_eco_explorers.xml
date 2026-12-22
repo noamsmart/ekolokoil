@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>למה לפרווה עבה יש יתרון בסביבה קרה?</question>
+      <answer id="1">היא מפסיקה את הרוח בכל האזור</answer>
+      <answer id="2">היא מסייעת בבידוד הגוף</answer>
+      <answer id="3">היא מחליפה מזון</answer>
+      <answer id="4">היא הופכת את החיה לצמח</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזו התאמה עוזרת לדגים לנוע במים?</question>
+      <answer id="1">נוצות כנף</answer>
+      <answer id="2">כפות רגליים לנעלי הליכה</answer>
+      <answer id="3">פרווה עבה</answer>
+      <answer id="4">סנפירים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה מסייע לחיה מוסווית להסתתר?</question>
+      <answer id="1">צבע הסותר את הרקע</answer>
+      <answer id="2">צבע ודגם דומים לסביבה</answer>
+      <answer id="3">צליל חזק וקבוע</answer>
+      <answer id="4">אור מהבהב</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איזה תפקיד יש למקור של ציפור?</question>
+      <answer id="1">ייצור אור השמש</answer>
+      <answer id="2">יצירת מים</answer>
+      <answer id="3">אכילה ולעיתים גם בנייה וטיפול</answer>
+      <answer id="4">החלפת כל אברי הגוף</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהי נדידה של בעלי חיים?</question>
+      <answer id="1">שינה קבועה באותו מקום</answer>
+      <answer id="2">הפסקת האכילה לכל החיים</answer>
+      <answer id="3">מעבר בין מקומות בתקופות מסוימות</answer>
+      <answer id="4">החלפת צבע בלבד</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה יש בעלי חיים פעילים בעיקר בלילה?</question>
+      <answer id="1">תנאי הלילה מתאימים יותר לפעילותם</answer>
+      <answer id="2">אין להם צורך במזון</answer>
+      <answer id="3">הם אינם זקוקים למחסה</answer>
+      <answer id="4">כל הלילות זהים בכל העולם</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה מסייע לעופות רבים לעוף?</question>
+      <answer id="1">כנפיים ונוצות מתאימות</answer>
+      <answer id="2">סנפירים ללא כנפיים</answer>
+      <answer id="3">קרניים כבדות</answer>
+      <answer id="4">שורשים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מהו סימן אפשרי לכך שלחיה יש התאמה לסביבתה?</question>
+      <answer id="1">תכונה שאינה משפיעה כלל על חייה</answer>
+      <answer id="2">תכונה שמקשה עליה למצוא מזון</answer>
+      <answer id="3">תכונה שמועילה לה רק בסביבה שונה</answer>
+      <answer id="4">תכונה שעוזרת לה לשרוד בה</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>למה חלק מבעלי החיים אוגרים מזון?</question>
+      <answer id="1">לשימוש כשהמזון קשה להשגה</answer>
+      <answer id="2">כדי שלא יזדקקו לעולם למים</answer>
+      <answer id="3">כדי להפסיק לגדול</answer>
+      <answer id="4">כדי לשנות את מזג האוויר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>איך כדאי לצפות בחיית בר שאינה מתקרבת?</question>
+      <answer id="1">לרדוף עד שתתעייף</answer>
+      <answer id="2">מרחוק בלי לרדוף אחריה</answer>
+      <answer id="3">להרעיש כדי שתברח</answer>
+      <answer id="4">להאכיל בלי אישור</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

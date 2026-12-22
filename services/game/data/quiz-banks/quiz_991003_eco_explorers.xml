@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מי נמצא בגשר החבלים?</question>
+      <answer id="1">מסאימארה</answer>
+      <answer id="2">קסיופיאה</answer>
+      <answer id="3">לומי</answer>
+      <answer id="4">רון הונקי</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מי מתחזק את החווה הסולארית שבמדבר לפי שם המקום?</question>
+      <answer id="1">אדם גרינליף</answer>
+      <answer id="2">סאני סולאריום</answer>
+      <answer id="3">קולט סאנשיין</answer>
+      <answer id="4">שוקולד ג'ים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>באיזה אזור נמצאת נקודת התצפית של שייח' קארים אסרף?</question>
+      <answer id="1">הג'ונגל</answer>
+      <answer id="2">החלל</answer>
+      <answer id="3">המדבר</answer>
+      <answer id="4">אקולופוליס</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איזה שם שייך לתושב מתחנת הרכבת?</question>
+      <answer id="1">ליף לייף</answer>
+      <answer id="2">ג'ון בריון</answer>
+      <answer id="3">טום גרינפינגרס</answer>
+      <answer id="4">רון הונקי</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>איזה תושב מזוהה עם המאורה במדבר?</question>
+      <answer id="1">גילה הלטאה</answer>
+      <answer id="2">בופי</answer>
+      <answer id="3">קוקו קוקון</answer>
+      <answer id="4">ררריק</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה נמצא אצל בלייד שארפ?</question>
+      <answer id="1">מספרה</answer>
+      <answer id="2">מפל</answer>
+      <answer id="3">מגרש ניצחונות</answer>
+      <answer id="4">חווה סולארית</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזה זוג שם-מקום מתאים למכרה במדבר?</question>
+      <answer id="1">קאט באלון – מכרה</answer>
+      <answer id="2">ג'ון בריון – מכרה</answer>
+      <answer id="3">רון הונקי – מכרה</answer>
+      <answer id="4">בלייד שארפ – מכרה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה שמה של החללית בג'ונגל?</question>
+      <answer id="1">אקספלויט</answer>
+      <answer id="2">ריינבו</answer>
+      <answer id="3">שביל החלב</answer>
+      <answer id="4">הורייזן</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה שמה של החללית במדבר?</question>
+      <answer id="1">עמק הגחליליות</answer>
+      <answer id="2">ריינבו</answer>
+      <answer id="3">אולם האורות</answer>
+      <answer id="4">הורייזן</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מי מזוהה עם שביל האמיצים?</question>
+      <answer id="1">מאיה גאיה</answer>
+      <answer id="2">סמרה</answer>
+      <answer id="3">אדגר אלן קרואו</answer>
+      <answer id="4">גרינט</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

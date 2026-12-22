@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>כשמוצאים עטיפה ריקה בשביל, מה עושים אם בטוח להרים אותה?</question>
+      <answer id="1">משאירים ליד השביל</answer>
+      <answer id="2">שמים בפח מתאים</answer>
+      <answer id="3">דוחפים מתחת לשיח</answer>
+      <answer id="4">משליכים לנחל</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה עוזר לצמצם פגיעה בצמחייה בטיול?</question>
+      <answer id="1">לקטוף פרחים מוגנים</answer>
+      <answer id="2">לרדת בכל מקום מהשביל</answer>
+      <answer id="3">לרמוס שתילים</answer>
+      <answer id="4">להישאר בשבילים מסומנים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה כדאי לעשות באור בחדר ריק?</question>
+      <answer id="1">לכבות אם לא צריך אותו</answer>
+      <answer id="2">להדליק עוד מנורה</answer>
+      <answer id="3">להחליף לכיסוי צבעוני</answer>
+      <answer id="4">לסגור את החלון בלבד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איך אפשר להפחית שימוש בבקבוקי פלסטיק חד-פעמיים?</question>
+      <answer id="1">למלא בקבוק רב-פעמי</answer>
+      <answer id="2">לקנות שני בקבוקים קטנים</answer>
+      <answer id="3">לפתוח בקבוק חדש בכל לגימה</answer>
+      <answer id="4">להשתמש בבקבוק רק פעם אחת</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהי סיבה טובה להשאיר מקום לחיות בר?</question>
+      <answer id="1">כדי שלא יצטרכו מים</answer>
+      <answer id="2">כדי שיהיו להן מזון ומחסה</answer>
+      <answer id="3">כדי שיהיו כולן מאותו מין</answer>
+      <answer id="4">כדי שיהפכו לחיות מחמד</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה נכון לעשות כשרואים בעל חיים פצוע?</question>
+      <answer id="1">לקחת אותו ללא ייעוץ</answer>
+      <answer id="2">להבהיל אותו כדי שיזוז</answer>
+      <answer id="3">להודיע למבוגר ולגורם מתאים</answer>
+      <answer id="4">לנסות לתת לו תרופה לבד</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איך שומרים על שקט ליד מקום קינון?</question>
+      <answer id="1">משמיעים מוזיקה חזקה</answer>
+      <answer id="2">מוחאים כפיים ליד הקן</answer>
+      <answer id="3">מנסים לגעת בביצים</answer>
+      <answer id="4">מתבוננים מרחוק ומדברים בשקט</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>איך אפשר להגיע לחבר שגר קרוב בדרך חסכונית בדלק?</question>
+      <answer id="1">לעשות סיבוב ארוך ברכב</answer>
+      <answer id="2">לנסוע לבד במכונית גדולה</answer>
+      <answer id="3">ללכת ברגל במסלול בטוח</answer>
+      <answer id="4">להפעיל מנוע ולהמתין</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איזה הרגל שומר על ניקיון בחוף?</question>
+      <answer id="1">לאסוף את כל הפסולת לפני שעוזבים</answer>
+      <answer id="2">לזרוק קליפות למים</answer>
+      <answer id="3">להשאיר שקית ליד הים</answer>
+      <answer id="4">לקבור פסולת בחול</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה פירוש המילה בית גידול?</question>
+      <answer id="1">כל כלי גינה</answer>
+      <answer id="2">מקום שבו יצור חי מוצא תנאים לחיים</answer>
+      <answer id="3">בקבוק המיועד למיחזור</answer>
+      <answer id="4">סוג של תחבורה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

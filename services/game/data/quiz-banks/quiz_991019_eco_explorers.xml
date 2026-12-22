@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>למה חליפת חלל נדרשת מחוץ לחללית?</question>
+      <answer id="1">היא מספקת סביבה מוגנת ותמיכה בחיים</answer>
+      <answer id="2">היא מייצרת כוכבים</answer>
+      <answer id="3">היא משמשת להליכה ביער</answer>
+      <answer id="4">היא רק מקשטת את החלל</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>למה אסטרונאוטים אינם יכולים לנשום אוויר רגיל בחלל הריק?</question>
+      <answer id="1">אין שם אוויר נגיש לנשימה</answer>
+      <answer id="2">האוויר רק קריר מעט</answer>
+      <answer id="3">הלחות תמיד גבוהה</answer>
+      <answer id="4">כל האוויר שם עשוי מלח</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה מאפשר לתחנת חלל להקיף את כדור הארץ?</question>
+      <answer id="1">זרם אוויר קבוע בגובה התחנה</answer>
+      <answer id="2">דחיפה רצופה מכיוון הירח</answer>
+      <answer id="3">תנועתה במסלול בשילוב כבידה</answer>
+      <answer id="4">היעדר מוחלט של כבידה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה תפקידו של לוויין לתצפית על כדור הארץ?</question>
+      <answer id="1">להחליף את כל היערות</answer>
+      <answer id="2">להזיז את מסלול כדור הארץ</answer>
+      <answer id="3">להפיק גשם לפי פקודה</answer>
+      <answer id="4">למדוד ולצלם תופעות מהחלל</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>למה חשוב לבדוק מכשירים לפני משימת חלל?</question>
+      <answer id="1">קשה לתקן תקלות רבות שם ויש צורך באמינות</answer>
+      <answer id="2">בחלל אין חשיבות לציוד</answer>
+      <answer id="3">כל מכשיר יכול למלא כל תפקיד</answer>
+      <answer id="4">שם כל התקלה נעלמת לבד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מהי קרינה אלקטרומגנטית שאפשר להשתמש בה לתקשורת?</question>
+      <answer id="1">גלי קול באוויר</answer>
+      <answer id="2">גלי רדיו</answer>
+      <answer id="3">רטט מכני בקרקע</answer>
+      <answer id="4">גלי מים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>למה במשימה מדעית מתעדים זמן ומדידה?</question>
+      <answer id="1">כדי לצמצם את מספר העובדות</answer>
+      <answer id="2">כדי להשוות תוצאות ולשחזר בדיקות</answer>
+      <answer id="3">כדי לשנות נתונים אחר כך</answer>
+      <answer id="4">כדי שלא יהיה אפשר לחזור על הבדיקה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה יכולה ללמד דגימת סלע מכוכב לכת?</question>
+      <answer id="1">את שמות כל האנשים בכדור הארץ</answer>
+      <answer id="2">את צבע כל הכוכבים</answer>
+      <answer id="3">את לוח השנה של כל החיים</answer>
+      <answer id="4">על הרכבו ותהליכים ששינו אותו</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה תפקידם של לוחות סולאריים על לוויינים רבים?</question>
+      <answer id="1">לייצר אוויר לנשימה בחלל</answer>
+      <answer id="2">לספק חשמל מאור השמש</answer>
+      <answer id="3">להפיק רוח</answer>
+      <answer id="4">להפוך לוויין לכוכב</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה חשוב בתכנון מלאי מים במשימה סגורה?</question>
+      <answer id="1">לזרוק מים תקינים</answer>
+      <answer id="2">לא למדוד את הכמות</answer>
+      <answer id="3">לחשב צריכה, אספקה ושימוש חוזר בטוח</answer>
+      <answer id="4">להשתמש במים רק לקישוט</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה כדאי לעשות בזמן שמסבנים ידיים?</question>
+      <answer id="1">לסגור את הברז עד השטיפה</answer>
+      <answer id="2">להוסיף מים לכיור בלי צורך</answer>
+      <answer id="3">לשטוף עוד ברז</answer>
+      <answer id="4">לפתוח את הברז לגמרי</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזה הרגל עוזר לחסוך מים בצחצוח שיניים?</question>
+      <answer id="1">ברז סגור בזמן הצחצוח</answer>
+      <answer id="2">זרם מים קבוע</answer>
+      <answer id="3">מילוי האמבטיה</answer>
+      <answer id="4">שטיפה בצינור</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה עושים כשרואים ברז מטפטף בבית הספר?</question>
+      <answer id="1">מתעלמים במשך שבוע</answer>
+      <answer id="2">פותחים אותו יותר</answer>
+      <answer id="3">מדווחים למבוגר שאחראי לתקן</answer>
+      <answer id="4">מחזקים לבד בכל כוח</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מהם מי שתייה?</question>
+      <answer id="1">כל מים שיש בהם צבע</answer>
+      <answer id="2">מים שנמצאו מתאימים ובטוחים לשתייה</answer>
+      <answer id="3">כל שלולית</answer>
+      <answer id="4">כל מים בים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה קורה לקרח כשהוא מתחמם מספיק?</question>
+      <answer id="1">הוא נמס למים נוזליים</answer>
+      <answer id="2">הופך לחול</answer>
+      <answer id="3">נשאר תמיד מוצק</answer>
+      <answer id="4">נהיה עץ</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה צמחים זקוקים למים?</question>
+      <answer id="1">כדי לשנות את היום ללילה</answer>
+      <answer id="2">לתהליכי חיים ולצמיחה</answer>
+      <answer id="3">כדי להפוך לסלעים</answer>
+      <answer id="4">כדי להפיק רוח</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזה הרגל מתאים בזמן השקיית עציץ?</question>
+      <answer id="1">להשקות רק את הרצפה</answer>
+      <answer id="2">להציף אותו כל הזמן</answer>
+      <answer id="3">לתת כמות לפי צרכי הצמח</answer>
+      <answer id="4">להשקות גם צמח שכבר רטוב מאוד</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>למה לא כדאי לשתות מי ים?</question>
+      <answer id="1">הם תמיד קפואים</answer>
+      <answer id="2">הם חסרי כל מלח</answer>
+      <answer id="3">הם אינם מכילים מים</answer>
+      <answer id="4">ריכוז המלחים גבוה מדי לשתייה רגילה</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איך אפשר לבדוק אם בקבוק מים נוזל?</question>
+      <answer id="1">לשפוך אותו כולו</answer>
+      <answer id="2">לנער אותו ליד חשמל</answer>
+      <answer id="3">לעטוף בשכבה עבה בלי להתבונן</answer>
+      <answer id="4">להסתכל אם המכסה סגור ואם מופיעות טיפות</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מי חייבים מים כדי לחיות?</question>
+      <answer id="1">רק עצים</answer>
+      <answer id="2">כל היצורים החיים המוכרים</answer>
+      <answer id="3">רק בני אדם</answer>
+      <answer id="4">רק דגים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

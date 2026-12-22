@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איזה חלק בצמח קולט בדרך כלל מים מהקרקע?</question>
+      <answer id="1">עלי הכותרת</answer>
+      <answer id="2">השורשים</answer>
+      <answer id="3">הפרי</answer>
+      <answer id="4">הזרעים שעל פני הפרי</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה מספק לעץ את רוב האנרגיה הדרושה ליצירת מזונו?</question>
+      <answer id="1">אור השמש</answer>
+      <answer id="2">גשם בלי אור</answer>
+      <answer id="3">אבנים</answer>
+      <answer id="4">הרוח בלבד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>למה שכבת עלים יבשים על אדמת יער יכולה להועיל?</question>
+      <answer id="1">היא מתפרקת ותורמת חומר אורגני לקרקע</answer>
+      <answer id="2">היא הופכת עצים לאבנים</answer>
+      <answer id="3">היא מבטלת צורך בשורשים</answer>
+      <answer id="4">היא עוצרת את כל המים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה עושים מאביקים כמו דבורים?</question>
+      <answer id="1">מעבירים אבקה בין פרחים</answer>
+      <answer id="2">צובעים את הפרחים</answer>
+      <answer id="3">מגדלים זרעים בתוך כוורת</answer>
+      <answer id="4">מייבשים את כל העלים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה יכול לקרות אם צמח מקבל מעט מדי אור לאורך זמן?</question>
+      <answer id="1">הוא הופך לבעל חיים</answer>
+      <answer id="2">הוא מקבל יותר אנרגיה</answer>
+      <answer id="3">הוא מפסיק להזדקק למים</answer>
+      <answer id="4">הצמיחה שלו עלולה להיפגע</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה חלק מהציפורים בונות קנים?</question>
+      <answer id="1">להזיז עננים</answer>
+      <answer id="2">לשמירה על ביצים וגוזלים</answer>
+      <answer id="3">כדי להפוך לעץ</answer>
+      <answer id="4">לאחסון מים לכל היער</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה שומר על אדמת יער מפני סחיפה?</question>
+      <answer id="1">הסרת כל הצמחים</answer>
+      <answer id="2">זרימת מים חזקה ללא צמחים</answer>
+      <answer id="3">שורשים וצמחייה שמייצבים אותה</answer>
+      <answer id="4">דריכה קבועה בכל מקום</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה מאפשר לנו לזהות עץ גם לפי העלים שלו?</question>
+      <answer id="1">לכל העצים יש אותו גודל</answer>
+      <answer id="2">העלים תמיד באותו צבע</answer>
+      <answer id="3">כל העלים זהים</answer>
+      <answer id="4">צורה וסידור שונים בין מינים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>למה כדאי לשמור על עצים ותיקים ביער?</question>
+      <answer id="1">הם לעולם אינם חלק מבית גידול</answer>
+      <answer id="2">חיות רבות עשויות למצוא בהם מחסה ומזון</answer>
+      <answer id="3">הם צורכים את כל האור בעולם</answer>
+      <answer id="4">הם מונעים מכל צמח לצמוח</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה כדאי לעשות כשמוצאים פטרייה לא מוכרת?</question>
+      <answer id="1">לערבב במים ולשתות</answer>
+      <answer id="2">לטעום כדי לזהות</answer>
+      <answer id="3">להתבונן ולא לאכול אותה</answer>
+      <answer id="4">להגיש לחבר</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

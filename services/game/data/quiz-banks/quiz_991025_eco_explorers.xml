@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מצאנו שטח עם הרבה פסולת וחיות בר. מה הצעד הראשון המתאים לקבוצת ילדים?</question>
+      <answer id="1">לאסוף חומרים מסוכנים לבד</answer>
+      <answer id="2">לדווח למבוגר אחראי ולתכנן ניקוי בטוח</answer>
+      <answer id="3">להבריח את כל החיות</answer>
+      <answer id="4">להיכנס מיד לכל מקום</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזה נתון יעזור לדעת אם פרויקט הפחתת פסולת הצליח?</question>
+      <answer id="1">כמות הפסולת לפני ואחרי באותה שיטת מדידה</answer>
+      <answer id="2">מספר השלטים ללא מדידת פסולת</answer>
+      <answer id="3">מספר המשתתפים ללא מדידת פסולת</answer>
+      <answer id="4">כמות הפסולת בשבוע אחד ללא נתון קודם</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איך מתכננים פעולה סביבתית כשיש תקציב מוגבל?</question>
+      <answer id="1">מציעים הכול בלי לבחור</answer>
+      <answer id="2">קונים ציוד בלי לבדוק צורך</answer>
+      <answer id="3">דוחים כל פעולה</answer>
+      <answer id="4">בוחרים צעד מועיל וישים ומודדים תוצאות</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>אם גשר שביל נפגע ויש סימן איסור מעבר, מה עושים?</question>
+      <answer id="1">שולחים חבר לבדוק את הגשר</answer>
+      <answer id="2">מסירים את השלט</answer>
+      <answer id="3">בוחרים דרך מותרת ומדווחים על הנזק</answer>
+      <answer id="4">מנסים לעבור ראשונים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>איזו הצעה מתאימה לשיתוף קהילה בהחלטה?</question>
+      <answer id="1">להתעלם ממי שנפגע</answer>
+      <answer id="2">לשתף מידע ולשמוע כמה נקודות מבט</answer>
+      <answer id="3">להחליט בלי להסביר</answer>
+      <answer id="4">למנוע שאלות</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מהי דרך לבדוק טענה סביבתית לא מוכרת?</question>
+      <answer id="1">לסמוך על צבע יפה בתמונה</answer>
+      <answer id="2">להשוות מקורות אמינים ולבדוק את הראיות</answer>
+      <answer id="3">להעתיק מספר אקראי</answer>
+      <answer id="4">להאמין למי שצועק חזק יותר</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>אם מצאנו שני פתרונות אפשריים, מה נשווה?</question>
+      <answer id="1">רק צבע הכלים</answer>
+      <answer id="2">רק שם הפתרון</answer>
+      <answer id="3">תועלת, מחיר, בטיחות והשפעה סביבתית</answer>
+      <answer id="4">רק מי הציע ראשון</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מהי תצפית שימושית למדע אזרחי?</question>
+      <answer id="1">רישום מדויק של מקום, מועד ומה שנצפה</answer>
+      <answer id="2">סיפור בלי זמן ומקום</answer>
+      <answer id="3">פרטים אישיים של אנשים שלא קשורים</answer>
+      <answer id="4">ניחוש שלא סומן כניחוש</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>למה חשוב להשאיר הנחיות כתובות לצוות שימשיך בפרויקט?</question>
+      <answer id="1">כדי לבטל עבודה משותפת</answer>
+      <answer id="2">כדי למנוע השתתפות נוספת</answer>
+      <answer id="3">כדי להסתיר את התוצאות</answer>
+      <answer id="4">כדי שיוכל להמשיך ולבדוק את ההתקדמות</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה מאפיין סייר שמתמודד עם טעות במדידה?</question>
+      <answer id="1">מכיר בטעות, בודק שוב ומעדכן תוצאה</answer>
+      <answer id="2">מוחק מיד את כל הנתונים</answer>
+      <answer id="3">מסתיר את הטעות</answer>
+      <answer id="4">מאשים חבר בלי בדיקה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מהו שם המשפחה של בונגו?</question>
+      <answer id="1">פאזל</answer>
+      <answer id="2">ספיידז</answer>
+      <answer id="3">גרינליף</answer>
+      <answer id="4">קולט</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מי בן זוגו של בונגו קולט?</question>
+      <answer id="1">הית'קליף</answer>
+      <answer id="2">קוקו</answer>
+      <answer id="3">דידה</answer>
+      <answer id="4">מקס</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מי אמו של בונגו?</question>
+      <answer id="1">דולצינאה</answer>
+      <answer id="2">סמרה</answer>
+      <answer id="3">ג'ני</answer>
+      <answer id="4">מאמא קולט</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מי ייסד את אקולוקו?</question>
+      <answer id="1">רון הונקי</answer>
+      <answer id="2">צ'רלס</answer>
+      <answer id="3">אדם גרינליף</answer>
+      <answer id="4">מייק בוננזה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה שם המשפחה של לומי?</question>
+      <answer id="1">פאזל</answer>
+      <answer id="2">גרינליף</answer>
+      <answer id="3">בוננזה</answer>
+      <answer id="4">קולט</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה הקשר המשפחתי בין לומי לאדם?</question>
+      <answer id="1">אדם הוא בנה של לומי</answer>
+      <answer id="2">לומי היא בתו של אדם</answer>
+      <answer id="3">אדם הוא אחיה התאום</answer>
+      <answer id="4">לומי היא אמו של אדם</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מי היא בופי?</question>
+      <answer id="1">דמות שמתגוררת בנקודת המחשבה</answer>
+      <answer id="2">המייסדת של אקולוקו</answer>
+      <answer id="3">מנהלת תחנת הרכבת</answer>
+      <answer id="4">מנהלת החווה הסולארית</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מי עוסק בתיפוף בכפר סילאסי?</question>
+      <answer id="1">בונגו קולט</answer>
+      <answer id="2">ררריק</answer>
+      <answer id="3">קפטן דולפינפין</answer>
+      <answer id="4">ג'ון בריון</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מי נמצא במגרש הנצחונות?</question>
+      <answer id="1">טום גרינפינגרס</answer>
+      <answer id="2">דידה פאזל</answer>
+      <answer id="3">קוקו קוקון</answer>
+      <answer id="4">סאני סולאריום</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>אצל מי נמצאת נקודת המשמר בג'ונגל?</question>
+      <answer id="1">צ'רלס</answer>
+      <answer id="2">ררריק</answer>
+      <answer id="3">מקס</answer>
+      <answer id="4">גילה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

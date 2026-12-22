@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מהו קו המשווה?</question>
+      <answer id="1">קו דמיוני סביב כדור הארץ המחלק לצפון ולדרום</answer>
+      <answer id="2">הגבול בין מים לאוויר</answer>
+      <answer id="3">מסלול הירח</answer>
+      <answer id="4">קו חוף ישראל</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה נמצא על פני רוב שטח כדור הארץ?</question>
+      <answer id="1">מדבריות חול</answer>
+      <answer id="2">מים</answer>
+      <answer id="3">יערות</answer>
+      <answer id="4">ערים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מהי יבשת?</question>
+      <answer id="1">שטח יבשתי גדול</answer>
+      <answer id="2">ענן</answer>
+      <answer id="3">אגם</answer>
+      <answer id="4">נהר קטן</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה ההבדל בין אי לחצי אי?</question>
+      <answer id="1">אי מוקף יבשה וחצי אי מוקף מים מכל צד</answer>
+      <answer id="2">אי הוא תמיד מקום ללא צמחייה</answer>
+      <answer id="3">שניהם מוכרחים להיות בהרים</answer>
+      <answer id="4">אי מוקף מים מכל צד וחצי אי מחובר ליבשה</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהי האטמוספירה?</question>
+      <answer id="1">קרום הסלעים של כדור הארץ</answer>
+      <answer id="2">שכבת גזים המקיפה את כדור הארץ</answer>
+      <answer id="3">השכבה הביולוגית של היצורים החיים</answer>
+      <answer id="4">כלל המים שעל פני כדור הארץ</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>איזו תופעה קשורה לתנועת לוחות קרום כדור הארץ?</question>
+      <answer id="1">רעידות אדמה בחלק מהאזורים</answer>
+      <answer id="2">ליקויי שמש</answer>
+      <answer id="3">מחזור יום ולילה</answer>
+      <answer id="4">מופעי ירח</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה אפשר למדוד במד גשם?</question>
+      <answer id="1">עומק הים</answer>
+      <answer id="2">כיוון רוח</answer>
+      <answer id="3">גובה המשקעים שהצטברו</answer>
+      <answer id="4">גודל השמש</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>למה יש סוגי אקלים שונים על פני כדור הארץ?</question>
+      <answer id="1">כל פני הארץ מקבלים תמיד תנאים זהים</answer>
+      <answer id="2">הירח נמצא רק בצפון</answer>
+      <answer id="3">תנאי קרינה, גובה, מים ותהליכים נוספים משתנים</answer>
+      <answer id="4">כל היבשות באותו גובה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מהו אקלים בהשוואה למזג אוויר?</question>
+      <answer id="1">טמפרטורה ברגע אחד בלבד</answer>
+      <answer id="2">ממוצע של יום אחד בלבד</answer>
+      <answer id="3">תיאור של סערה יחידה</answer>
+      <answer id="4">דפוס תנאים לאורך זמן רב</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>איזו תצפית מתאימה להשוואת שינוי עונתי?</question>
+      <answer id="1">קריאה אחת של מד רוח</answer>
+      <answer id="2">מדידות חוזרות באותו מקום לאורך השנה</answer>
+      <answer id="3">צילום של שני מקומות שונים ללא תאריך</answer>
+      <answer id="4">מדידה אחת בלבד</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

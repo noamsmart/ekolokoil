@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>למה צמחים רבים במדבר מותאמים לחיסכון במים?</question>
+      <answer id="1">אין אור שמש במדבר</answer>
+      <answer id="2">יש גשם קבוע כל היום</answer>
+      <answer id="3">כל הקרקע מכוסה ים</answer>
+      <answer id="4">יש שם תקופות שבהן מעט משקעים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזה מבנה בצמח יכול להפחית איבוד מים?</question>
+      <answer id="1">שורשים שאינם קולטים מים</answer>
+      <answer id="2">גבעול פתוח לרוח</answer>
+      <answer id="3">עלים קטנים או משטח מוגן בשעווה</answer>
+      <answer id="4">עלים קרועים תמיד</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>למה חיות מסוימות במדבר פעילות בלילה?</question>
+      <answer id="1">כדי להפסיק לנשום</answer>
+      <answer id="2">כי הלילה תמיד גשום</answer>
+      <answer id="3">כדי לקבל יותר אור שמש</answer>
+      <answer id="4">כדי להימנע מחום היום</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה עוזר למטייל במדבר להיערך בבטחה?</question>
+      <answer id="1">הימנעות מכל עדכון</answer>
+      <answer id="2">מים, תכנון מסלול והנחיות מתאימות</answer>
+      <answer id="3">יציאה ללא מים</answer>
+      <answer id="4">יציאה לבד בלי מסלול</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהו נווה מדבר?</question>
+      <answer id="1">מקום במדבר שבו מקור מים מאפשר צמחייה</answer>
+      <answer id="2">כל מקום שיש בו רוח</answer>
+      <answer id="3">כל הר חול</answer>
+      <answer id="4">סלע חסר צמחים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>איזו השפעה יכולה להיות לרוח על דיונה?</question>
+      <answer id="1">היא מעלימה את השמש</answer>
+      <answer id="2">היא עשויה להזיז את גרגרי החול</answer>
+      <answer id="3">היא עוצרת את כוח הכבידה</answer>
+      <answer id="4">היא הופכת את החול למים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>למה אין להשאיר אוכל ליד חיות בר במדבר?</question>
+      <answer id="1">הוא תמיד מתאים לכל חיה</answer>
+      <answer id="2">הוא הופך מדבר ליער</answer>
+      <answer id="3">הן עלולות להיפגע או להתרגל למזון אדם</answer>
+      <answer id="4">אוכל אדם מחליף בית גידול</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מהו צל בצהריים חמים?</question>
+      <answer id="1">אזור שבו קרינה ישירה של השמש נחסמת</answer>
+      <answer id="2">סוג של סלע</answer>
+      <answer id="3">סוג של רוח</answer>
+      <answer id="4">מקור למים זורמים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איך חיה שחופרת מחילה יכולה להפיק ממנה תועלת?</question>
+      <answer id="1">מקור לאור שמש ישיר</answer>
+      <answer id="2">מחסה מתנאי חום ומשתנים</answer>
+      <answer id="3">דרך להפוך למים</answer>
+      <answer id="4">מקום בלי אוויר</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה מאפיין מדבר בהגדרה כללית?</question>
+      <answer id="1">מיעוט משקעים</answer>
+      <answer id="2">חום קבוע כל השנה</answer>
+      <answer id="3">אפס יצורים חיים</answer>
+      <answer id="4">קרקע העשויה תמיד מחול</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

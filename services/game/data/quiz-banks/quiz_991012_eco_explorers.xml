@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איזה תהליך הופך מים נוזליים לאדי מים?</question>
+      <answer id="1">קיפאון</answer>
+      <answer id="2">התאדות</answer>
+      <answer id="3">התכה</answer>
+      <answer id="4">סינון</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה יוצר טיפות מים זעירות כאשר אוויר לח מתקרר מספיק?</question>
+      <answer id="1">התאדות</answer>
+      <answer id="2">קיפאון</answer>
+      <answer id="3">התעבות</answer>
+      <answer id="4">המסה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מהו משקע במזג האוויר?</question>
+      <answer id="1">חול שמרחף תמיד</answer>
+      <answer id="2">צל של ענן</answer>
+      <answer id="3">מים היורדים מהאטמוספירה כגשם, שלג או ברד</answer>
+      <answer id="4">כל סוג של רוח</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה עוזר למי גשם להיכנס לאדמה?</question>
+      <answer id="1">זרימה תמידית כלפי מעלה</answer>
+      <answer id="2">קרקע שיכולה לספוג מים</answer>
+      <answer id="3">מילוי כל הסדקים בפלסטיק</answer>
+      <answer id="4">כיסוי אטום של כל הקרקע</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה קורה למים בשלולית לאחר יום חם ויבש בדרך כלל?</question>
+      <answer id="1">רמת המים תמיד עולה</answer>
+      <answer id="2">חלקם מתאדה</answer>
+      <answer id="3">כולם הופכים למלח</answer>
+      <answer id="4">הם מופיעים מיד כשלג</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה מניע התאדות רבה ממי אוקיינוסים ומאגרים?</question>
+      <answer id="1">זרמי האוקיינוסים בלבד</answer>
+      <answer id="2">מחזורי הירח בלבד</answer>
+      <answer id="3">מליחות האוקיינוס בלבד</answer>
+      <answer id="4">אנרגיית השמש</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>למה חלק מהגשם מגיע לנחלים?</question>
+      <answer id="1">מים זורמים במורד המדרון</answer>
+      <answer id="2">רוח הופכת את המים לאבנים</answer>
+      <answer id="3">גשם תמיד זורם כלפי מעלה</answer>
+      <answer id="4">הקרקע הופכת למים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה יכול לקרות לאדי מים באוויר שמתקרר?</question>
+      <answer id="1">להתעבות לטיפות</answer>
+      <answer id="2">להישאר תמיד אדים</answer>
+      <answer id="3">להפוך לנייר</answer>
+      <answer id="4">להפוך לחול</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איך שלג בהרים עשוי להזין נחל?</question>
+      <answer id="1">הוא קופץ כלפי מעלה</answer>
+      <answer id="2">השלג הופך לרוח בלבד</answer>
+      <answer id="3">הוא מחליף את כל הסלעים</answer>
+      <answer id="4">המסה וזרימת המים במורד</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>למה מחזור המים נקרא מחזור?</question>
+      <answer id="1">מים עוברים שוב ושוב בין מצבים ומקומות</answer>
+      <answer id="2">האוקיינוס מתמלא פעם אחת בלבד</answer>
+      <answer id="3">למים אין מצבים שונים</answer>
+      <answer id="4">כל טיפה נעלמת אחרי גשם אחד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

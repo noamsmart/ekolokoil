@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>אם פנית צפונה ואז הסתובבת חצי סיבוב, לאן אתה פונה?</question>
+      <answer id="1">צפונה</answer>
+      <answer id="2">דרומה</answer>
+      <answer id="3">מערבה</answer>
+      <answer id="4">מזרחה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מהי מקרא מפה?</question>
+      <answer id="1">הסבר לסימנים ולצבעים במפה</answer>
+      <answer id="2">כל תיאור של מזג אוויר</answer>
+      <answer id="3">שם הרחוב בלבד</answer>
+      <answer id="4">רשימת ציונים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה מציג קנה מידה במפה?</question>
+      <answer id="1">מספר האנשים ברחוב</answer>
+      <answer id="2">יחס בין מרחק במפה למרחק במציאות</answer>
+      <answer id="3">צבע הבתים</answer>
+      <answer id="4">טמפרטורה בכל מקום</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>אם במפה סנטימטר מייצג 100 מטר, מה מייצגים 3 סנטימטרים?</question>
+      <answer id="1">300 מטר</answer>
+      <answer id="2">3 מטר</answer>
+      <answer id="3">103 מטר</answer>
+      <answer id="4">30 מטר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>איזה כיוון נמצא מול מזרח?</question>
+      <answer id="1">מזרח</answer>
+      <answer id="2">צפון</answer>
+      <answer id="3">מערב</answer>
+      <answer id="4">דרום</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>אם השער ממערב לבית, היכן הבית ביחס לשער?</question>
+      <answer id="1">מערבית לשער</answer>
+      <answer id="2">דרומית לשער בהכרח</answer>
+      <answer id="3">מזרחית לשער</answer>
+      <answer id="4">צפונית לשער בהכרח</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה מסייע לזהות מסלול במפה?</question>
+      <answer id="1">גודל הדף בלבד</answer>
+      <answer id="2">נקודות התחלה וסיום ושבילים מחברים</answer>
+      <answer id="3">שמות אקראיים</answer>
+      <answer id="4">מספר הצבעים בלבד</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה כדאי לעשות אם יש חסימה בדרך המסומנת?</question>
+      <answer id="1">לעבור בכל מחיר</answer>
+      <answer id="2">ללכת בלי מפה לכל כיוון</answer>
+      <answer id="3">להתעלם מהסימן</answer>
+      <answer id="4">לבדוק דרך חלופית מותרת ובטוחה</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מהו קו גובה במפה טופוגרפית?</question>
+      <answer id="1">מסלול רכבת בכל מקום</answer>
+      <answer id="2">קו החוף בהכרח</answer>
+      <answer id="3">קו המחבר יישובים תמיד</answer>
+      <answer id="4">קו שמחבר נקודות בגובה שווה</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה אפשר להסיק אם שני מסלולים מובילים לאותו יעד?</question>
+      <answer id="1">אפשר לבחור לפי אורך, תנאים ובטיחות</answer>
+      <answer id="2">שניהם חייבים להיות באותו אורך</answer>
+      <answer id="3">תמיד הארוך יותר בטוח</answer>
+      <answer id="4">תמיד הקצר ביותר פתוח</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

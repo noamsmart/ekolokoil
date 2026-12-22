@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה ההבדל בין השמש לכדור הארץ?</question>
+      <answer id="1">שניהם כוכבי לכת</answer>
+      <answer id="2">השמש היא כוכב וכדור הארץ כוכב לכת</answer>
+      <answer id="3">שניהם ירחים</answer>
+      <answer id="4">כדור הארץ הוא כוכב והשמש ירח</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה מאפיין כוכב לכת במערכת השמש?</question>
+      <answer id="1">הוא כוכב שמייצר אנרגיה כמו השמש</answer>
+      <answer id="2">הוא לוויין מלאכותי ששוגר לחלל</answer>
+      <answer id="3">הוא מקיף את השמש ואינו כוכב מאיר בעצמו</answer>
+      <answer id="4">הוא מקיף תמיד כוכב לכת אחר</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איזה כוכב לכת הוא ביתנו?</question>
+      <answer id="1">נפטון</answer>
+      <answer id="2">צדק</answer>
+      <answer id="3">מאדים</answer>
+      <answer id="4">כדור הארץ</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה גורם ליום ולילה ברוב המקומות בכדור הארץ?</question>
+      <answer id="1">כיבוי והדלקה של השמש</answer>
+      <answer id="2">מעבר הירח בכל שעה</answer>
+      <answer id="3">סיבוב כדור הארץ סביב צירו</answer>
+      <answer id="4">שינוי צבע האטמוספירה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהו ירח טבעי?</question>
+      <answer id="1">כל כוכב בשמים</answer>
+      <answer id="2">גוף טבעי שמקיף כוכב לכת או גוף קטן אחר</answer>
+      <answer id="3">כל חללית</answer>
+      <answer id="4">פנס בחלל</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה כוכבים רחוקים נראים קטנים?</question>
+      <answer id="1">הם נכבים כשמתקרבים</answer>
+      <answer id="2">המרחק הגדול מאיתנו</answer>
+      <answer id="3">כולם קטנים מכף יד</answer>
+      <answer id="4">כולם מסתתרים בים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מהו מסלול הקפה?</question>
+      <answer id="1">כיוון רוח בלבד</answer>
+      <answer id="2">הדרך של גשם לאדמה</answer>
+      <answer id="3">מעבר בין עננים</answer>
+      <answer id="4">הדרך של גוף אחד סביב גוף אחר</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה משמש אסטרונומים לתצפית על עצמים רחוקים?</question>
+      <answer id="1">טלסקופ</answer>
+      <answer id="2">משקפת מים</answer>
+      <answer id="3">מד טמפרטורה בלבד</answer>
+      <answer id="4">סולם</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איזה כוח מחזיק את כוכבי הלכת במסלולם סביב השמש?</question>
+      <answer id="1">כבידה</answer>
+      <answer id="2">התפשטות תרמית</answer>
+      <answer id="3">חיכוך באוויר</answer>
+      <answer id="4">כוח מגנטי בלבד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>למה אסור להסתכל ישירות על השמש בלי אמצעי הגנה ייעודי?</question>
+      <answer id="1">קרינתה עלולה לגרום נזק לעיניים</answer>
+      <answer id="2">היא הופכת מיד לירח</answer>
+      <answer id="3">היא תמיד חלשה</answer>
+      <answer id="4">היא נעלמת</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

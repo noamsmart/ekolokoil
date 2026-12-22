@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה נכון לגבי בדיקת מי שתייה לפי צבעם בלבד?</question>
+      <answer id="1">אי אפשר לקבוע שהם בטוחים לשתייה</answer>
+      <answer id="2">מים שקופים בהכרח בטוחים</answer>
+      <answer id="3">אפשר לזהות כך כל מזהם</answer>
+      <answer id="4">מים חסרי צבע תמיד חסרי מלחים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזו פעולה מדגימה סינון של חלקיקים גדולים במים?</question>
+      <answer id="1">העברת תערובת מים וחול דרך מסנן מתאים</answer>
+      <answer id="2">ערבוב מים ומלח</answer>
+      <answer id="3">הוספת שמן</answer>
+      <answer id="4">קירור מים צלולים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה קורה למלח שמתמוסס במים?</question>
+      <answer id="1">הוא הופך לאוויר בלבד</answer>
+      <answer id="2">הוא מתפזר בתמיסה</answer>
+      <answer id="3">הוא תמיד צף כגבישים</answer>
+      <answer id="4">הוא נעלם מן העולם</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>למה סינון חול בלבד אינו מבטיח שמי מקור בטוחים לשתייה?</question>
+      <answer id="1">הסינון מוסיף בהכרח חומר רעיל</answer>
+      <answer id="2">הם עלולים להכיל חומרים מומסים או גורמים זעירים</answer>
+      <answer id="3">כל החומרים המומסים נשארים על מסנן החול</answer>
+      <answer id="4">כל המיקרואורגניזמים נראים לעין</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה מטרתה הכללית של התפלת מי ים?</question>
+      <answer id="1">להפוך מים לחול</answer>
+      <answer id="2">לשנות את צבע המים בלבד</answer>
+      <answer id="3">להגדיל את כמות המלח במי השתייה</answer>
+      <answer id="4">להפחית את המלחים לקבלת מים מתאימים לשימוש</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה חשוב להימנע מזליגת שמן לנחל?</question>
+      <answer id="1">הוא הופך את הנחל למי שתייה</answer>
+      <answer id="2">הוא תמיד מזון מתאים לדגים</answer>
+      <answer id="3">הוא עלול לפגוע ביצורים החיים ובאיכות המים</answer>
+      <answer id="4">הוא מפחית פסולת ללא השפעה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזו מדידה מתאימה להשוואת כמות מים בשני כלים?</question>
+      <answer id="1">שם הכלי</answer>
+      <answer id="2">נפח בליטרים או במיליליטרים</answer>
+      <answer id="3">צבע הכוס</answer>
+      <answer id="4">אורך בסנטימטרים בלבד</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>למה חשוב להשוות דגימות מאותו סוג בתנאים דומים?</question>
+      <answer id="1">כדי לדעת מה מסביר את ההבדל שנמדד</answer>
+      <answer id="2">כדי לבטל את הצורך במדידה</answer>
+      <answer id="3">כדי להסתיר את ההבדלים</answer>
+      <answer id="4">כדי לקבל תמיד תשובה זהה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מהו מאגר מי תהום?</question>
+      <answer id="1">מים שנמצאים בכוכבים</answer>
+      <answer id="2">רק מים בבקבוקים</answer>
+      <answer id="3">מים שנמצאים בחללים ובנקבוביות בסלע ובקרקע</answer>
+      <answer id="4">רק מים שבעננים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מה כדאי לעשות אם מוצאים מקור מים שנראה מזוהם?</question>
+      <answer id="1">לטעום כדי לבדוק</answer>
+      <answer id="2">להכניס אליו חיות</answer>
+      <answer id="3">להוסיף סבון לבד</answer>
+      <answer id="4">להתרחק ולדווח לגורם אחראי</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

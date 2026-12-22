@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איך נכנסים לעמק הגחליליות?</question>
+      <answer id="1">מכיכר העיר של אקולופוליס</answer>
+      <answer id="2">מגן הפרפרים של קוקו</answer>
+      <answer id="3">מתחנת הרכבת</answer>
+      <answer id="4">ממכרה ג'ון בריון</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מי תושבת הקבע החדשה בעמק?</question>
+      <answer id="1">דולצינאה בריזה</answer>
+      <answer id="2">ג'ני ספיידז</answer>
+      <answer id="3">לומי גרינליף</answer>
+      <answer id="4">גילה הלטאה</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה כדאי לעשות כשמגיעים לעמק שקט ורוצים להכירו?</question>
+      <answer id="1">להתבונן ולדבר עם התושבת</answer>
+      <answer id="2">לצעוק ללא הפסקה</answer>
+      <answer id="3">לרדוף אחרי כל חרק</answer>
+      <answer id="4">לשנות את כל הצמחייה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מהי גחלילית במציאות?</question>
+      <answer id="1">ציפור</answer>
+      <answer id="2">סוג של דג</answer>
+      <answer id="3">צמח מים</answer>
+      <answer id="4">חרק</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה מאפיין את האור שגחליליות רבות מפיקות?</question>
+      <answer id="1">אור שנוצר מהתחממות גופן בלבד</answer>
+      <answer id="2">אור שמתקבל ישירות מצמחי מזון</answer>
+      <answer id="3">אור שנוצר בתהליך כימי בגופן</answer>
+      <answer id="4">אור שמופיע רק מהשתקפות</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למה להימנע מתאורה מיותרת בסביבה חשוכה של יצורי לילה?</question>
+      <answer id="1">היא עלולה להפריע להתנהגותם</answer>
+      <answer id="2">היא תמיד הופכת אותם לבריאים יותר</answer>
+      <answer id="3">היא מבטיחה שהם יראו טוב יותר</answer>
+      <answer id="4">היא מייצרת להם מזון</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איך אפשר לצפות בחרק קטן בלי לפגוע בו?</question>
+      <answer id="1">ללחוץ עליו</answer>
+      <answer id="2">לנסות לצבוע אותו</answer>
+      <answer id="3">להכניס אותו לצנצנת סגורה</answer>
+      <answer id="4">להתבונן מרחוק ולא ללכוד אותו</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה כדאי לעשות כשמבחינים ביצור חדש שאיננו מכירים?</question>
+      <answer id="1">להניח שהוא מסוכן בהכרח</answer>
+      <answer id="2">לרשום תצפית ולנסות לזהות בעזרת מקור אמין</answer>
+      <answer id="3">לגעת בו בלי לבדוק</answer>
+      <answer id="4">להמציא לו מיד תכונות</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה עוזר לדעת אם יצורים חוזרים לאותו אזור?</question>
+      <answer id="1">העתקת נתון ממקום אחר</answer>
+      <answer id="2">תצפיות חוזרות במועדים מתאימים</answer>
+      <answer id="3">ספירת צבעי השמיים</answer>
+      <answer id="4">תצפית חד פעמית ללא פרטים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מהו יחס מתאים לעמק טבעי שמבקשים לשמר?</question>
+      <answer id="1">ליהנות ממנו בלי להשאיר נזק או פסולת</answer>
+      <answer id="2">להרעיש בכל ביקור</answer>
+      <answer id="3">לקחת כל מזכרת מהטבע</answer>
+      <answer id="4">לשנות כל חלק כדי שייראה אחר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

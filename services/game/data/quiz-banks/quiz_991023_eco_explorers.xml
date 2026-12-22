@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה המספר החסר בסדרה 5, 10, 15, 20, __?</question>
+      <answer id="1">25</answer>
+      <answer id="2">30</answer>
+      <answer id="3">24</answer>
+      <answer id="4">21</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה המספר החסר בסדרה 2, 4, 8, 16, __?</question>
+      <answer id="1">24</answer>
+      <answer id="2">18</answer>
+      <answer id="3">32</answer>
+      <answer id="4">20</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>תשעה מטבעות מתחלקים שווה בין שלושה חברים. כמה לכל אחד?</question>
+      <answer id="1">6</answer>
+      <answer id="2">9</answer>
+      <answer id="3">3</answer>
+      <answer id="4">12</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>אם יש ארבע שורות ובכל שורה שישה פריטים, כמה פריטים?</question>
+      <answer id="1">18</answer>
+      <answer id="2">10</answer>
+      <answer id="3">36</answer>
+      <answer id="4">24</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהו חצי מ-18?</question>
+      <answer id="1">8</answer>
+      <answer id="2">9</answer>
+      <answer id="3">6</answer>
+      <answer id="4">12</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מסלול באורך 150 מטר ואז עוד 250 מטר. מה האורך הכולל?</question>
+      <answer id="1">350 מטר</answer>
+      <answer id="2">450 מטר</answer>
+      <answer id="3">100 מטר</answer>
+      <answer id="4">400 מטר</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזה מספר מתאים לקבוצה 3, 6, 9, 12, __ בקפיצות קבועות?</question>
+      <answer id="1">16</answer>
+      <answer id="2">15</answer>
+      <answer id="3">18</answer>
+      <answer id="4">14</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>בקופסה 14 אבנים. הוציאו 5 והוסיפו 2. כמה יש עכשיו?</question>
+      <answer id="1">7</answer>
+      <answer id="2">11</answer>
+      <answer id="3">9</answer>
+      <answer id="4">16</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>משחק מתחיל ב-14:10 ונמשך 15 דקות. מתי יסתיים?</question>
+      <answer id="1">14:25</answer>
+      <answer id="2">14:15</answer>
+      <answer id="3">14:35</answer>
+      <answer id="4">15:10</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>שלוש חבילות של ארבעה פריטים ושני פריטים נפרדים. כמה יחד?</question>
+      <answer id="1">14</answer>
+      <answer id="2">12</answer>
+      <answer id="3">18</answer>
+      <answer id="4">9</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>יש שלוש קופסאות: אדומה כבדה מכחולה, וכחולה כבדה מירוקה. מי הכבדה ביותר?</question>
+      <answer id="1">הכחולה</answer>
+      <answer id="2">האדומה</answer>
+      <answer id="3">הירוקה</answer>
+      <answer id="4">כולן שוות</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>כל יצורי הקבוצה לובשים תג. לומי בקבוצה. מה נובע?</question>
+      <answer id="1">ללומי שני תגים בהכרח</answer>
+      <answer id="2">ללומי אין תג</answer>
+      <answer id="3">לומי מנהלת את הקבוצה</answer>
+      <answer id="4">ללומי יש תג</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>על שולחן שתי קוביות וארבע אבנים. כמה חפצים בסך הכול?</question>
+      <answer id="1">6</answer>
+      <answer id="2">8</answer>
+      <answer id="3">4</answer>
+      <answer id="4">5</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>אם שלוש מנורות נדלקות בזו אחר זו ומנורה ב׳ באמצע, מה מיקומה?</question>
+      <answer id="1">שני</answer>
+      <answer id="2">ראשון</answer>
+      <answer id="3">שלישי</answer>
+      <answer id="4">רביעי</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>חבל אדום קצר מכחול וארוך מירוק. מה הקצר ביותר?</question>
+      <answer id="1">כולם שווים</answer>
+      <answer id="2">הירוק</answer>
+      <answer id="3">האדום</answer>
+      <answer id="4">הכחול</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>דרך א׳ אורכת 8 דקות ודרך ב׳ 10 דקות. בכמה דקות א׳ קצרה יותר?</question>
+      <answer id="1">2</answer>
+      <answer id="2">8</answer>
+      <answer id="3">10</answer>
+      <answer id="4">18</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>חמש מעטפות, ובכל אחת פתק אחד. כמה פתקים?</question>
+      <answer id="1">4</answer>
+      <answer id="2">5</answer>
+      <answer id="3">1</answer>
+      <answer id="4">10</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מקס בחר בכדור אחד מתוך ירוק, אדום וכחול. הוא לא בחר ירוק או אדום. מה בחר?</question>
+      <answer id="1">ירוק</answer>
+      <answer id="2">אדום</answer>
+      <answer id="3">כחול</answer>
+      <answer id="4">צהוב</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>צעצוע אחד עולה 3 מטבעות. כמה עולים שלושה מאותו סוג?</question>
+      <answer id="1">3</answer>
+      <answer id="2">12</answer>
+      <answer id="3">6</answer>
+      <answer id="4">9</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>אם כל התווים בסדר עולה, והראשון 2, הבא 4 ואחריו 6, מה מתאים להמשך בקפיצות קבועות?</question>
+      <answer id="1">12</answer>
+      <answer id="2">7</answer>
+      <answer id="3">8</answer>
+      <answer id="4">9</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

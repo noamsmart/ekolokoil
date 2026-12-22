@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מי פוגש את השחקנים בקרחת היער בתחילת הדרך?</question>
+      <answer id="1">רון הונקי</answer>
+      <answer id="2">מקס</answer>
+      <answer id="3">אמרלד גרינליף</answer>
+      <answer id="4">הית'קליף</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>אצל מי נמצא המפל בג'ונגל?</question>
+      <answer id="1">ררריק</answer>
+      <answer id="2">סאני סולאריום</answer>
+      <answer id="3">בלייד שארפ</answer>
+      <answer id="4">דולצינאה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מי נמצא באגם דולפינפין?</question>
+      <answer id="1">דידה</answer>
+      <answer id="2">קפטן דולפינפין</answer>
+      <answer id="3">מאמא קולט</answer>
+      <answer id="4">דיזי גרינליף</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איפה נמצא בונגו קולט בג'ונגל?</question>
+      <answer id="1">תחנת הרכבת</answer>
+      <answer id="2">כפר סילאסי</answer>
+      <answer id="3">המכרה של ג'ון</answer>
+      <answer id="4">הטלסקופ של קסיופיאה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מי נמצא בגן הפרפרים?</question>
+      <answer id="1">מייק בוננזה</answer>
+      <answer id="2">קי-לו וואטי</answer>
+      <answer id="3">קוקו קוקון</answer>
+      <answer id="4">סמוג</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>למי שייכת מדשאת גזונטהייט?</question>
+      <answer id="1">אדגר</answer>
+      <answer id="2">קאט באלון</answer>
+      <answer id="3">דוקטור גזונטהייט</answer>
+      <answer id="4">טום גרינפינגרס</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>בנקודת המחשבה פוגשים את מקס וגם את מי?</question>
+      <answer id="1">סינה</answer>
+      <answer id="2">גילה הלטאה</answer>
+      <answer id="3">פאנגאיה</answer>
+      <answer id="4">בופי</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>אצל מי נמצא בית הקפה בג'ונגל?</question>
+      <answer id="1">שוקולד ג'ים</answer>
+      <answer id="2">סאני סולאריום</answer>
+      <answer id="3">רון הונקי</answer>
+      <answer id="4">ג'ני ספיידז</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>איפה פוגשים את מאמא קולט בג'ונגל?</question>
+      <answer id="1">במצפה של דיזי</answer>
+      <answer id="2">בחנות שלה</answer>
+      <answer id="3">במכרה המינרלים</answer>
+      <answer id="4">בחוף הים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מי מתגוררים בבקתה המשותפת?</question>
+      <answer id="1">סמרה וליף לייף</answer>
+      <answer id="2">בונגו וסאני</answer>
+      <answer id="3">בופי וגילה</answer>
+      <answer id="4">מקס וקוקו</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

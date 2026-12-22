@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איזה יצור הוא יצרן בשרשרת מזון?</question>
+      <answer id="1">שועל</answer>
+      <answer id="2">ארנב</answer>
+      <answer id="3">צמח ירוק</answer>
+      <answer id="4">ינשוף</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה מקבל ארנב מאכילת צמחים?</question>
+      <answer id="1">אנרגיה וחומרי מזון</answer>
+      <answer id="2">אבנים לבניית בית</answer>
+      <answer id="3">יכולת לנשום מתחת למים</answer>
+      <answer id="4">אור ורוח בלבד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה תפקידם של מפרקים כגון פטריות וחיידקים רבים?</question>
+      <answer id="1">להפוך טורפים לצמחים</answer>
+      <answer id="2">לעצור כל תהליך פירוק</answer>
+      <answer id="3">לייצר את אור השמש</answer>
+      <answer id="4">לפרק שרידים של יצורים חיים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איזו שרשרת מזון מתוארת בסדר מתאים?</question>
+      <answer id="1">חגב, דשא, ציפור</answer>
+      <answer id="2">ציפור, חגב, דשא</answer>
+      <answer id="3">דשא, חגב, ציפור</answer>
+      <answer id="4">דשא, ציפור, חגב</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה עלול לקרות לצמחייה אם מספר אוכלי הצמחים גדל מאוד?</question>
+      <answer id="1">חלק מהצמחייה עלול להצטמצם</answer>
+      <answer id="2">מספר המפרקים יירד בהכרח לאפס</answer>
+      <answer id="3">לא צפוי שום שינוי אפשרי</answer>
+      <answer id="4">כל הצמחים יצמחו בהכרח מהר יותר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מהו טורף?</question>
+      <answer id="1">יצור שמייצר אור שמש</answer>
+      <answer id="2">בעל חיים שניזון מבעלי חיים אחרים</answer>
+      <answer id="3">בעל חיים שאינו אוכל</answer>
+      <answer id="4">צמח שגדל על סלע</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה מתאר מארג מזון?</question>
+      <answer id="1">דרכי טיול ביער</answer>
+      <answer id="2">כמה שרשראות מזון מחוברות</answer>
+      <answer id="3">סוג של רשת דיג</answer>
+      <answer id="4">רשימה של שמות כוכבים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>למה מגוון מינים יכול לסייע למערכת טבעית?</question>
+      <answer id="1">כל מין מחליף במדויק כל מין אחר</answer>
+      <answer id="2">הוא מספק מגוון תפקידים וקשרים</answer>
+      <answer id="3">הוא גורם לכל הטורפים לאכול אותו מזון</answer>
+      <answer id="4">הוא מונע כל תחרות על משאבים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה מקור האנרגיה הראשוני ברוב שרשראות המזון ביבשה?</question>
+      <answer id="1">השמש</answer>
+      <answer id="2">רוח בלי שמש</answer>
+      <answer id="3">אדמה בלי צמחים</answer>
+      <answer id="4">הירח</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>למה שינוי במין אחד עלול להשפיע על מינים נוספים?</question>
+      <answer id="1">כל המינים חיים בלי מזון</answer>
+      <answer id="2">כל מין מבודד תמיד</answer>
+      <answer id="3">כולם אוכלים בדיוק אותו דבר</answer>
+      <answer id="4">יש ביניהם קשרי מזון ובית גידול</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

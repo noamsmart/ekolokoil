@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מהי שחיקה של סלע בידי תהליכים טבעיים?</question>
+      <answer id="1">הקטנה ושינוי של פני הסלע</answer>
+      <answer id="2">הכפלת הסלע בבת אחת</answer>
+      <answer id="3">יצירת שמש חדשה</answer>
+      <answer id="4">הפיכת רוח לצמח</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>איזה גורם מזיז אבק וחול בסביבה?</question>
+      <answer id="1">צבע החול</answer>
+      <answer id="2">אור הירח בלבד</answer>
+      <answer id="3">צל עצים בלבד</answer>
+      <answer id="4">רוח</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה מתאר מדרון תלול?</question>
+      <answer id="1">מים עומדים</answer>
+      <answer id="2">שטח שבו הגובה משתנה במהירות במרחק קצר</answer>
+      <answer id="3">משטח ישר לחלוטין</answer>
+      <answer id="4">דרך שבה הגובה אינו משתנה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איך מים זורמים יכולים לשנות נוף לאורך זמן?</question>
+      <answer id="1">להעביר משקעים וליצור חריצים</answer>
+      <answer id="2">לבטל את כל העונות</answer>
+      <answer id="3">לעצור את התנועה בכל נחל</answer>
+      <answer id="4">להפוך אוויר לאדמה מיד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהי דלתה בפתח נהר במקרים מתאימים?</question>
+      <answer id="1">פסגת הר</answer>
+      <answer id="2">סוג של ענן</answer>
+      <answer id="3">עומק באוקיינוס</answer>
+      <answer id="4">אזור שבו מצטברים משקעים סמוך לשפך</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה מודדת שבשבת רוח?</question>
+      <answer id="1">מהירות הרוח</answer>
+      <answer id="2">כיוון הרוח</answer>
+      <answer id="3">כמות המשקעים</answer>
+      <answer id="4">לחות האוויר</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>באיזו דרך רוח חזקה משפיעה על חלקיקים קלים?</question>
+      <answer id="1">היא עשויה להסיע אותם למקום אחר</answer>
+      <answer id="2">היא הופכת אותם למתכת</answer>
+      <answer id="3">הם מאבדים תמיד את כל משקלם</answer>
+      <answer id="4">היא הופכת אותם לצמחים</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>למה שורשים יכולים לסייע במניעת סחיפת קרקע?</question>
+      <answer id="1">הם מעלימים גשם</answer>
+      <answer id="2">הם מסירים את כל החול</answer>
+      <answer id="3">הם עוזרים לקשור את הקרקע</answer>
+      <answer id="4">הם מייצרים רוח</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה ההבדל בין עמק לפסגה?</question>
+      <answer id="1">עמק תמיד חם ופסגה תמיד חמה יותר</answer>
+      <answer id="2">אין הבדל בגובה</answer>
+      <answer id="3">עמק נמוך יחסית מסביבתו, פסגה גבוהה יחסית</answer>
+      <answer id="4">שניהם תמיד בתוך הים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>איזו תצפית תעזור לבדוק שינוי בדיונה במשך שבוע?</question>
+      <answer id="1">לצלם דיונות שונות ביום אחד</answer>
+      <answer id="2">לצלם אותה מאותה נקודה בזמנים שונים</answer>
+      <answer id="3">למדוד את טמפרטורת האוויר פעם אחת</answer>
+      <answer id="4">למדוד רק את מהירות הרוח פעם אחת</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

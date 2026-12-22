@@ -42,3 +42,15 @@ All archive and member checksums were verified before publication; room 101's 44
 Public export hardening: privileged test endpoints and username-based development exemptions were removed from the exported server. The local source differs from live production; no production patch or runtime security review is implied.
 
 This is an initial reproducible source inventory, not a tested production deployment. No original artwork was redrawn or changed.
+
+## Quest and quiz expansion
+The current public source includes the deployed level-adaptive quest catalog and 25 additional Hebrew quiz banks. The server changes are delivered as the narrowly scoped, independently verified `patches/quest-expansion-public.patch`, not a new export of the complete production server or internal method records. After cloning the current branch and restoring release assets as described above, apply the patch once to the checked-out sanitized baseline **before starting the development server**:
+
+```bash
+git apply --check patches/quest-expansion-public.patch
+git apply patches/quest-expansion-public.patch
+node --check services/game/server.mjs
+printf '%s  %s\n' '468178ebd2e6d88fdf0e814654f0ed7367f8b0b1038bd5839de519b7df777253' 'services/game/server.mjs' | sha256sum --check
+```
+
+The resulting public development adaptation loads all 57 quiz catalog entries from the independently reviewed `services/game/data/quiz-list.json` at startup and preserves the previously sanitized `methods.json` unchanged. The source checksum manifest describes the checked-in baseline and patch before application; the separate checksum above verifies the patched server. The production server hash intentionally differs. No additional internal method configuration, private account data, or live server configuration is published.

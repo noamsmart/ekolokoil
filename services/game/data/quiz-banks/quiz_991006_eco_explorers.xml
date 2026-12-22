@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איך אפשר להאריך חיים של תיק קרוע קלות?</question>
+      <answer id="1">לתקן את הקרע</answer>
+      <answer id="2">לחתוך גם את הרצועות</answer>
+      <answer id="3">לקנות חדש בלי לבדוק</answer>
+      <answer id="4">לזרוק מיד</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מהו שימוש חוזר?</question>
+      <answer id="1">לזרוק חפץ לאחר קנייה</answer>
+      <answer id="2">לייצר חפץ חדש בכל שימוש</answer>
+      <answer id="3">לשבור חפץ כדי שיתפוס פחות מקום</answer>
+      <answer id="4">להשתמש שוב בחפץ קיים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מה אפשר לעשות עם ספר תקין שכבר קראנו?</question>
+      <answer id="1">להרטיב את הדפים</answer>
+      <answer id="2">להעביר לחבר או לספרייה</answer>
+      <answer id="3">לקרוע הכריכה</answer>
+      <answer id="4">לזרוק לאש</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>אחרי שמנקים צנצנת תקינה, למה אפשר להשתמש בה?</question>
+      <answer id="1">לאחסן כפתורים</answer>
+      <answer id="2">לשמש נעל</answer>
+      <answer id="3">להחליף נורה חשמלית</answer>
+      <answer id="4">לחתוך ירקות</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה כדאי לעשות לפני שקונים צעצוע חדש?</question>
+      <answer id="1">לבקש אריזה גדולה יותר</answer>
+      <answer id="2">לבדוק אם אפשר לשאול או להחליף</answer>
+      <answer id="3">לקנות שלושה דגמים</answer>
+      <answer id="4">לזרוק צעצוע ישן תקין</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה עוזר לחסוך נייר במחברת?</question>
+      <answer id="1">לזרוק דף אחרי שורה</answer>
+      <answer id="2">לפתוח מחברת חדשה לכל יום</answer>
+      <answer id="3">לכתוב גם בצד השני כשאפשר</answer>
+      <answer id="4">לקרוע דפים נקיים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>איזו פעולה מורידה את כמות האריזות?</question>
+      <answer id="1">לבקש שקית חדשה לכל פריט</answer>
+      <answer id="2">לקנות אריזה ריקה נוספת</answer>
+      <answer id="3">לעטוף גם פריטים ארוזים</answer>
+      <answer id="4">לקחת שקית רב-פעמית לקניות</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>מה אפשר להכין מקופסת קרטון נקייה?</question>
+      <answer id="1">כלי לבישול על אש</answer>
+      <answer id="2">תיבה לארגון חומרי יצירה</answer>
+      <answer id="3">כוס מים עמידה</answer>
+      <answer id="4">גלגל אופניים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה כדאי לעשות עם בגד תקין שכבר קטן מדי?</question>
+      <answer id="1">לחתוך בלי מטרה</answer>
+      <answer id="2">לערבב אותו עם שאריות אוכל</answer>
+      <answer id="3">למסור למי שיוכל להשתמש בו</answer>
+      <answer id="4">להשאיר בגשם</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>למה כדאי לתחזק חפצים?</question>
+      <answer id="1">כדי שיחזיקו יותר זמן</answer>
+      <answer id="2">כדי ליצור יותר פסולת</answer>
+      <answer id="3">כדי להגדיל את האריזה</answer>
+      <answer id="4">כדי להחליף אותם במהירות</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>למה רואים את הירח בלילה כשהוא אינו מפיק אור כמו השמש?</question>
+      <answer id="1">הוא מחזיר אור שמש</answer>
+      <answer id="2">הוא משקף רק אור רחוב</answer>
+      <answer id="3">יש עליו פנסים טבעיים</answer>
+      <answer id="4">הוא עשוי כולו מאש</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מה יוצר את מופעי הירח הרגילים?</question>
+      <answer id="1">צל כדור הארץ בכל לילה</answer>
+      <answer id="2">צבעו משתנה מדי יום</answer>
+      <answer id="3">עננים שמכסים אותו תמיד</answer>
+      <answer id="4">שינוי החלק המואר שאנו רואים במהלך הקפתו</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>מתי מתרחש ליקוי ירח?</question>
+      <answer id="1">כשכדור הארץ מטיל צל על הירח בתנאים מתאימים</answer>
+      <answer id="2">כשהירח מטיל צל על כדור הארץ</answer>
+      <answer id="3">כשהירח מקיף את השמש בנפרד</answer>
+      <answer id="4">בכל ירח מלא ללא קשר ליישור</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מהו ליקוי חמה?</question>
+      <answer id="1">כל לילה חשוך</answer>
+      <answer id="2">כל ענן שעובר</answer>
+      <answer id="3">כשכדור הארץ מסתיר את הירח</answer>
+      <answer id="4">כשהירח מסתיר חלק מהשמש או את כולה מנקודת תצפית</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מהו אור מוחזר?</question>
+      <answer id="1">אור שעובר דרך משטח בלי לחזור</answer>
+      <answer id="2">אור שנבלע כולו במשטח</answer>
+      <answer id="3">אור שפוגע במשטח וחוזר ממנו</answer>
+      <answer id="4">אור שמופק במקור עצמו</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="6">
+      <question>מה מאפשר לראות עצם שאינו מקור אור בעצמו?</question>
+      <answer id="1">כל עצם תמיד נראה בחושך מוחלט</answer>
+      <answer id="2">אור שמגיע ממנו לעיניים לאחר החזרה</answer>
+      <answer id="3">כבידה בלבד</answer>
+      <answer id="4">רק קול ממנו</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="7">
+      <question>מה יכול ליצור צל על המסך?</question>
+      <answer id="1">מים צלולים בכל מצב</answer>
+      <answer id="2">כלי ריק במרחק ללא מקור אור</answer>
+      <answer id="3">עצם שחוסם את מעבר האור</answer>
+      <answer id="4">רוח בלי חלקיקים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="8">
+      <question>איך אפשר לבדוק מה משפיע על אורך צל במהלך יום שמש?</question>
+      <answer id="1">למדוד רק אורך יום אחד בלי צל</answer>
+      <answer id="2">למדוד צל של אותו עצם בשעות שונות</answer>
+      <answer id="3">למדוד כל פעם עצם אחר</answer>
+      <answer id="4">לבדוק רק צבע המדרכה</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="9">
+      <question>מה קורה לרוב לצל של עצם ליד אור כשמקרבים אותו למקור אור נקודתי?</question>
+      <answer id="1">מקור האור הופך לירח</answer>
+      <answer id="2">הצל על מסך קבוע עשוי לגדול</answer>
+      <answer id="3">הצל נעלם בכל מצב</answer>
+      <answer id="4">העצם מתחיל להפיק אור</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="10">
+      <question>מהי ראיה לכך שהירח משנה את מקומו בשמים עם הזמן?</question>
+      <answer id="1">תצפיות רצופות מאותה נקודה</answer>
+      <answer id="2">תמונה אחת בלי שעה</answer>
+      <answer id="3">בדיקת שם הירח בלבד</answer>
+      <answer id="4">צל של מנורה בחדר</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>
