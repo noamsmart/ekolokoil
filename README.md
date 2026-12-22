@@ -63,8 +63,10 @@ git apply --check patches/pet-quest-wire-public.patch
 git apply patches/pet-quest-wire-public.patch
 git apply --check patches/tutorial-transition-public.patch
 git apply patches/tutorial-transition-public.patch
+git apply --check patches/beginner-basketball-public.patch
+git apply patches/beginner-basketball-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' '5a5fad18c0f9dedc09e5a63adcf59d8e40232067bffaa17b0b62460f1ac0c397' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' '71a08b2716bc7805532af7c4252ba37da7c7e0ae266a3b0fdf6bd6958beff7dd' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -72,8 +74,12 @@ python3 scripts/apply_pet_client_overlay.py --check
 python3 scripts/apply_pet_client_overlay.py
 python3 scripts/apply_tutorial_client_overlay.py --check
 python3 scripts/apply_tutorial_client_overlay.py
+python3 scripts/apply_sunshine_manifest_overlay.py --check
+python3 scripts/apply_sunshine_manifest_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
 
 The checked-in static room-grid update also aligns 21 native door activation points with the corresponding room artwork; the updated grid is included directly, so no separate server patch is required for the door alignment.
+
+The latest Bongo Sunshine rename is included directly in the reviewed site, native room records, NPC metadata and existing published quiz banks. The small Sunshine manifest overlay validates and updates exactly three room asset rows, without exporting the full production manifest. The basketball patch applies after the tutorial server patch and lowers the beginner quest target to one basket while introducing gentler early native gauge movement; corresponding quest and localization data are included directly. The final public patched-server checksum above intentionally differs from production due to retained public sanitizations.

@@ -25,7 +25,7 @@
       <image />
     </questionItem>
     <questionItem id="2">
-      <question>מי בן זוגו של בונגו קולט?</question>
+      <question>מי בן זוגו של בונגו סאנשיין?</question>
       <answer id="1">הית'קליף</answer>
       <answer id="2">קוקו</answer>
       <answer id="3">דידה</answer>
@@ -80,7 +80,7 @@
     </questionItem>
     <questionItem id="8">
       <question>מי עוסק בתיפוף בכפר סילאסי?</question>
-      <answer id="1">בונגו קולט</answer>
+      <answer id="1">בונגו סאנשיין</answer>
       <answer id="2">ררריק</answer>
       <answer id="3">קפטן דולפינפין</answer>
       <answer id="4">ג'ון בריון</answer>

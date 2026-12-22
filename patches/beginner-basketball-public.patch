@@ -1,0 +1,33 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -5445,11 +5445,16 @@
+ const BASKET_WHITE = { left: 32.37872, right: 85.59626, top: 21.16074, bottom: 56.86428 };
+ 
+ function basketGaugeStart(snap) {
+-  return {
+-    x: 40 + ((snap.tick * 9) % 40), y: 36 + ((snap.tick * 5) % 20),
+-    vx: snap.direction >= 0 ? 5 : -5, vy: -3, frameMs: BASKET_GAUGE_FRAME_MS,
+-    mode: 0, hitScale: 1, targetScale: 1
+-  };
++  // The original native game starts with one-axis training, then diagonal movement.
++  // This server snapshot is the sole authority for both native display and hit test.
++  const direction = snap.direction >= 0 ? 1 : -1;
++  const base = {frameMs: BASKET_GAUGE_FRAME_MS, mode: 0, hitScale: 1, targetScale: 1};
++  if (snap.beginnerBasket === true) {
++    if (snap.level === 1) return {...base, x: 50 + ((snap.tick * 7) % 17), y: 39, vx: direction * 2, vy: 0};
++    if (snap.level === 2) return {...base, x: 59, y: 32 + ((snap.tick * 5) % 13), vx: 0, vy: direction * 3};
++    if (snap.level === 3) return {...base, x: 44 + ((snap.tick * 9) % 30), y: 36 + ((snap.tick * 5) % 13), vx: direction * 4, vy: -2};
++  }
++  return {...base, x: 40 + ((snap.tick * 9) % 40), y: 36 + ((snap.tick * 5) % 20), vx: direction * 5, vy: -3};
+ }
+ 
+ function advanceBasketGauge(ball) {
+@@ -5615,7 +5620,7 @@
+       s.seq = aseq;
+       s.challenge = s.challenge + 1 + Math.floor(Math.random() * 5000);
+       const t = Date.now();
+-      s.snap = { id: ++throwSnapSeq, power: Math.round((Math.random() * 2 - 1) * THROW_MAX_POWER), direction: Math.random() < 0.5 ? 1 : -1, intervalMs: THROW_INTERVAL_MS, tick: ++throwTickSeq, stepAtMs: t, level: Math.min(10, 1 + s.attempts) };
++      s.snap = { id: ++throwSnapSeq, power: Math.round((Math.random() * 2 - 1) * THROW_MAX_POWER), direction: Math.random() < 0.5 ? 1 : -1, intervalMs: THROW_INTERVAL_MS, tick: ++throwTickSeq, stepAtMs: t, level: Math.min(10, 1 + s.attempts), beginnerBasket: !s.out && s.gameId === 1002 };
+       throwStateFrame(s, 1, throwSnapshotState(s), { snapshot: s.snap.id }, 9000);
+       throwSave(s);
+     }
