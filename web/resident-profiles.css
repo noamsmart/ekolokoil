@@ -2,9 +2,9 @@
 .resident-profile-link{display:block;height:100%;border-radius:inherit;text-decoration:none;color:inherit}
 .resident-profile-link:focus-visible{outline:4px solid #185f85;outline-offset:-4px}
 .resident-profile-link .portrait{position:relative;transition:background .18s ease}
-.resident-profile-link .portrait img,.resident-profile-link .portrait .lomi-sprite{transition:transform .18s ease}
+.resident-profile-link .portrait img{transition:transform .18s ease}
 .resident-profile-link:hover .portrait,.resident-profile-link:focus-visible .portrait{background:radial-gradient(circle at center,#fffbe7,#b9df72)}
-.resident-profile-link:hover .portrait img,.resident-profile-link:focus-visible .portrait img,.resident-profile-link:hover .portrait .lomi-sprite,.resident-profile-link:focus-visible .portrait .lomi-sprite{transform:translateY(-3px)}
+.resident-profile-link:hover .portrait img,.resident-profile-link:focus-visible .portrait img{transform:translateY(-3px)}
 .resident-read-more{display:inline-block;margin-top:.6rem;color:#34551c;font-size:.9rem;font-weight:800;text-decoration:underline;text-underline-offset:.18em}
 .resident-detail{--profile-ink:#433421;--profile-olive:#35491d;--profile-wood:#8b5421;min-height:100vh;color:var(--profile-ink);background:#a7d659 url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/8/bg_a.webp') center top/cover fixed no-repeat;font-family:WorldGuide,Arial,sans-serif}
 .resident-detail a:focus-visible{outline:3px solid #185f85;outline-offset:4px}
@@ -35,7 +35,7 @@
 .profile-portrait:after{position:absolute;content:"";bottom:10%;width:63%;height:8%;background:#52622c26;border-radius:50%;filter:blur(3px)}
 .profile-portrait img{max-width:100%;width:100%;height:100%;min-height:0;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 4px 1px #5448212b)}
 .profile-portrait-spark{position:absolute;top:13%;left:11%;font-size:1.7rem;color:#fff9bd;text-shadow:1px 1px #b18d3e;z-index:2}
-.profile-lomi .resident-lomi-sprite{width:218px;max-width:100%;height:290px;max-height:100%;display:block;background:url('/assets/storybook-20261222/lomi.webp') no-repeat left center/200% 100%;mix-blend-mode:multiply;position:relative;z-index:1}
+
 .profile-location{display:flex;gap:.75rem;align-items:center;text-align:right;padding:.8rem 1rem;width:100%;background:#f3e4b0;border:2px solid #c09b50;border-radius:.8rem;box-shadow:0 2px 0 #cfb16d}
 .profile-pin{display:grid;place-items:center;flex:0 0 2rem;height:2rem;border-radius:50%;background:#75963e;border:1px solid #4c6b25;color:#fff6c6;font-size:1.1rem}
 .profile-location strong,.profile-location small,.profile-label{display:block}
@@ -71,7 +71,7 @@
 .profile-cover:before,.profile-biography:before{inset:6px}
 .profile-cover h1{font-size:2.25rem}
 .profile-portrait{height:245px;max-width:19rem}
-.profile-lomi .resident-lomi-sprite{width:175px;height:234px}
+
 .profile-pager{grid-template-columns:1fr 1fr}
 .profile-pager .profile-back{grid-column:1/-1;grid-row:1;justify-self:center}
 .profile-pager .profile-prev,.profile-pager .profile-next{grid-row:2}
