@@ -1,0 +1,1 @@
+{"big":{"x":0,"y":0,"w":960,"h":600,"cutU":480,"px":[960,600]},"fgcut":{"x":0,"y":0,"w":960,"h":600,"cutU":480},"layers":{"v":1,"box":{"x":0,"y":0,"w":960,"h":600},"px":[960,600],"cut":480,"ground":"layers/ground","overlay":"layers/overlay"}}

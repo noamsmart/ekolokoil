@@ -16,12 +16,12 @@ Game defaults to port 3005; admin 3006; forum 3007. Configure a local reverse pr
 
 The [public game assets release](https://github.com/noamsmart/ekolokoil/releases/tag/assets-2026-12-22-f269c76) contains six **release attachments**, totaling 4,820,732,656 compressed bytes and 29,205 verified public asset files (5,597,597,171 bytes after extraction). They include the active game content release `f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3`, bake and origins-tc packs, and the 334 previously missing website binaries.
 
-**Use the named release attachments, not GitHub's automatically generated Source code ZIP/tar.gz.** The release tag `assets-2026-12-22-f269c76` is pinned to source commit `30d5f82b0c417a3f7d8c39410c71e8d3ad8a9c74`. Restore this point-in-time version using the following Bash commands (Git, curl, GNU tar and sha256sum):
+**Use the named release attachments, not GitHub's automatically generated Source code ZIP/tar.gz.** The release tag `assets-2026-12-22-f269c76` is pinned to source commit `30d5f82b0c417a3f7d8c39410c71e8d3ad8a9c74`. The current `main` branch contains newer source and game assets that supersede matching older archive paths. Restore the current branch with the following Bash commands (Git, curl, Python 3.11+ and sha256sum):
 
 ```bash
 git clone https://github.com/noamsmart/ekolokoil.git
 cd ekolokoil
-git switch --detach 30d5f82b0c417a3f7d8c39410c71e8d3ad8a9c74
+git switch main
 
 downloads="$(mktemp -d)"
 base="https://github.com/noamsmart/ekolokoil/releases/download/assets-2026-12-22-f269c76"
@@ -32,12 +32,10 @@ for file in ekolokoil-assets-{01,02,03,04,05}.tar.gz \
 done
 
 (cd "$downloads" && sha256sum --check SHA256SUMS) || exit 1
-for archive in "$downloads"/*.tar.gz; do
-  tar --no-same-owner --no-same-permissions -xzf "$archive" || exit 1
-done
+python3 scripts/restore_release_assets.py "$downloads" || exit 1
 ```
 
-The archives contain `web/` paths and extract into the repository root. After download, the included files can be restored without requesting anything from the production site. The two TSV files contain exact per-file SHA-256, byte counts, archive names and paths. Keep the download directory until you have verified the extracted files; do not commit the archives or restored cache packs to Git.
+The archives contain `web/` paths. The restore script verifies each attachment and each archived member, adds missing assets, preserves all Git-tracked current files, and refuses conflicting untracked files. For the exact original historical source version, check out `30d5f82b0c417a3f7d8c39410c71e8d3ad8a9c74` in a separate clean clone, verify the attachments, and extract the six tar.gz archives into that repository root with GNU tar (`--no-same-owner --no-same-permissions`). After download, the included files can be restored without requesting anything from the production site. The two TSV files contain exact per-file SHA-256, byte counts, archive names and paths. Keep the download directory until you have verified the extracted files; do not commit the archives or restored cache packs to Git.
 
 All archive and member checksums were verified before publication; room 101's 44 art files were also extracted and verified in a network-isolated test. This confirms asset restoration, not a full offline gameplay/rendering test. The release intentionally excludes account/player databases, private or ambiguous uploads, review-excluded asset paths and credential-shaped values, mutable state, historical blog archives, stale content copies, and debugging probes. Prior content releases and an account-derived login fixture are omitted. The source retains the static subset of methods.json; private/account-shaped responses are omitted and catalog customer-owned fields are emptied. Some review-excluded art may require separate authorized recovery.
 
