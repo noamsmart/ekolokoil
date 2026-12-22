@@ -94,6 +94,8 @@ python3 scripts/apply_science_manifest_overlay.py --check
 python3 scripts/apply_science_manifest_overlay.py
 python3 scripts/apply_quest_icon_manifest_overlay.py --check
 python3 scripts/apply_quest_icon_manifest_overlay.py
+python3 scripts/apply_quest_icon_cache_overlay.py --check
+python3 scripts/apply_quest_icon_cache_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
@@ -118,3 +120,5 @@ The latest scoped server patch adds a bounded owner-specific natural floor recyc
 The subsequent client overlay contains exactly 25 scoped edits across the reviewed six pet-release and two WorldScene science-click bundles. It validates exact before/after checksums, requires four restored primary builds and marks four alternative/phone UI builds optional when not supplied by the reviewed public source archive. All eight outputs were tested against their exact scoped pre-release baselines; the primary public source remains recoverable, and no whole untracked client bundle or production config is published. The science click fix opens the verified public science URL and refreshes the relevant room descriptors without replacing other navigation.
 
 The current approved native quest icon sheet and quest-artwork catalog map 317 tasks to story-book and side-leaf symbols (208 story, 109 side). The narrow quest-icon manifest overlay updates only the exact native panel asset row and validates the tracked file size and Git blob hash. Preserve existing native animation and symbol IDs; no other manifest or player quest state is included.
+
+The quest icon cache overlay updates the two MapPanel variants with the exact native icon asset revision marker. The tracked primary MapPanel is required; the untracked alternative is optional and checked if supplied. Refresh the client after restoring to load the revised book/leaf icon sheet.
