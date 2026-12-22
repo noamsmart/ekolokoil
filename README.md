@@ -69,8 +69,10 @@ git apply --check patches/beginner-xp-public.patch
 git apply patches/beginner-xp-public.patch
 git apply --check patches/storage-quiz-xp-public.patch
 git apply patches/storage-quiz-xp-public.patch
+git apply --check patches/collection-pet-release-public.patch
+git apply patches/collection-pet-release-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' 'dc0bf13d727acff3079b8bd9df78af4b8de09afb2ff5044370cb2ae182f7dbc8' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' '4a653bf79ee9db79ea025ba563e96f8c649846a3a593e11e3fec5c67d8378a6d' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -80,6 +82,8 @@ python3 scripts/apply_tutorial_client_overlay.py --check
 python3 scripts/apply_tutorial_client_overlay.py
 python3 scripts/apply_storage_quiz_pet_client_overlay.py --check
 python3 scripts/apply_storage_quiz_pet_client_overlay.py
+python3 scripts/apply_collection_pet_science_client_overlay.py --check
+python3 scripts/apply_collection_pet_science_client_overlay.py
 python3 scripts/apply_sunshine_manifest_overlay.py --check
 python3 scripts/apply_sunshine_manifest_overlay.py
 python3 scripts/apply_lake_manifest_overlay.py --check
@@ -88,6 +92,8 @@ python3 scripts/apply_sandworm_manifest_overlay.py --check
 python3 scripts/apply_sandworm_manifest_overlay.py
 python3 scripts/apply_science_manifest_overlay.py --check
 python3 scripts/apply_science_manifest_overlay.py
+python3 scripts/apply_quest_icon_manifest_overlay.py --check
+python3 scripts/apply_quest_icon_manifest_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
@@ -105,3 +111,10 @@ The reviewed native sandworm artwork and public static pet catalogs are included
 
 ## Public science lab
 The science lab at `/fun/science` (and `/fun/science/`) is included as native website HTML, CSS and JavaScript with the updated Fun navigation and two native room sign/link descriptors. The narrow science manifest overlay validates and updates only those two room asset rows. `deploy/science-route-map.entries.conf` contains the two verified public website path-map entries; place them inside the existing authorized website path-to-file map, not as an independent server/location block. No full shared production nginx configuration is included. Both routes and the static JS/CSS were verified HTTP 200 with exact release hashes.
+
+## Collection help, Mist Peaks side quests, pet early release and science navigation
+The latest scoped server patch adds a bounded owner-specific natural floor recycling opportunity for eligible beginner collection tasks, with real pickup and per-task/item accounting, plus the confirmed early pet release procedure without adult farewell reward or refund. The static catalog adds twelve Mist Peaks side quests (317 total at this release), their native localized groups/stages and updated hints, and removes three disabled pet game offers. Previously approved custom pet level-1 adoption policy remains in force. No player records or release credentials are included.
+
+The subsequent client overlay contains exactly 25 scoped edits across the reviewed six pet-release and two WorldScene science-click bundles. It validates exact before/after checksums, requires four restored primary builds and marks four alternative/phone UI builds optional when not supplied by the reviewed public source archive. All eight outputs were tested against their exact scoped pre-release baselines; the primary public source remains recoverable, and no whole untracked client bundle or production config is published. The science click fix opens the verified public science URL and refreshes the relevant room descriptors without replacing other navigation.
+
+The current approved native quest icon sheet and quest-artwork catalog map 317 tasks to story-book and side-leaf symbols (208 story, 109 side). The narrow quest-icon manifest overlay updates only the exact native panel asset row and validates the tracked file size and Git blob hash. Preserve existing native animation and symbol IDs; no other manifest or player quest state is included.

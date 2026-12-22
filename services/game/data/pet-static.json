@@ -1,1 +1,4953 @@
-{"stores":[{"id":0,"animals":[{"id":100,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":101,"typeLevel":1,"maxAge":14,"price":500,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":102,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":200,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":201,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":202,"typeLevel":1,"maxAge":14,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":210,"typeLevel":256,"maxAge":18,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":220,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":221,"typeLevel":256,"maxAge":18,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":300,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":400,"typeLevel":2,"maxAge":20,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":401,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":500,"typeLevel":4,"maxAge":24,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":501,"typeLevel":4,"maxAge":24,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":600,"typeLevel":4,"maxAge":24,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":601,"typeLevel":4,"maxAge":24,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":701,"typeLevel":8,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":800,"typeLevel":8,"maxAge":30,"price":2400,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":801,"typeLevel":8,"maxAge":30,"price":2800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":900,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":901,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":1000,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":1001,"typeLevel":1,"maxAge":14,"price":650,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":2000,"typeLevel":16,"maxAge":27,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2010,"typeLevel":16,"maxAge":27,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2100,"typeLevel":32,"maxAge":28,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2200,"typeLevel":32,"maxAge":28,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2210,"typeLevel":32,"maxAge":28,"price":1250,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2310,"typeLevel":64,"maxAge":29,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2410,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":3000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":3010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":3040,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":4010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4040,"typeLevel":8192,"maxAge":30,"price":2500,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":14,"pioneerPoints":0},{"id":3,"typeLevel":64,"maxAge":29,"price":1350,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":703,"typeLevel":128,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":850,"typeLevel":8,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":700,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":211,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":301,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":2110,"typeLevel":32,"maxAge":28,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2400,"typeLevel":128,"maxAge":30,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":1100,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0},{"id":3050,"typeLevel":4096,"maxAge":24,"price":1100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":21,"price":50},{"id":10,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0}]},{"id":1,"animals":[{"id":100,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":200,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":1000,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":210,"typeLevel":256,"maxAge":18,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":101,"typeLevel":1,"maxAge":14,"price":500,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":102,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":201,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":202,"typeLevel":1,"maxAge":14,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":220,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":221,"typeLevel":256,"maxAge":18,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":300,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":400,"typeLevel":2,"maxAge":20,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":401,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":500,"typeLevel":4,"maxAge":24,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":501,"typeLevel":4,"maxAge":24,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":600,"typeLevel":4,"maxAge":24,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":601,"typeLevel":4,"maxAge":24,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":701,"typeLevel":8,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":800,"typeLevel":8,"maxAge":30,"price":2400,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":801,"typeLevel":8,"maxAge":30,"price":2800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":900,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":901,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":1001,"typeLevel":1,"maxAge":14,"price":650,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":2000,"typeLevel":16,"maxAge":27,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2010,"typeLevel":16,"maxAge":27,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2100,"typeLevel":32,"maxAge":28,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2200,"typeLevel":32,"maxAge":28,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2210,"typeLevel":32,"maxAge":28,"price":1250,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2310,"typeLevel":64,"maxAge":29,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2410,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":3000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":3010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":3040,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":4010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4040,"typeLevel":8192,"maxAge":30,"price":2500,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":14,"pioneerPoints":0},{"id":3,"typeLevel":64,"maxAge":29,"price":1350,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":703,"typeLevel":128,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":850,"typeLevel":8,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":700,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":211,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":301,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":2110,"typeLevel":32,"maxAge":28,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2400,"typeLevel":128,"maxAge":30,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":1100,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0},{"id":3050,"typeLevel":4096,"maxAge":24,"price":1100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":21,"price":50},{"id":10,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0}]},{"id":10,"animals":[{"id":100,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":101,"typeLevel":1,"maxAge":14,"price":500,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":102,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":1,"price":50},{"id":3,"price":50},{"id":5,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":1000,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":1001,"typeLevel":1,"maxAge":14,"price":650,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":2,"pioneerPoints":0},{"id":300,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":301,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":11,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":3,"pioneerPoints":0},{"id":500,"typeLevel":4,"maxAge":24,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":501,"typeLevel":4,"maxAge":24,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":4,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":5,"pioneerPoints":0},{"id":850,"typeLevel":8,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":701,"typeLevel":8,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":210,"typeLevel":256,"maxAge":18,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":211,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":220,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":221,"typeLevel":256,"maxAge":18,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":3000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":3010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":4010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":3040,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4040,"typeLevel":8192,"maxAge":30,"price":2500,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":14,"pioneerPoints":0},{"id":2000,"typeLevel":16,"maxAge":27,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2010,"typeLevel":16,"maxAge":27,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2100,"typeLevel":32,"maxAge":28,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2110,"typeLevel":32,"maxAge":28,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2200,"typeLevel":32,"maxAge":28,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2210,"typeLevel":32,"maxAge":28,"price":1250,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":3,"typeLevel":64,"maxAge":29,"price":1350,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2310,"typeLevel":64,"maxAge":29,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2400,"typeLevel":128,"maxAge":30,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":2410,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":700,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":703,"typeLevel":128,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":3050,"typeLevel":4096,"maxAge":24,"price":1100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":21,"price":50},{"id":10,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0}]},{"id":11,"animals":[{"id":200,"typeLevel":1,"maxAge":14,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":201,"typeLevel":1,"maxAge":14,"price":600,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":202,"typeLevel":1,"maxAge":14,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":4,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":401,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":400,"typeLevel":2,"maxAge":20,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":7,"price":50},{"id":2,"price":50},{"id":8,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":4,"pioneerPoints":0},{"id":900,"typeLevel":2,"maxAge":20,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":901,"typeLevel":2,"maxAge":20,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":10,"price":50},{"id":5,"price":50},{"id":6,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":600,"typeLevel":4,"maxAge":24,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":601,"typeLevel":4,"maxAge":24,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":16,"price":50},{"id":17,"price":50},{"id":18,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":800,"typeLevel":8,"maxAge":30,"price":2400,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":801,"typeLevel":8,"maxAge":30,"price":2800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":210,"typeLevel":256,"maxAge":18,"price":150,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":1,"pioneerPoints":0},{"id":211,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":220,"typeLevel":256,"maxAge":18,"price":700,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":221,"typeLevel":256,"maxAge":18,"price":800,"quizId":0,"foodGroup":1,"foods":[{"id":21,"price":50},{"id":20,"price":50},{"id":9,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":3000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":3010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4000,"typeLevel":4096,"maxAge":24,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":8,"pioneerPoints":0},{"id":4010,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":4020,"typeLevel":4096,"maxAge":24,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":3030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":3040,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":24,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4030,"typeLevel":8192,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":12,"pioneerPoints":0},{"id":4040,"typeLevel":8192,"maxAge":30,"price":2500,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":6,"price":50},{"id":26,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":14,"pioneerPoints":0},{"id":2000,"typeLevel":16,"maxAge":27,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2010,"typeLevel":16,"maxAge":27,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2100,"typeLevel":32,"maxAge":28,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2110,"typeLevel":32,"maxAge":28,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2200,"typeLevel":32,"maxAge":28,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2210,"typeLevel":32,"maxAge":28,"price":1250,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":3,"typeLevel":64,"maxAge":29,"price":1350,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2310,"typeLevel":64,"maxAge":29,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2400,"typeLevel":128,"maxAge":30,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":2410,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":700,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":703,"typeLevel":128,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":1100,"typeLevel":2,"maxAge":20,"price":750,"quizId":0,"foodGroup":1,"foods":[{"id":23,"price":50},{"id":24,"price":50},{"id":25,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0},{"id":3050,"typeLevel":4096,"maxAge":24,"price":1100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":21,"price":50},{"id":10,"price":50}],"cleanPrice":15,"itemId":0,"playerLevel":1,"pioneerPoints":0}]},{"id":30,"animals":[{"id":2000,"typeLevel":16,"maxAge":27,"price":900,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2010,"typeLevel":16,"maxAge":27,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":15,"price":50},{"id":4,"price":50},{"id":7,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":7,"pioneerPoints":0},{"id":2100,"typeLevel":32,"maxAge":28,"price":1000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2110,"typeLevel":32,"maxAge":28,"price":1050,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":9,"pioneerPoints":0},{"id":2200,"typeLevel":32,"maxAge":28,"price":1200,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2210,"typeLevel":32,"maxAge":28,"price":1250,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":3,"typeLevel":64,"maxAge":29,"price":1350,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2310,"typeLevel":64,"maxAge":29,"price":1400,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":11,"pioneerPoints":0},{"id":2400,"typeLevel":128,"maxAge":30,"price":1800,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":2410,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":13,"price":50},{"id":19,"price":50},{"id":12,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":700,"typeLevel":128,"maxAge":30,"price":2000,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0},{"id":703,"typeLevel":128,"maxAge":30,"price":2100,"quizId":0,"foodGroup":1,"foods":[{"id":14,"price":50},{"id":15,"price":50},{"id":4,"price":50}],"cleanPrice":15,"itemId":50117,"playerLevel":13,"pioneerPoints":0}]}],"games":[{"id":3,"url":"AirHockey","size":1,"bath":false},{"id":4,"url":"AnimalRunning","size":999,"bath":false},{"id":5,"url":"BasketBall","size":999,"bath":false},{"id":6,"url":"CollectHearts","size":999,"bath":false},{"id":7,"url":"FourInRow","size":1,"bath":false},{"id":8,"url":"MemoryCards","size":1,"bath":false},{"id":9,"url":"ShowerGame","size":1,"bath":true}],"defaultStoreId":1,"defaultAnimalId":1,"firstQuizId":0,"missYouDays":0,"needTickMinutes":120,"enabled":true,"gamePrice":15,"hash":"e86458e3e3ca33f5"}
+{
+  "stores": [
+    {
+      "id": 0,
+      "animals": [
+        {
+          "id": 100,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 101,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 102,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 200,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 201,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 202,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 210,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 220,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 221,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 300,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 400,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 401,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 500,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 501,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 600,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 601,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 701,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 800,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 801,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 900,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 901,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1000,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1001,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 650,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2000,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2010,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2100,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2200,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2210,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1250,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2310,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2410,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 14,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1350,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 703,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 850,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 700,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 211,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 301,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2110,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2400,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1100,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3050,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 10,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "animals": [
+        {
+          "id": 100,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 200,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1000,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 210,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 101,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 102,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 201,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 202,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 220,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 221,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 300,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 400,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 401,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 500,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 501,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 600,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 601,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 701,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 800,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 801,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 900,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 901,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1001,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 650,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2000,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2010,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2100,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2200,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2210,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1250,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2310,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2410,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 14,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1350,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 703,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 850,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 700,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 211,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 301,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2110,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2400,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1100,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3050,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 10,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "animals": [
+        {
+          "id": 100,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 101,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 102,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 1,
+              "price": 50
+            },
+            {
+              "id": 3,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1000,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1001,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 650,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 2,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 300,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 301,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 11,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 3,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 500,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 501,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 5,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 850,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 701,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 210,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 211,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 220,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 221,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 14,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2000,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2010,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2100,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2110,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2200,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2210,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1250,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1350,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2310,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2400,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2410,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 700,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 703,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3050,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 10,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "animals": [
+        {
+          "id": 200,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 201,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 600,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 202,
+          "typeLevel": 1,
+          "maxAge": 14,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 401,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 400,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 7,
+              "price": 50
+            },
+            {
+              "id": 2,
+              "price": 50
+            },
+            {
+              "id": 8,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 4,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 900,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 901,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 10,
+              "price": 50
+            },
+            {
+              "id": 5,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 600,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 601,
+          "typeLevel": 4,
+          "maxAge": 24,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 16,
+              "price": 50
+            },
+            {
+              "id": 17,
+              "price": 50
+            },
+            {
+              "id": 18,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 800,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 801,
+          "typeLevel": 8,
+          "maxAge": 30,
+          "price": 2800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 210,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 150,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 211,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 220,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 700,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 221,
+          "typeLevel": 256,
+          "maxAge": 18,
+          "price": 800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 9,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4000,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 8,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4010,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4020,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4030,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 12,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 4040,
+          "typeLevel": 8192,
+          "maxAge": 30,
+          "price": 2500,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            },
+            {
+              "id": 26,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 14,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2000,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2010,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2100,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2110,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2200,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2210,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1250,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1350,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2310,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2400,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2410,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 700,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 703,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1100,
+          "typeLevel": 2,
+          "maxAge": 20,
+          "price": 750,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 23,
+              "price": 50
+            },
+            {
+              "id": 24,
+              "price": 50
+            },
+            {
+              "id": 25,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3050,
+          "typeLevel": 4096,
+          "maxAge": 24,
+          "price": 1100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 21,
+              "price": 50
+            },
+            {
+              "id": 10,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "animals": [
+        {
+          "id": 2000,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 900,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2010,
+          "typeLevel": 16,
+          "maxAge": 27,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            },
+            {
+              "id": 7,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 7,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2100,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2110,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1050,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 9,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2200,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1200,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2210,
+          "typeLevel": 32,
+          "maxAge": 28,
+          "price": 1250,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 3,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1350,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2310,
+          "typeLevel": 64,
+          "maxAge": 29,
+          "price": 1400,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 11,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2400,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 1800,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 2410,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 13,
+              "price": 50
+            },
+            {
+              "id": 19,
+              "price": 50
+            },
+            {
+              "id": 12,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 700,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2000,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 703,
+          "typeLevel": 128,
+          "maxAge": 30,
+          "price": 2100,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 14,
+              "price": 50
+            },
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 4,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 50117,
+          "playerLevel": 13,
+          "pioneerPoints": 0
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": 3,
+      "url": "AirHockey",
+      "size": 1,
+      "bath": false
+    },
+    {
+      "id": 7,
+      "url": "FourInRow",
+      "size": 1,
+      "bath": false
+    },
+    {
+      "id": 8,
+      "url": "MemoryCards",
+      "size": 1,
+      "bath": false
+    },
+    {
+      "id": 9,
+      "url": "ShowerGame",
+      "size": 1,
+      "bath": true
+    }
+  ],
+  "defaultStoreId": 1,
+  "defaultAnimalId": 1,
+  "firstQuizId": 0,
+  "missYouDays": 0,
+  "needTickMinutes": 120,
+  "enabled": true,
+  "gamePrice": 15,
+  "hash": "e86458e3e3ca33f5"
+}

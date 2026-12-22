@@ -1,0 +1,295 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -2173,6 +2173,7 @@
+   if (p.throwToken) { const ts = THROW_LIVE.get(p.throwToken) || throwLoad(p.throwToken, p.playerId); if (ts) { if (ts.out && ts.balls) throwRefundBalls(ts); throwCleanup(ts); } p.throwToken = null; } // FIX(2026-12-20 alan fixround1, bingame): leaving/disconnect refunds unthrown items
+   const from = p.roomId;
+   if (!from) return null;
++  clearQuestRecycle(p,false);
+   roomSet(from).delete(p);
+   p.roomId = null;
+   const frame = { t: 'ev.player.left', d: { playerId: p.playerId } };
+@@ -2932,6 +2933,128 @@
+ }
+ const RECYCLE_POINTS = new Map((RECYCLE_CATALOG && Array.isArray(RECYCLE_CATALOG.trash) ? RECYCLE_CATALOG.trash : []).map((t) => [Number(t.id), Math.max(1, Math.trunc(Number(t.points) || 1))]));
+ let recycleSeq = 1;
++// A beginner on an accepted collection quest may find one extra natural
++// floor item at a time near that quest's giver or recipient. Private item IDs
++// share the floor ID sequence, but ownership and remaining help are server-only.
++const QUEST_RECYCLE_BY_PLAYER = new Map();
++const QUEST_RECYCLE_BY_ID = new Map();
++const QUEST_RECYCLE_COOLDOWN = new WeakMap();
++const QUEST_RECYCLE_MAX_LEVEL = 3;
++function questRecycleOwnerId(p) { return Number(p?.playerId)||0; }
++function questRecycleLedger(p) {
++  const value=p.eco?.questRecycleHelp;
++  return value && typeof value==='object' && !Array.isArray(value) ? value : {};
++}
++function questRecycleCandidates(p) {
++  if (!p || !p.conn || p.deleted || !p.tutorialDone || !p.roomId || p.inHouse || !questRecycleOwnerId(p)) return [];
++  if (roomIsInactive(p.roomId)) return [];
++  const def=roomDef(p.roomId);
++  if (!def || !Array.isArray(def.npcs)) return [];
++  const candidates=[], ledger=questRecycleLedger(p);
++  for(const q of activeQuestTasksFor(p)){
++    if(Number(q.type)!==9 || q.premium || Number(q.level)<1 || Number(q.level)>QUEST_RECYCLE_MAX_LEVEL || Number(q.level)>Number(p.level) || !lomiQuestEligible(p,q)) continue;
++    const npc=def.npcs.find(n=>Number(n.id)===Number(q.startNpc)||Number(n.id)===Number(q.endNpc));
++    if(!npc)continue;
++    for(const c of q.collect||[]){
++      const itemId=Number(c.itemId),qty=Math.max(0,Math.trunc(Number(c.qty)||0));
++      if(!qty||!RECYCLE_POINTS.has(itemId))continue;
++      const own=Math.max(0,Math.trunc(Number(p.recycle?.[String(itemId)])||0));
++      const used=Math.max(0,Math.trunc(Number(ledger[String(q.taskId)]?.[String(itemId)])||0));
++      if(own>=qty||used>=qty)continue;
++      candidates.push({taskId:Number(q.taskId),itemId,qty,npc,own,used,level:Number(q.level)});
++    }
++  }
++  // Story and lower-level missions first, then item order. Existing valid
++  // opportunity is retained until picked or invalidated (no reshuffling).
++  return candidates.sort((a,b)=>a.level-b.level||a.taskId-b.taskId);
++}
++function questRecycleCandidate(p, f) {
++  return questRecycleCandidates(p).find(c=>c.taskId===f.taskId&&c.itemId===f.itemId)||null;
++}
++function questRecyclePosition(p, npc) {
++  const room=String(p.roomId),grid=roomGrid(room);
++  if(!grid)return null; // no unverified placement
++  const placed=recycleFloorOf(room);
++  const anchor=[Number(npc.x),Number(npc.y)];
++  const origins=Number.isFinite(anchor[0])&&Number.isFinite(anchor[1])?[anchor,[Number(p.x),Number(p.y)]]:[[Number(p.x),Number(p.y)]];
++  for(const [ax,ay] of origins){
++    if(!Number.isFinite(ax)||!Number.isFinite(ay))continue;
++    // Use native walkable tile centers, near the relevant resident or player,
++    // spaced from other visible trash and not directly under the avatar.
++    const choices=[];
++    for(let r=0;r<grid.rows;r++)for(let c=0;c<grid.cols;c++){
++      const x=Math.round(grid.x0+(c+.5)*grid.tile),y=Math.round(grid.startY+(r+.5)*grid.tile);
++      if(x<65||x>895||y<215||y>560)continue;
++      const d=Math.hypot(x-ax,y-ay);
++      if(d<65||d>220||Math.hypot(x-p.x,y-p.y)<45||placed.some(f=>Math.hypot(x-f.x,y-f.y)<55))continue;
++      if(![[0,0],[20,0],[-20,0],[0,20],[0,-20]].every(([dx,dy])=>gridPointAllowed(grid,p,x+dx,y+dy)))continue;
++      choices.push([x,y]);
++    }
++    for(let i=0,n=Math.min(16,choices.length);i<n;i++){
++      const k=Math.floor(Math.random()*choices.length),pos=choices.splice(k,1)[0];
++      if(roomReachable(room,p,p.x,p.y,pos[0],pos[1]))return pos;
++    }
++  }
++  return null;
++}
++function clearQuestRecycle(p, notify=true) {
++  const key=questRecycleOwnerId(p),f=QUEST_RECYCLE_BY_PLAYER.get(key);
++  if(!f || f.owner!==p)return;
++  QUEST_RECYCLE_BY_PLAYER.delete(key);QUEST_RECYCLE_BY_ID.delete(f.instanceId);
++  if(notify&&p.conn&&String(p.roomId)===f.roomId)sendFrame(p.conn,{t:'ev.eco.recycle.removed',d:{instanceId:f.instanceId}});
++}
++function questRecycleWire(f) { return {instanceId:f.instanceId,itemId:f.itemId,x:f.x,y:f.y}; }
++function syncQuestRecycle(p, announce=true) {
++  const key=questRecycleOwnerId(p);
++  if(!key)return null;
++  const old=QUEST_RECYCLE_BY_PLAYER.get(key);
++  if(old){
++    if(old.owner===p&&old.roomId===String(p.roomId)&&questRecycleCandidate(p,old))return old;
++    clearQuestRecycle(old.owner,true);
++  }
++  if((QUEST_RECYCLE_COOLDOWN.get(p)||0)>Date.now())return null;
++  const c=questRecycleCandidates(p)[0];
++  if(!c)return null;
++  const pos=questRecyclePosition(p,c.npc);
++  if(!pos)return null;
++  const f={owner:p,instanceId:recycleSeq++,taskId:c.taskId,itemId:c.itemId,x:pos[0],y:pos[1],roomId:String(p.roomId)};
++  QUEST_RECYCLE_BY_PLAYER.set(key,f);QUEST_RECYCLE_BY_ID.set(f.instanceId,f);
++  if(announce&&p.conn)sendFrame(p.conn,{t:'ev.eco.recycle.spawned',d:{roomId:f.roomId,...questRecycleWire(f)}});
++  return f;
++}
++function questRecycleNear(p,f) {
++  // The authoritative move endpoint is updated on move.request, so also
++  // allow passage along a recent move segment when a native touch occurs.
++  if(Math.hypot(p.x-f.x,p.y-f.y)<=95)return true;
++  const m=p.move;
++  if(!m||Date.now()>m.startedAt+m.durationMs+1500)return false;
++  const vx=m.toX-m.fromX,vy=m.toY-m.fromY,den=vx*vx+vy*vy;
++  if(!den)return false;
++  const t=Math.max(0,Math.min(1,((f.x-m.fromX)*vx+(f.y-m.fromY)*vy)/den));
++  return Math.hypot(f.x-(m.fromX+t*vx),f.y-(m.fromY+t*vy))<=95;
++}
++function pickQuestRecycle(c,seq,f) {
++  const p=c.player;
++  if(f.owner!==p||String(p.roomId)!==f.roomId)return sendErr(c,seq,'NOT_OWNED');
++  const need=questRecycleCandidate(p,f);
++  if(!need){clearQuestRecycle(p,true);return sendErr(c,seq,'NOT_OWNED');}
++  if(!questRecycleNear(p,f))return sendErr(c,seq,'NOT_FOUND');
++  // Award only after a real pickup. The persistent per-task/item budget
++  // bounds help even if the player deposits, leaves, reconnects, or restarts.
++  const prevEco=p.eco,prevRecycle=p.recycle,prevDirty=p.dirty;
++  const ledger={...questRecycleLedger(p)},tid=String(f.taskId),iid=String(f.itemId);
++  ledger[tid]={...(ledger[tid]||{}),[iid]:need.used+1};
++  p.eco={...(p.eco||{}),questRecycleHelp:ledger};
++  p.recycle={...(p.recycle||{})};
++  recycleAdd(p,f.itemId,1);
++  if(!persist(p)){p.eco=prevEco;p.recycle=prevRecycle;p.dirty=prevDirty;return sendErr(c,seq,'SERVER_ERROR');}
++  clearQuestRecycle(p,false);
++  QUEST_RECYCLE_COOLDOWN.set(p,Date.now()+2500);
++  questRefresh(p,{push:true});
++  sendOk(c,seq,{instanceId:f.instanceId,itemId:f.itemId,quantity:1,replayed:false});
++  if(p.conn)sendFrame(p.conn,{t:'ev.eco.recycle.picked',d:{instanceId:f.instanceId,byPlayerId:p.playerId}});
++  setTimeout(()=>{if(p.conn)syncQuestRecycle(p,true)},2600).unref();
++}
+ function recycleFloorOf(roomId) {
+   const out = [];
+   for (const f of RECYCLE_FLOOR.values()) if (String(f.roomId) === String(roomId)) out.push(f);
+@@ -2981,6 +3104,7 @@
+   return next;
+ }
+ function recycleNotifyRoom(roomId, except) {
++  if(except&&String(except.roomId)===String(roomId))syncQuestRecycle(except,false);
+   for (const f of recycleFeed(roomId)) broadcast(roomId, except || null, { t: 'ev.eco.recycle.spawned', d: { roomId: String(roomId), instanceId: f.instanceId, itemId: f.itemId, x: f.x, y: f.y } });
+ }
+ 
+@@ -4073,6 +4197,7 @@
+     questRefresh(p, { push: true });
+     const st = questStateOf(p, taskId);
+     sendOk(c, seq, { task: publicQuestTask(q,st.state,st.progress) });
++    syncQuestRecycle(p,true);
+   },
+   'quest.check'(c, seq, d) {
+     const p = c.player;
+@@ -4169,6 +4294,7 @@
+     // רענון אחרון: הפריט שנמסר יצא מהתיק, ומשימות אחרות עשויות להתקדם בעקבותיו
+     questRefresh(p, { push: true });
+     sendOk(c, seq, { taskId, questId: q.questId, gold, xp, credits, item, wallet: walletOf(p, up), replayed: false, tasks: questTasksFor(p) });
++    syncQuestRecycle(p,true);
+   },
+   'quest.help.candidates'(c, seq) { sendOk(c, seq, { gameId: 0, left: 0, seconds: 0, buddies: [] }); },
+   'quest.help.ask'(c, seq) { sendOk(c, seq, { helpId: 0, gameId: 0, left: 0, seconds: 0, name: '' }); },
+@@ -4296,18 +4422,70 @@
+   'game.paper'(c, seq) { sendOk(c, seq, {}); },
+ 
+   // ---- חיות מחמד
+-  'pet.get'(c, seq) {
++  'pet.get'(c, seq, d) {
+     const p = c.player;
+     refreshPetLifecycle(p);
+     const queue = Array.isArray(p.eco?.petFarewells) ? p.eco.petFarewells : [];
+     const farewell = queue[0] || null;
+     const pet = !farewell && p.pets && p.pets[0] && Number(p.pets[0].daysLeft) > 0 ? p.pets[0] : null;
++    // New clients opt in to a per-adoption identity; old strict clients receive
++    // the original response. Legacy pets get an identity only when requested.
++    if (d?.releaseV2 === true && pet && !/^[A-Za-z0-9_-]{43}$/.test(String(pet.releaseToken || ''))) {
++      const previous = pet.releaseToken;
++      pet.releaseToken = randomBytes(32).toString('base64url');
++      if (!persist(p)) { if (previous === undefined) delete pet.releaseToken; else pet.releaseToken = previous; }
++    }
+     sendOk(c, seq, {
+       pet: pet ? petView(pet) : null, dead: farewell ? { ...petView(farewell), animal: { ...petView(farewell).animal, itemId: 0 } } : null, trainerLevel: p.level,
+       adopted: (p.pets || []).length + (Array.isArray(p.eco?.petReleaseHistory) ? p.eco.petReleaseHistory.length : 0),
+-      gold: p.gold, premium: false, hidden: !pet || !p.petVisible
++      gold: p.gold, premium: false, hidden: !pet || !p.petVisible,
++      ...(d?.releaseV2 === true ? { releaseToken: pet && /^[A-Za-z0-9_-]{43}$/.test(String(pet.releaseToken || '')) ? pet.releaseToken : null } : {})
+     });
+     if (farewell) { p.eco.petFarewells = queue.slice(1); persist(p); }
++  },
++  'pet.release'(c, seq, d) {
++    const p = c.player;
++    const token = String(d?.token || '');
++    if (d?.confirm !== true || !/^[A-Za-z0-9_-]{43}$/.test(token)) return sendErr(c, seq, 'BAD_REQUEST');
++    if (!take(c, 'pet-release', 4, .5)) return sendErr(c, seq, 'RATE_LIMITED', { retryAfterMs: 1000 });
++    const eco = p.eco && typeof p.eco === 'object' && !Array.isArray(p.eco) ? p.eco : (p.eco = {});
++    const oldHistory = Array.isArray(eco.petReleaseHistory) ? eco.petReleaseHistory : [];
++    if (oldHistory.some(h => h.releaseReason === 'early' && h.releaseToken === token)) {
++      return sendOk(c, seq, { released: true, replayed: true, adopted: (p.pets || []).length + oldHistory.length });
++    }
++    refreshPetLifecycle(p);
++    // Maturity can advance between panel open and confirmation. Preserve the
++    // genuine queued farewell and never end another (even identical) pet.
++    if (Array.isArray(eco.petFarewells) && eco.petFarewells.length) return sendErr(c, seq, 'PET_NOT_ALLOWED');
++    const pet = p.pets && p.pets[0];
++    if (!pet) return sendErr(c, seq, 'PET_NONE');
++    if (pet.releaseToken !== token || !(Number(pet.daysLeft) > 0)) return sendErr(c, seq, 'PET_NOT_FOUND');
++    const animal = findAnimal(pet.animalId);
++    const departure = { animalId: pet.animalId, typeLevel: pet.typeLevel || animal?.typeLevel || 1,
++      firstName: pet.firstName, lastName: pet.lastName, adoptedAt: pet.adoptedAt,
++      adoptDay: pet.adoptDay, daysLeft: pet.daysLeft, size: Math.min(4, Math.max(1, Number(pet.size) || 1)),
++      maxAge: animal?.maxAge || pet.maxAge || 14, releasedAt: now(), releasedDay: israelToday(),
++      releaseReason: 'early', releaseToken: token };
++    const previousPets = p.pets, previousVisible = p.petVisible, previousHistory = eco.petReleaseHistory, previousDirty = p.dirty;
++    eco.petReleaseHistory = oldHistory.concat([departure]);
++    p.pets = previousPets.slice(1);
++    p.petVisible = false;
++    // Record the early departure, never queue an adult reward or refund,
++    // and acknowledge only after the same persisted row owns the change.
++    if (!persist(p)) {
++      p.pets = previousPets; p.petVisible = previousVisible; p.dirty = previousDirty;
++      if (previousHistory === undefined) delete eco.petReleaseHistory; else eco.petReleaseHistory = previousHistory;
++      return sendErr(c, seq, 'SERVER_ERROR');
++    }
++    // Paid care rounds for the departed animal cannot affect a later pet.
++    for (const [gameToken, round] of PET_GAMES) if (round.playerId === p.playerId) PET_GAMES.delete(gameToken);
++    if (p.round) {
++      const round = roundLoad(p.round);
++      if (round && round.playerId === p.playerId && round.kind === 'pet.clean') { roundDrop(p.round); p.round = null; }
++    }
++    sendFrame(c, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } });
++    if (p.roomId) broadcastVisible(p.roomId, p, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } }, null);
++    sendOk(c, seq, { released: true, replayed: false, adopted: p.pets.length + eco.petReleaseHistory.length });
+   },
+   'pet.show'(c, seq) {
+     const p = c.player;
+@@ -4634,14 +4812,15 @@
+     const pet = {
+       animalId, typeLevel: Math.trunc(Number(animal.typeLevel) || 1), size: 1,
+       firstName, lastName, daysLeft: Math.max(1, Math.trunc(Number(animal.maxAge) || 14)),
+-      happy: 100, clean: 100, food: 100, adoptedAt: now(), needsTickAt: Date.now(), adoptDay: israelToday(), hidden: false
++      happy: 100, clean: 100, food: 100, adoptedAt: now(), needsTickAt: Date.now(), adoptDay: israelToday(), hidden: false, releaseToken: randomBytes(32).toString('base64url')
+     };
+     p.pets = [pet].concat(Array.isArray(p.pets) ? p.pets : []);
+     p.petVisible = true;
+     if (buyPasses) { buyPasses.delete(needQuiz); passDelete(p.playerId, needQuiz); } // FIX(2026-12-20 alan fixround1, petpass): the pass is single-use in both stores
+     console.log('[petflow] pet.buy player=' + p.playerId + ' -> OK animal=' + animalId + ' price=' + price + ' gold=' + p.gold);
+-    persist(p);
+-    sendOk(c, seq, { pet: petView(pet), trainerLevel: p.level, price, gold: p.gold, replayed: false });
++    const saved = persist(p);
++    sendOk(c, seq, { pet: petView(pet), trainerLevel: p.level, price, gold: p.gold, replayed: false,
++      ...(d.releaseV2 === true && saved ? { releaseToken: pet.releaseToken } : {}) });
+     sendFrame(c, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: petDisplay(pet) } });
+     broadcastPet(p);
+   },
+@@ -5299,7 +5478,9 @@
+   },
+   'eco.recycle.floor'(c, seq) {
+     const p = c.player;
+-    const items = p.roomId ? recycleFloorOf(p.roomId).map((f) => ({ instanceId: f.instanceId, itemId: f.itemId, x: f.x, y: f.y })) : [];
++    const items = p.roomId ? recycleFloorOf(p.roomId).map(questRecycleWire) : [];
++    const f=syncQuestRecycle(p,false);
++    if(f)items.push(questRecycleWire(f));
+     sendOk(c, seq, { items });
+   },
+   'eco.recycle.deposit'(c, seq, d) {
+@@ -5326,6 +5507,8 @@
+   'eco.recycle.pick'(c, seq, d) {
+     const p = c.player;
+     const instanceId = Math.trunc(Number(d.instanceId) || 0);
++    const personal=QUEST_RECYCLE_BY_ID.get(instanceId);
++    if(personal)return pickQuestRecycle(c,seq,personal);
+     const f = RECYCLE_FLOOR.get(instanceId);
+     if (!f || !p.roomId || String(f.roomId) !== String(p.roomId)) return sendErr(c, seq, 'NOT_FOUND');
+     RECYCLE_FLOOR.delete(instanceId);
+@@ -5334,6 +5517,7 @@
+     persist(p);
+     sendOk(c, seq, { instanceId, itemId: f.itemId, quantity: 1, replayed: false });
+     if (p.roomId) broadcast(p.roomId, p, { t: 'ev.eco.recycle.picked', d: { instanceId, byPlayerId: p.playerId } });
++    syncQuestRecycle(p,true);
+   },
+ 
+   // ---- אחסון וכרטיסים
+@@ -8037,9 +8221,11 @@
+ });
+ 
+ setInterval(() => {
++  for(const f of QUEST_RECYCLE_BY_ID.values())if(!f.owner.conn||f.owner.deleted||String(f.owner.roomId)!==f.roomId||f.owner.inHouse)clearQuestRecycle(f.owner,false);
+   for (const [roomId, set] of roomSets) {
+     if (!set || set.size === 0) continue;
+     for (const f of recycleFeed(roomId, 1)) broadcast(roomId, null, { t: 'ev.eco.recycle.spawned', d: { roomId: String(roomId), instanceId: f.instanceId, itemId: f.itemId, x: f.x, y: f.y } });
++    for(const p of set)if(p.conn)syncQuestRecycle(p,true);
+   }
+ }, 15000).unref();
+ 
