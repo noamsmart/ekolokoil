@@ -1,0 +1,241 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -1012,6 +1012,7 @@
+       if (petApplyDecay(pet)) touched = true; // FIX(2026-12-20 alan fixround3, w8a item27)
+       if (touched) p.dirty = true;
+     }
++    if (syncPetLifecycle(p, false)) p.dirty = true; // lazy release; never bulk mutate existing accounts
+     try { const h = JSON.parse(row.house); if (h && typeof h === 'object') p.house = h; } catch (e) {}
+     if (recoverClothesFromHouseStorage(p)) { p.dirty = true; persist(p); }
+     if (normalizeHouse(p)) p.dirty = true;
+@@ -2091,14 +2092,14 @@
+ // משתנה 37 של השחקן: מזהה החיה, הרמה והגודל
+ function petVar(p) {
+   const pet = p.pets && p.pets.length ? p.pets[0] : null;
+-  if (!pet || p.petVisible === false) return '0';
++  if (!pet || p.petVisible === false || Number(pet.daysLeft) === 0) return '0';
+   const d = petDisplay(pet);
+   return JSON.stringify({ 0: d.animalId, 1: d.typeLevel, 3: d.size });
+ }
+ // שליחת החיה של השחקן לחדר
+ function broadcastPet(p) {
+   const pet = p.pets && p.pets.length ? p.pets[0] : null;
+-  if (!pet || p.petVisible === false) return;
++  if (!pet || p.petVisible === false || Number(pet.daysLeft) === 0) return;
+   const d = petDisplay(pet);
+   if (!p.roomId) return;
+   broadcastVisible(p.roomId, p, { t: 'ev.pet.room', d: { pets: [{ playerId: p.playerId, pet: d }] } }, null);
+@@ -3093,20 +3094,58 @@
+     pet.needsTickAt = Number(pet.needsTickAt) + ticks * tickMs;
+     changed = true;
+   }
+-  if (!pet.adoptDay) { pet.adoptDay = Number(pet.adoptedAt) > 0 ? israelDateOf(Number(pet.adoptedAt) * 1000) : israelToday(); changed = true; }
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(pet.adoptDay || '')) || !Number.isFinite(Date.parse(String(pet.adoptDay) + 'T00:00:00Z'))) { pet.adoptDay = Number(pet.adoptedAt) > 0 ? israelDateOf(Number(pet.adoptedAt) * 1000) : israelToday(); changed = true; }
+   const ageDays = Math.max(0, Math.round((Date.parse(dayStamp() + 'T00:00:00Z') - Date.parse(String(pet.adoptDay) + 'T00:00:00Z')) / 86400000));
+   const maxAge = Math.max(1, Math.trunc(Number((findAnimal(pet.animalId) || {}).maxAge) || Number(pet.maxAge) || 14));
+   const dl = Math.max(0, maxAge - ageDays);
+-  if (Math.trunc(Number(pet.daysLeft) || 0) !== dl) { pet.daysLeft = dl; changed = true; }
++  if (Math.trunc(Number(pet.daysLeft) || 0) !== dl || pet.daysLeft === undefined) { pet.daysLeft = dl; changed = true; }
++  // Native MyAnimal derives size as 5-ceil(4*daysLeft/maxAge). Size 5
++  // belongs to the farewell, not to the four live VecMovie root labels.
++  const size = Math.min(4, Math.max(1, 5 - Math.ceil(4 * dl / maxAge)));
++  if (Math.trunc(Number(pet.size) || 0) !== size) { pet.size = size; changed = true; }
+   return changed;
+ }
++// Release only the active, known species when its own age reaches maturity.
++// Retain a minimal historical record and queued original farewell; no mass
++// migration and no deletion of the older legacy stacked pets.
++function syncPetLifecycle(p, notify = true) {
++  const pet = p.pets && p.pets.length ? p.pets[0] : null;
++  if (!pet) return false;
++  const previousSize = Number(pet.size) || 1;
++  let changed = petApplyDecay(pet);
++  if (!p.eco || typeof p.eco !== 'object' || Array.isArray(p.eco)) p.eco = {};
++  const queued = Array.isArray(p.eco.petFarewells) ? p.eco.petFarewells : [];
++  const animal = findAnimal(pet.animalId);
++  if (animal && Number(pet.daysLeft) === 0 && queued.length === 0) {
++    const farewell = { animalId: pet.animalId, typeLevel: pet.typeLevel || animal.typeLevel || 1,
++      firstName: pet.firstName, lastName: pet.lastName, adoptedAt: pet.adoptedAt,
++      adoptDay: pet.adoptDay, daysLeft: 0, size: 4, maxAge: animal.maxAge,
++      releasedAt: now(), releasedDay: israelToday() };
++    p.eco.petFarewells = [farewell];
++    const history = Array.isArray(p.eco.petReleaseHistory) ? p.eco.petReleaseHistory : [];
++    p.eco.petReleaseHistory = history.concat([farewell]);
++    p.pets = p.pets.slice(1); p.petVisible = false;
++    if (notify) {
++      if (p.conn) sendFrame(p.conn, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } });
++      if (p.roomId) broadcastVisible(p.roomId, p, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } }, null);
++    }
++    return true;
++  }
++  if (notify && Number(pet.daysLeft) > 0 && previousSize !== pet.size && p.petVisible !== false) {
++    if (p.conn) sendFrame(p.conn, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: petDisplay(pet) } });
++    broadcastPet(p);
++  }
++  return changed;
++}
++function refreshPetLifecycle(p) { if (syncPetLifecycle(p)) persist(p); }
++function currentPet(p) { refreshPetLifecycle(p); const pet = p.pets && p.pets[0]; return pet && Number(pet.daysLeft) > 0 ? pet : null; }
+ function petView(pet) {
+   const animal = findAnimal(pet.animalId) || {
+     id: pet.animalId, typeLevel: pet.typeLevel || 1, maxAge: 14, price: 0, quizId: 0, foodGroup: 1,
+     foods: [], cleanPrice: 0, itemId: 0, playerLevel: 1, pioneerPoints: 0
+   };
+   return {
+-    animal, daysLeft: Math.max(1, pet.daysLeft || 0), size: Math.min(5, Math.max(1, pet.size || 1)),
++    animal, daysLeft: Math.max(0, Number(pet.daysLeft) || 0), size: Math.min(4, Math.max(1, pet.size || 1)),
+     firstName: Math.max(1, pet.firstName || 0), lastName: Math.max(1, pet.lastName || 0),
+     daysSinceUpdate: Math.max(1, Number(pet.daysSinceUpdate) || 1)
+   };
+@@ -3647,6 +3686,14 @@
+   const groupId = Math.trunc(Number(view && view.groupId) || 0);
+   return groupId > 0 ? (QUESTS_BY_GROUP_ID.get(groupId) || []) : QUESTS;
+ }
++// The native client validates quest responses with a strict schema (unknown fields rejected).
++// Internal progression flags must never leak into quest.list, quest.accept, finish tasks or task events.
++const QUEST_WIRE_FIELDS = ['taskId','stageId','questId','target','type','gameId','startNpc','endNpc','ordinal','hidden','accumulated','item','items','quiz','card','mpTask','level','premium','priority','groupId','groupType','groupPriority','subGroup','reward','rewardItem','collect','mobile'];
++function publicQuestTask(q,state,progress) {
++  const out={};
++  for (const field of QUEST_WIRE_FIELDS) out[field]=q[field];
++  return Object.assign(out,{state,progress});
++}
+ function questTasksFor(p, view) {
+   const selectedView = view === undefined ? QUEST_VIEW.get(p) : view;
+   const source = questSourceFor(selectedView);
+@@ -3676,7 +3723,7 @@
+     // משימה שהרמה שלה גבוהה מרמת השחקן עדיין לא זמינה (הלקוח מסתיר ומציג נפתחת ברמה N).
+     // משימה שכבר התחילה או הושלמה נשארת במצב שלה.
+     if (state === QUEST_STATE.INIT && (Math.max(1, Math.trunc(Number(q.level) || 1)) > level || !lomiQuestEligible(p,q))) state = QUEST_STATE.PENDING_LEVEL;
+-    out.push(Object.assign({}, q, { state: state, progress: s.progress || 0 }));
++    out.push(publicQuestTask(q,state,s.progress || 0));
+   }
+   return out;
+ }
+@@ -3934,7 +3981,7 @@
+     if (q.lomiContract && cur.state === QUEST_STATE.INIT && (!lomiQuestEligible(p,q) || !roomNpcIds(p).has(Number(q.startNpc)))) return sendErr(c,seq,'REQUIREMENTS_NOT_MET');
+     // משימה שכבר הושלמה ושולמה — לא מאפשרים לקבל אותה שוב (מניעת תשלום כפול)
+     if (cur.state === QUEST_STATE.FINISHED) {
+-      return sendOk(c, seq, { task: Object.assign({}, q, { state: QUEST_STATE.FINISHED, progress: cur.progress }) });
++      return sendOk(c, seq, { task: publicQuestTask(q,QUEST_STATE.FINISHED,cur.progress) });
+     }
+     // משימה שכבר הושלמה (FULFILLED) — נשמרת ככך כדי שאפשר יהיה למסור אותה ל-NPC
+     const s = cur.state === QUEST_STATE.FULFILLED
+@@ -3945,7 +3992,7 @@
+     // רענון מצבים: משימת דיבור שהשחקן כבר עומד בחדר ה-NPC תסמן מיד כהושלמה
+     questRefresh(p, { push: true });
+     const st = questStateOf(p, taskId);
+-    sendOk(c, seq, { task: Object.assign({}, q, { state: st.state, progress: st.progress }) });
++    sendOk(c, seq, { task: publicQuestTask(q,st.state,st.progress) });
+   },
+   'quest.check'(c, seq, d) {
+     const p = c.player;
+@@ -4171,19 +4218,23 @@
+   // ---- חיות מחמד
+   'pet.get'(c, seq) {
+     const p = c.player;
+-    const pet = p.pets && p.pets.length ? p.pets[0] : null;
+-    if (pet && petApplyDecay(pet)) persist(p); // FIX(2026-12-20 alan fixround3, w8a item27)
++    refreshPetLifecycle(p);
++    const queue = Array.isArray(p.eco?.petFarewells) ? p.eco.petFarewells : [];
++    const farewell = queue[0] || null;
++    const pet = !farewell && p.pets && p.pets[0] && Number(p.pets[0].daysLeft) > 0 ? p.pets[0] : null;
+     sendOk(c, seq, {
+-      pet: pet ? petView(pet) : null, dead: null, trainerLevel: p.level,
+-      adopted: p.pets.length, gold: p.gold, premium: false, hidden: !p.petVisible
++      pet: pet ? petView(pet) : null, dead: farewell ? { ...petView(farewell), animal: { ...petView(farewell).animal, itemId: 0 } } : null, trainerLevel: p.level,
++      adopted: (p.pets || []).length + (Array.isArray(p.eco?.petReleaseHistory) ? p.eco.petReleaseHistory.length : 0),
++      gold: p.gold, premium: false, hidden: !pet || !p.petVisible
+     });
++    if (farewell) { p.eco.petFarewells = queue.slice(1); persist(p); }
+   },
+   'pet.show'(c, seq) {
+     const p = c.player;
+-    const pet = p.pets && p.pets.length ? p.pets[0] : null;
+-    p.petVisible = true;
++    const pet = currentPet(p);
++    p.petVisible = !!pet;
+     persist(p);
+-    sendOk(c, seq, { pet: pet ? { animalId: pet.animalId, typeLevel: pet.typeLevel || 1, size: Math.min(5, Math.max(1, pet.size || 1)) } : null });
++    sendOk(c, seq, { pet: pet ? petDisplay(pet) : null });
+     if (pet) {
+       sendFrame(c, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: petDisplay(pet) } });
+       broadcastPet(p);
+@@ -4191,20 +4242,25 @@
+   },
+   'pet.hide'(c, seq) {
+     const p = c.player;
++    refreshPetLifecycle(p);
+     p.petVisible = false;
+     persist(p);
+     sendOk(c, seq, {});
+     sendFrame(c, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } });
++    if (p.roomId) broadcastVisible(p.roomId, p, { t: 'ev.pet.shown', d: { playerId: p.playerId, pet: null } }, null);
+   },
+   'pet.emote'(c, seq) { sendOk(c, seq, {}); },
+   'pet.game.start'(c, seq, d) {
+     const p = c.player;
+     const gameId = Math.trunc(Number(d.gameId) || 0);
++    const pet = currentPet(p);
++    if (!pet) return sendErr(c, seq, 'NO_PET');
++    if (!(PET_STATIC?.games || []).some(g => Number(g.id) === gameId && !g.bath)) return sendErr(c, seq, 'GAME_NOT_AVAILABLE');
+     const price = 15;
+     if (p.gold < price) return sendErr(c, seq, 'NOT_ENOUGH_GOLD');
+     p.gold -= price;
+     const token = randomBytes(32).toString('base64url');
+-    PET_GAMES.set(token, { playerId: p.playerId, gameId, startedAt: Date.now() });
++    PET_GAMES.set(token, { playerId: p.playerId, gameId, startedAt: Date.now(), animalId: pet.animalId, adoptedAt: pet.adoptedAt });
+     persist(p);
+     sendOk(c, seq, { token, price, gold: p.gold });
+   },
+@@ -4217,8 +4273,8 @@
+     // החיה שוחקת — מתגמלים בזהב ובניקוד ומרעננים אותה
+     const reward = 10;
+     p.gold += reward;
+-    const pet = p.pets && p.pets.length ? p.pets[0] : null;
+-    if (pet) {
++    const pet = currentPet(p);
++    if (pet && (g.animalId === undefined || (Number(g.animalId) === Number(pet.animalId) && g.adoptedAt === pet.adoptedAt))) {
+       pet.happy = Math.min(100, (Number(pet.happy) || 0) + 10);
+       pet.clean = Math.max(0, (Number(pet.clean) || 0) - 10);
+     }
+@@ -4465,9 +4521,14 @@
+     const animalId = Math.trunc(Number(d.animalId) || 0);
+     const firstName = Math.max(1, Math.trunc(Number(d.firstName) || 0));
+     const lastName = Math.max(1, Math.trunc(Number(d.lastName) || 0));
++    refreshPetLifecycle(p);
++    if (Array.isArray(p.eco?.petFarewells) && p.eco.petFarewells.length) return sendErr(c, seq, 'PET_FAREWELL_PENDING');
++    if (p.pets && p.pets.length) return sendErr(c, seq, 'ALREADY_HAS_PET');
+     const animal = findAnimalInStore(storeId, animalId);
+     console.log('[petflow] pet.buy player=' + p.playerId + ' store=' + storeId + ' animal=' + animalId + ' found=' + !!animal);
+     if (!animal) { console.log('[petflow] pet.buy player=' + p.playerId + ' -> ANIMAL_NOT_AVAILABLE'); return sendErr(c, seq, 'ANIMAL_NOT_AVAILABLE'); }
++    if (Number(p.level || 1) < Number(animal.playerLevel || 1)) return sendErr(c, seq, 'LEVEL_REQUIRED');
++    if (firstName > PET_FIRST_NAMES || lastName > PET_LAST_NAMES) return sendErr(c, seq, 'INVALID_NAME');
+     // FIX(2026-12-20 alan fixround1, petpass): adoption requires a live quiz pass
+     // (>=75% within 10 minutes, single-use) for animals whose quiz has a key;
+     // on a memory miss the persisted pass is loaded, so a restart between
+@@ -4506,7 +4567,7 @@
+   },
+   'pet.food'(c, seq, d) {
+     const p = c.player;
+-    const pet = p.pets && p.pets.length ? p.pets[0] : null;
++    const pet = currentPet(p);
+     if (!pet) return sendErr(c, seq, 'NO_PET');
+     const foodId = Math.trunc(Number(d.foodId) || 0);
+     const animal = findAnimal(pet.animalId) || {};
+@@ -4527,7 +4588,7 @@
+   },
+   'pet.clean'(c, seq) {
+     const p = c.player;
+-    const pet = p.pets && p.pets.length ? p.pets[0] : null;
++    const pet = currentPet(p);
+     if (!pet) return sendErr(c, seq, 'NO_PET');
+     const animal = findAnimal(pet.animalId) || {};
+     const price = Math.max(0, Math.trunc(Number(animal.cleanPrice) || 0));
+@@ -5649,6 +5710,7 @@
+ setInterval(()=>{
+   for(const p of players.values()) {
+     if(!p.conn||p.deleted) continue;
++    if (p.pets?.length) refreshPetLifecycle(p); // online age/needs clock, no bulk offline migration
+     const before=p.pioneerDays|0;
+     if (syncPioneerClock(p)) {
+       persist(p);

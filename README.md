@@ -54,3 +54,22 @@ printf '%s  %s\n' '468178ebd2e6d88fdf0e814654f0ed7367f8b0b1038bd5839de519b7df777
 ```
 
 The resulting public development adaptation loads all 57 quiz catalog entries from the independently reviewed `services/game/data/quiz-list.json` at startup and preserves the previously sanitized `methods.json` unchanged. The source checksum manifest describes the checked-in baseline and patch before application; the separate checksum above verifies the patched server. The production server hash intentionally differs. No additional internal method configuration, private account data, or live server configuration is published.
+
+## Pet lifecycle, quest wire format and tutorial transition
+After restoring the release assets and applying `patches/quest-expansion-public.patch` as above, apply the separately scoped public server updates in order. The first adds the verified native pet lifecycle and strict quest-wire fields; the second completes the native tutorial room transition and publishes the current journal. The complete production server and internal method configuration are intentionally not republished.
+
+```bash
+git apply --check patches/pet-quest-wire-public.patch
+git apply patches/pet-quest-wire-public.patch
+git apply --check patches/tutorial-transition-public.patch
+git apply patches/tutorial-transition-public.patch
+node --check services/game/server.mjs
+printf '%s  %s\n' '5a5fad18c0f9dedc09e5a63adcf59d8e40232067bffaa17b0b62460f1ac0c397' 'services/game/server.mjs' | sha256sum --check
+
+# After restoring the checksummed assets, update the exact public client callback
+# and the two new native pet-art entries without replacing the full asset manifest.
+python3 scripts/apply_pet_client_overlay.py --check
+python3 scripts/apply_pet_client_overlay.py
+```
+
+The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The resulting client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
