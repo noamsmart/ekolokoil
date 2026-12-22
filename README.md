@@ -67,8 +67,10 @@ git apply --check patches/beginner-basketball-public.patch
 git apply patches/beginner-basketball-public.patch
 git apply --check patches/beginner-xp-public.patch
 git apply patches/beginner-xp-public.patch
+git apply --check patches/storage-quiz-xp-public.patch
+git apply patches/storage-quiz-xp-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' '214addfdb43616b34e421f46728e87b896c9decb3e5dff3b0f97bbb8595d0d3f' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' 'dc0bf13d727acff3079b8bd9df78af4b8de09afb2ff5044370cb2ae182f7dbc8' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -76,10 +78,14 @@ python3 scripts/apply_pet_client_overlay.py --check
 python3 scripts/apply_pet_client_overlay.py
 python3 scripts/apply_tutorial_client_overlay.py --check
 python3 scripts/apply_tutorial_client_overlay.py
+python3 scripts/apply_storage_quiz_pet_client_overlay.py --check
+python3 scripts/apply_storage_quiz_pet_client_overlay.py
 python3 scripts/apply_sunshine_manifest_overlay.py --check
 python3 scripts/apply_sunshine_manifest_overlay.py
 python3 scripts/apply_lake_manifest_overlay.py --check
 python3 scripts/apply_lake_manifest_overlay.py
+python3 scripts/apply_sandworm_manifest_overlay.py --check
+python3 scripts/apply_sandworm_manifest_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
@@ -89,3 +95,8 @@ The checked-in static room-grid update also aligns 21 native door activation poi
 The latest Bongo Sunshine rename is included directly in the reviewed site, native room records, NPC metadata and existing published quiz banks. The small Sunshine manifest overlay validates and updates exactly three room asset rows, without exporting the full production manifest. The basketball patch applies after the tutorial server patch and lowers the beginner quest target to one basket while introducing gentler early native gauge movement; corresponding quest and localization data are included directly. The final public patched-server checksum above intentionally differs from production due to retained public sanitizations.
 
 The lake portal removal is included directly in the two native room descriptors and corresponding server room/grid records. Its verified manifest overlay updates only the two relevant asset rows. The final beginner XP patch reduces the first ten level thresholds, retaining the original reward calculation and later level curve; apply it after the basketball patch. No historical artwork or private player progression records were modified in this source export.
+
+## Storage expansion, educational quiz rewards, XP reset and new native pet
+The latest scoped public server patch adds category-safe paginated storage and paid expansions, resets the activity bar on a level-up, and awards education quiz rewards only once after a complete passing attempt. The seven-bundle client overlay validates every expected baseline and result checksum, applies exactly 60 bounded changes and refuses mismatched files. It requires the four current primary tracked public bundles; three alternate client builds are optional because they are not included in the reviewed source/release archives. If they are present, each is patched only against its exact verified prior build. The overlay was tested with all seven exact public pre-release builds and separately checked with the four restored primary bundles. No full alternative bundle or private server/methods export was added.
+
+The reviewed native sandworm artwork and public static pet catalogs are included directly; the small sandworm manifest overlay adds only its two verified native artwork rows. See [Custom animal adoption policy](docs/CUSTOM-PET-ADOPTION.md): newly created custom species (including otter 1100 and sandworm 3050) are adoptable from level 1, with ordinary in-game price and native adoption quiz, without an extra pioneer requirement. Legacy species remain unchanged unless separately specified.

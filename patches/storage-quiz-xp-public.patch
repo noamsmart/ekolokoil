@@ -1,0 +1,479 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -463,7 +463,11 @@
+ const STARTER_CREDITS = 100;      // קרדיטים למשתמש חדש
+ const LEVEL_TARGET = 1000;        // ניקוד ניסיון לרמה הבאה
+ const STORAGE_CAPACITY = 60;      // משבצות במחסנית הבית
+-const MAX_BAG = 300;              // מקסימום פריטים בתיק
++// Drawer size is per clothing/accessory category. 20,000 is a technical
++// resource ceiling (over 380 paid +50 expansions), not the old gameplay cap of 900.
++const STORAGE_BASE = 900;
++const STORAGE_TECH_MAX = 20000;
++const INVENTORY_PAGE_SIZE = 500;
+ const GAME_GOLD_DIV = 2;          // כמה ניקוד שווה זהב
+ const GAME_XP_MUL = 2;            // כמה ניקוד שווה ניסיון
+ const MAX_ROUNDS = 500;           // סבבי משחקים שנשמרים בזיכרון
+@@ -1095,15 +1099,45 @@
+ // ---- תיק אישי: פריטים שהשחקן מחזיק, עם משבצת יציבה
+ // הלקוח ממפה משבצות לפי סוג: בגדים 1..99 ואביזרים 1000..1099 (מעבר לזה הוא מציג במגירת המחסן).
+ // אביזר שמקבל משבצת רגילה (כמו 6) פשוט לא נכנס לרשת — הפריט קיים בשרת אבל לא נראה בתיק.
++function storageBonus(p) {
++  const n = Number(p.eco?.storageBonus) || 0;
++  return Number.isSafeInteger(n) && n > 0 ? n : 0;
++}
++function storageCapacity(p) { return Math.min(STORAGE_TECH_MAX, STORAGE_BASE + storageBonus(p)); }
++function bagLimit(p) { return 198 + 2 * storageCapacity(p); }
++// Keep original IDs (1..999 and 1001..1999); extension IDs are interleaved
++// by category, with no overlap or reinterpretation of previously valid IDs.
++function storageSlotId(inv, i) {
++  const acc = Number(inv) === 1;
++  if (!Number.isInteger(i) || i < 0 || i >= STORAGE_TECH_MAX) return 0;
++  return i < STORAGE_BASE ? (acc ? 1000 : 0) + 100 + i : 2000 + 2 * (i - STORAGE_BASE) + Number(acc);
++}
++function storageSlotIndex(inv, slot) {
++  const acc = Number(inv) === 1, base = acc ? 1000 : 0;
++  if (!Number.isSafeInteger(slot)) return -1;
++  if (slot >= base + 100 && slot <= base + 999) return slot - base - 100;
++  if (slot >= 2000 && (slot - 2000) % 2 === Number(acc)) {
++    const i = STORAGE_BASE + Math.floor((slot - 2000) / 2);
++    if (i < STORAGE_TECH_MAX) return i;
++  }
++  return -1;
++}
++function validBagSlot(inv, slot) {
++  const base = Number(inv) === 1 ? 1000 : 0;
++  return Number.isSafeInteger(slot) && ((slot > base && slot <= base + 99) || storageSlotIndex(inv, slot) >= 0);
++}
++function allocStorageSlot(p, inv, used = new Set((p.bag || []).map(x => Number(x.slotId)))) {
++  const cap = storageCapacity(p);
++  for (let i = 0; i < cap; i++) { const id = storageSlotId(inv, i); if (!used.has(id)) return id; }
++  return 0;
++}
+ function allocSlot(p, inv) {
+-  const acc = Number(inv) === 1;
+-  const used = new Set();
+-  for (const b of p.bag || []) if ((Number(b.inventoryType) === 1) === acc) used.add(Number(b.slotId));
+-  const base = acc ? 1000 : 0;
+-  for (let s = base + 1; s <= base + 99; s++) if (!used.has(s)) return s;
+-  for (let s = base + 100; s <= base + 999; s++) if (!used.has(s)) return s;
+-  return 0;
+-}
++  const base = Number(inv) === 1 ? 1000 : 0;
++  const used = new Set((p.bag || []).map(x => Number(x.slotId)));
++  for (let id = base + 1; id <= base + 99; id++) if (!used.has(id)) return id;
++  return allocStorageSlot(p, inv, used);
++}
++function canAddBag(p, inv) { return (p.bag || []).length < bagLimit(p) && !!allocSlot(p, inv); }
+ // מתקן תיקים ישנים: אביזרים במשבצות רגילות, בגדים במשבצות 1000+, ומשבצות כפולות
+ function migrateBagSlots(p) {
+   let changed = false;
+@@ -1111,7 +1145,7 @@
+     const wrong = (p.bag || []).filter((b) => {
+       const acc = Number(b.inventoryType) === 1;
+       const s = Number(b.slotId);
+-      return (acc && s < 1000) || (!acc && s >= 1000);
++      return !validBagSlot(acc ? 1 : 0, s);
+     });
+     if (!wrong.length) break;
+     for (const b of wrong) {
+@@ -1141,7 +1175,8 @@
+     equipped: false,
+     daysLeft: Number(src.daysLeft != null ? src.daysLeft : (src.days || 0)) || 0
+   };
+-  entry.slotId = allocSlot(p, entry.inventoryType) || (p.nextSlot++);
++  entry.slotId = allocSlot(p, entry.inventoryType);
++  if (!entry.slotId) return null;
+   p.nextSlot = Math.max(p.nextSlot | 0, 1);
+   p.bag.push(entry);
+   return entry;
+@@ -1149,7 +1184,7 @@
+ function addItemById(p, itemId, daysLeft) {
+   const meta = itemMeta(itemId);
+   if (!meta) return null;
+-  if (p.bag.length >= MAX_BAG) return null;
++  if (!canAddBag(p, meta.inv)) return null;
+   return addToBag(p, { itemId: Number(itemId), itemType: meta.type, ordinal: meta.ordinal, inventoryType: meta.inv, daysLeft: daysLeft || 0 });
+ }
+ // מוסיף פריט לתיק ומרענן את המשימות — משימת מסירה (סוג 8) מתקדמת כשהפריט בתיק
+@@ -1286,9 +1321,13 @@
+   const gain = Math.max(0, Math.trunc(Number(xp) || 0));
+   if (!gain) return false;
+   p.xp += gain;
+-  let up = false;
+-  let guard = 0;
+-  while (p.xp >= levelTarget(p) && guard++ < 100) { p.xp -= levelTarget(p); p.level += 1; up = true; }
++  const up = p.xp >= levelTarget(p);
++  if (up) {
++    // Future earned activity points start a fresh bar at each new level.
++    // One reward can advance at most one level; its surplus does not carry.
++    p.level += 1;
++    p.xp = 0;
++  }
+   p.activityPoints = p.xp | 0;
+   return up;
+ }
+@@ -1636,8 +1675,7 @@
+     const acc = inv === 1;
+     const base = acc ? 1000 : 0;
+     const used = new Set((p.bag || []).map((b) => Number(b.slotId) || 0));
+-    let slot = 0;
+-    for (let x = base + 100; x <= base + 999; x++) if (!used.has(x)) { slot = x; break; }
++    let slot = allocStorageSlot(p, inv, used);
+     if (!slot) for (let x = base + 1; x <= base + 99; x++) if (!used.has(x)) { slot = x; break; }
+     if (!slot) { keep.push(e); continue; }
+     p.bag.push({ slotId: slot, itemId, itemType: meta.type, ordinal: meta.ordinal, inventoryType: inv, equipped: false, daysLeft: Math.max(0, Math.trunc(Number(e.daysLeft) || 0)) });
+@@ -2294,9 +2332,22 @@
+     recycleNotifyRoom(door.to, p);
+   },
+ 
+-  'inventory.get'(c, seq) {
+-    const p = c.player;
+-    sendOk(c, seq, { gold: p.gold, items: inventoryOf(p) });
++  'inventory.get'(c, seq, d) {
++    const p = c.player;
++    if (!Object.hasOwn(d || {}, 'cursor')) {
++      // Legacy clients cannot safely render extension IDs. Never silently omit ownership.
++      if ((p.bag || []).some(b => Number(b.slotId) >= 2000)) return sendErr(c, seq, 'FEATURE_RESTRICTED');
++      return sendOk(c, seq, { gold: p.gold, items: inventoryOf(p) });
++    }
++    const cursor = d.cursor;
++    if (!Number.isSafeInteger(cursor) || cursor < 0 || cursor > 1000000) return sendErr(c, seq, 'BAD_REQUEST');
++    c.storageV2 = true;
++    // Existing inventory.get frame remains <=500 rows, each continuation advances by slot ID.
++    if (!take(c, 'inventory-pages', 100, 5)) return sendErr(c, seq, 'RATE_LIMITED', { retryAfterMs: 200 });
++    const page = (p.bag || []).filter(b => Number(b.slotId) > cursor).sort((a,b) => a.slotId-b.slotId).slice(0, INVENTORY_PAGE_SIZE+1);
++    const more = page.length > INVENTORY_PAGE_SIZE;
++    if (more) page.pop();
++    sendOk(c, seq, { gold: p.gold, items: inventoryOf({ bag: page }), nextCursor: more ? page[page.length-1].slotId : null });
+   },
+ 
+   'look.set'(c, seq, d) {
+@@ -2379,6 +2430,7 @@
+     params[17] = inv.map((i) => ({ 0: i.itemId }));
+     params[2] = Math.max(1, p.level | 0);
+     params[3] = levelTarget(p) | 0;
++    params[48] = c.storageV2 ? storageCapacity(p) : STORAGE_BASE;
+     params[10] = p.xp | 0;                       // נקודות פעילות (התקדמות בדרגה)
+     params[12] = p.leadership | 0;               // מנהיגות
+     params[13] = Number(acc.gender) || 1;        // מגדר (1 בן / 2 בת)
+@@ -2658,7 +2710,7 @@
+     if (Number(it.premium) && !hasPremiumAccess(p)) return sendErr(c, seq, 'REQUIREMENTS_NOT_MET');
+     const price = Math.max(0, Math.trunc(Number(it.price) || 0));
+     if (price > p.gold) return sendErr(c, seq, 'NOT_ENOUGH_GOLD');
+-    if (p.bag.length >= MAX_BAG) return sendErr(c, seq, 'INVENTORY_FULL');
++    if (p.bag.length >= bagLimit(p)) return sendErr(c, seq, 'INVENTORY_FULL');
+     const itemType = Math.trunc(Number(it.type != null ? it.type : it.itemType) || 0);
+     // שיער (1) וגוון עור (15) נלבשים מיד ואינם נכנסים לתיק
+     if (itemType === 1 || itemType === 15) {
+@@ -2678,10 +2730,11 @@
+       adminPushLook(p);
+       return;
+     }
++    const entry = addToBag(p, it);
++    if (!entry) return sendErr(c, seq, 'INVENTORY_FULL');
+     p.gold -= price;
+     progressBump(p, 'goldSpent', price);
+     progressBump(p, 'itemsBought', 1);
+-    const entry = addToBag(p, it);
+     persist(p);
+     questRefresh(p, { push: true });
+     sendOk(c, seq, { itemId, gold: p.gold, slotId: entry.slotId });
+@@ -2734,11 +2787,12 @@
+       if(!persist(p)) {Object.assign(p,before); if(old) st.pioneerCoinExchange=old; else delete st.pioneerCoinExchange; return sendErr(c,seq,'SERVER_ERROR');}
+       return sendOk(c, seq, { itemId, slotId: -1, price, gold: p.gold, daysLeft: 0, replayed: false, kind: 'credits', credits: p.credits });
+     }
+-    if (p.bag.length >= MAX_BAG) return sendErr(c, seq, 'INVENTORY_FULL');
++    if (p.bag.length >= bagLimit(p)) return sendErr(c, seq, 'INVENTORY_FULL');
++    const entry = addToBag(p, it);
++    if (!entry) return sendErr(c, seq, 'INVENTORY_FULL');
+     p.gold -= price;
+     progressBump(p, 'goldSpent', price);
+     progressBump(p, 'itemsBought', 1);
+-    const entry = addToBag(p, it);
+     persist(p);
+     questRefresh(p, { push: true });
+     sendOk(c, seq, { itemId, slotId: entry.slotId, price, gold: p.gold, daysLeft: Number(it.days) || 0, replayed: false, kind: 'inventory' });
+@@ -2750,7 +2804,7 @@
+     const itemId = Math.trunc(Number(d.itemId) || 0);
+     if (storeId && !(STORES[storeId] || STORES[String(storeId)])) return sendErr(c, seq, 'NOT_FOUND');
+     let b = bagSlot(p, slotId);
+-    if (!b) b = p.bag.find((x) => Number(x.itemId) === itemId);
++    if (!b && !slotId) b = p.bag.find((x) => Number(x.itemId) === itemId);
+     // אם הלקוח ביקש פריט אחר מזה שבמשבצת — אין למכור
+     if (b && itemId > 0 && Number(b.itemId) !== itemId) b = null;
+     if (!b) return sendErr(c, seq, 'ITEM_NOT_AVAILABLE');
+@@ -4760,7 +4814,7 @@
+       if (itemUnits > Math.max(0, houseElectricCapacity(p.house) - baseUnits)) return sendErr(c, seq, 'REQUIREMENTS_NOT_MET');
+     }
+     // קיבולת המחסנית (60 + בונוס) חלה על פריט שנקנה ישר למחסנית
+-    if (kind === 'placeable' && tile < 0 && p.house.storage.length >= STORAGE_CAPACITY + (ecoState(p).storageBonus | 0)) return sendErr(c, seq, 'INVENTORY_FULL');
++    if (kind === 'placeable' && tile < 0 && p.house.storage.length >= Math.min(2000, STORAGE_CAPACITY + storageBonus(p))) return sendErr(c, seq, 'INVENTORY_FULL');
+     const price = Math.max(0, Math.trunc(Number(item.price) || 0));
+     if (price > p.gold) return sendErr(c, seq, 'NOT_ENOUGH_GOLD');
+     p.gold -= price;
+@@ -5074,10 +5128,20 @@
+       if (other.conn) sendFrame(other.conn, { t: 'ev.eco.trade.confirm', d: { txId, playerId: p.playerId } });
+       return sendOk(c, seq, { done: false });
+     }
+-    const countItems = (slots) => (slots || []).filter((x) => x && x.kind === 'item').length;
+-    const aGives = countItems(tx.slotsA), bGives = countItems(tx.slotsB);
+-    const aFull = bGives > MAX_BAG - ((a.bag || []).length - aGives);
+-    const bFull = aGives > MAX_BAG - ((b.bag || []).length - bGives);
++    const aSim = { bag: [...a.bag], eco: a.eco }, bSim = { bag: [...b.bag], eco: b.eco };
++    const simulate = (from, to, slots) => {
++      for (const t of slots || []) {
++        if (!t || t.kind !== 'item') continue;
++        const i=from.bag.findIndex(e => Number(e.slotId)===Number(t.invSlot));
++        if (i<0) return false;
++        const entry=from.bag[i], slotId=allocSlot(to,entry.inventoryType);
++        if (!slotId || to.bag.length>=bagLimit(to)) return false;
++        from.bag.splice(i,1);to.bag.push({...entry,slotId});
++      }
++      return true;
++    };
++    const bFull = !simulate(aSim,bSim,tx.slotsA);
++    const aFull = bFull ? false : !simulate(bSim,aSim,tx.slotsB);
+     if (aFull || bFull) {
+       TRADES.delete(txId);
+       if (a.conn) sendFrame(a.conn, { t: 'ev.eco.trade.closed', d: { txId, reason: aFull ? 'inventory_full' : 'peer_inventory_full', received: [] } });
+@@ -5090,13 +5154,13 @@
+         if (s.kind === 'item') {
+           const entry = bagSlot(from, s.invSlot);
+           if (!entry) continue;
++          const slotId = allocSlot(to, Number(entry.inventoryType) || 0);
++          if (!slotId) continue;
+           from.bag.splice(from.bag.indexOf(entry), 1);
+           if ((from.worn || []).map(Number).includes(Number(entry.slotId))) {
+             from.worn = (from.worn || []).filter((x) => Number(x) !== Number(entry.slotId));
+             try { rebuildOutfitFromWorn(from); } catch (e) {}
+           }
+-          const slotId = allocSlot(to, Number(entry.inventoryType) || 0);
+-          if (!slotId) continue;
+           const copy = Object.assign({}, entry, { slotId, equipped: false });
+           to.bag.push(copy);
+           received.push({ itemId: copy.itemId, slotId, daysLeft: Math.max(0, Math.trunc(Number(copy.daysLeft) || 0)) });
+@@ -5273,9 +5337,10 @@
+   },
+ 
+   // ---- אחסון וכרטיסים
+-  'storage.info'(c, seq) {
+-    const p = c.player;
+-    sendOk(c, seq, { capacity: Math.min(900, 900 + (ecoState(p).storageBonus | 0)) });
++  'storage.info'(c, seq, d) {
++    const p = c.player;
++    if (d?.v2 === true) c.storageV2 = true;
++    sendOk(c, seq, { capacity: d?.v2 === true ? storageCapacity(p) : STORAGE_BASE });
+   },
+   'bag.order.get'(c, seq) {
+     const p = c.player;
+@@ -5764,7 +5829,7 @@
+   if (!Number.isSafeInteger(price) || price<=0) return { error:'ITEM_NOT_AVAILABLE' };
+   if (expectedPrice != null && expectedPrice !== price) return {error:'PRICE_CHANGED'};
+   if (price > (p.credits|0)) return {error:'NOT_ENOUGH_CREDITS'};
+-  if (prod.item && (p.bag.length>=MAX_BAG || !itemMeta(prod.item.itemId))) return {error:'INVENTORY_FULL'};
++  if (prod.item && (!itemMeta(prod.item.itemId) || !canAddBag(p,itemMeta(prod.item.itemId).inv))) return {error:'INVENTORY_FULL'};
+   const snapshot={credits:p.credits,gold:p.gold,pioneer:p.pioneer,pioneerDays:p.pioneerDays,badge:structuredClone(p.badge),bag:structuredClone(p.bag),nextSlot:p.nextSlot,eco:structuredClone(p.eco),dirty:p.dirty};
+   const grant=emptyGrant();
+   grant.gold=Number(prod.gold)||0; grant.pioneer=Number(prod.pioneer)||0; grant.premiumDays=Number(prod.premiumDays)||0; grant.storage=Number(prod.storage)||0;
+@@ -5778,7 +5843,7 @@
+     }
+     p.credits-=price; p.gold+=grant.gold; p.pioneer=(p.pioneer|0)+grant.pioneer;
+     p.pioneerDays=Math.max(0,p.pioneerDays|0)+grant.premiumDays; p.badge.premium=true;
+-    if (grant.storage) {const st=ecoState(p); st.storageBonus=(st.storageBonus|0)+grant.storage;}
++    if (grant.storage) {const st=ecoState(p); st.storageBonus=storageBonus(p)+grant.storage;}
+     if (!persist(p)) throw Error('SERVER_ERROR');
+     receipt={instanceId:productId,price,credits:p.credits,grant,premiumDaysLeft:p.pioneerDays,popup:'קיבלת '+grant.premiumDays+' ימי חלוץ!',replayed:false};
+     if (requestId) db.prepare('INSERT INTO pioneer_orders (account_id,request_id,product_id,receipt) VALUES (?,?,?,?)').run(p.playerId,requestId,productId,JSON.stringify(receipt));
+@@ -5790,6 +5855,27 @@
+   }
+   if(grant.items.length) try {questRefresh(p,{push:true});} catch {}
+   return receipt;
++}
++
++function buyStorageExpansion(p, prod, requestId) {
++  const productId = Number(prod.id), amount = Number(prod.storage), price = Number(prod.price);
++  if (!requestId || !Number.isSafeInteger(amount) || amount<=0 || !Number.isSafeInteger(price) || price<=0) return {error:'BAD_REQUEST'};
++  const key='storage:'+requestId;
++  const prior=db.prepare('SELECT product_id,receipt FROM pioneer_orders WHERE account_id=? AND request_id=?').get(p.playerId,key);
++  if(prior) return prior.product_id!==productId ? {error:'BAD_REQUEST'} : {...JSON.parse(prior.receipt),credits:p.credits,storageCapacity:storageCapacity(p),replayed:true};
++  if (storageCapacity(p)+amount>STORAGE_TECH_MAX) return {error:'STORAGE_MAX'};
++  if (price>p.credits) return {error:'NOT_ENOUGH_CREDITS'};
++  const snapshot={credits:p.credits,eco:structuredClone(p.eco),dirty:p.dirty};
++  let started=false;
++  try{
++    db.exec('BEGIN IMMEDIATE');started=true;
++    p.credits-=price;ecoState(p).storageBonus=storageBonus(p)+amount;
++    if(!persist(p))throw Error('persist');
++    const grant=emptyGrant();grant.storage=amount;
++    const receipt={instanceId:productId,price,credits:p.credits,grant,storageCapacity:storageCapacity(p),popup:'המחסן הורחב ב-'+amount+' משבצות!',replayed:false};
++    db.prepare('INSERT INTO pioneer_orders (account_id,request_id,product_id,receipt) VALUES (?,?,?,?)').run(p.playerId,key,productId,JSON.stringify(receipt));
++    db.exec('COMMIT');started=false;return receipt;
++  }catch(e){if(started)try{db.exec('ROLLBACK')}catch{} Object.assign(p,snapshot);return {error:'SERVER_ERROR'};}
+ }
+ 
+ 
+@@ -6002,9 +6088,14 @@
+     // recorded (memory + DB) for pet.buy to enforce.
+     const hasKey = Array.isArray(key);
+     const served = QUIZ_SERVED[quizId] || 0;
+-    const outScore = hasKey ? Math.round(100 * score / Math.max(answers.length, served, 1)) : score;
++    const outScore = hasKey ? Math.round(100 * score / Math.max(answers.length, served, 1)) : 0;
++    // Native bank lists either fixed question IDs or random selections from the
++    // keyed question set. Every presented question must be accounted for once.
++    const complete = hasKey && served > 0 && answers.length === served
++      && answers.every(a => Number.isInteger(a.q) && a.q >= 0 && key[a.q] != null
++        && Number.isInteger(a.a) && a.a >= 0 && a.a <= 100);
+     let passRecorded = false;
+-    if (hasKey && outScore >= 75) {
++    if (complete && outScore >= (curriculumQuiz ? 80 : 75)) {
+       let passes = QUIZ_PASSES.get(p.playerId);
+       if (!passes) { passes = new Map(); QUIZ_PASSES.set(p.playerId, passes); }
+       const passTs = now();
+@@ -6012,18 +6103,44 @@
+       passSave(p.playerId, quizId, passTs);
+       passRecorded = true;
+     }
+-    if (!curriculumQuiz || (passRecorded && !wasCurriculumPass)) progressBump(p, 'quizzesDone', 1);
+-    // New curriculum quizzes are educational and repeatable, but pay their game reward only once after a genuine 75% pass.
+-    const curriculumPay = !curriculumQuiz || (passRecorded && !wasCurriculumPass);
+-    if (curriculumQuiz && curriculumPay) curriculumPaid[quizId] = true;
+-    const gold = curriculumPay ? Math.min(500, score * 10) : 0;
+-    p.gold += gold;
+-    const xp = curriculumPay ? score * 5 : 0;
+-    const up = addXp(p, xp);
++    // A successful education quiz gives its original small reward once.
++    // The adoption gate (quiz 0) grants a fresh single-use pass, not currency.
++    // Earlier legacy completions with a recorded positive score already paid;
++    // curriculum has an explicit historic receipt. Never pay either again.
++    const rewardPaid = ((p.eco ||= {}).quizRewardPaid ||= {});
++    const alreadyPaid = !!rewardPaid[quizId] || wasCurriculumPass
++      || (!curriculumQuiz && quizId > 0 && gameCountOf(p, quizId) > 0);
++    const pay = passRecorded && quizId > 0 && !alreadyPaid;
++    const gold = pay ? Math.min(500, score * 10) : 0;
++    const xp = pay ? score * 5 : 0;
++    if (pay) {
++      const previous = { gold: p.gold, xp: p.xp, level: p.level, activityPoints: p.activityPoints };
++      rewardPaid[quizId] = true;
++      if (curriculumQuiz) curriculumPaid[quizId] = true;
++      p.gold += gold;
++      addXp(p, xp);
++      // Receipt and balance save in the same player row, before quest progress
++      // can trigger a separate persist. Failed writes cannot promise a reward.
++      if (!persist(p)) {
++        Object.assign(p, previous);
++        delete rewardPaid[quizId];
++        if (curriculumQuiz) delete curriculumPaid[quizId];
++        return sendErr(c, seq, 'SERVER_ERROR');
++      }
++    }
++    // Daily quiz tasks require distinct quizzes that day; do not farm the
++    // daily counter with repeated attempts at one bank. Story quest progress
++    // still follows its own existing fresh-completion rules.
++    if (passRecorded && (!curriculumQuiz || !wasCurriculumPass)) {
++      const day = dayStamp();
++      let daily = p.eco.quizDailyPasses;
++      if (!daily || daily.day !== day || typeof daily.ids !== 'object') daily = p.eco.quizDailyPasses = { day, ids: {} };
++      if (!daily.ids[quizId]) { daily.ids[quizId] = true; progressBump(p, 'quizzesDone', 1); }
++    }
+     // משימת חידון (סוג 7) — התקדמות נספרת לפי סיבובי חידון שהושלמו
+     const affectedQuests = QUESTS_BY_GAME_ID.get(quizId) || [];
+     const before = new Map(affectedQuests.map((quest) => [quest.taskId, questStateOf(p, quest.taskId).state]));
+-    if (!curriculumQuiz || passRecorded) questBumpGame(p, quizId, score);
++    if (passRecorded) questBumpGame(p, quizId, score);
+     const quests = [];
+     for (const quest of affectedQuests) {
+       const state = questStateOf(p, quest.taskId).state;
+@@ -6444,7 +6561,7 @@
+     let meta = null;
+     if (row.item_id) {
+       meta = itemMeta(Number(row.item_id));
+-      if (meta && (p.bag || []).length >= MAX_BAG) return sendErr(c, seq, 'INVENTORY_FULL');
++      if (meta && !canAddBag(p,meta.inv)) return sendErr(c, seq, 'INVENTORY_FULL');
+     }
+     if (!claimIssuedCode(row.id)) return sendErr(c, seq, 'PROMO_ALREADY_REDEEMED');
+     c.promoFails = [];
+@@ -6505,6 +6622,12 @@
+     const products = Array.isArray(cat.products) ? cat.products : [];
+     const prod = products.find((x) => Number(x.id) === productId);
+     if (!prod) return sendErr(c, seq, 'ITEM_NOT_AVAILABLE');
++    if (Number(prod.type) === 3 && Number(prod.storage)>0) {
++      if (d?.storageV2!==true) return sendErr(c,seq,'STORAGE_MAX');
++      c.storageV2=true;
++      const receipt=buyStorageExpansion(p,prod,c.idemKey||'');
++      return receipt.error ? sendErr(c,seq,receipt.error) : sendOk(c,seq,receipt);
++    }
+     if (Number(prod.type) === 4 && Number(prod.premiumDays) > 0) {
+       const receipt=pioneerBuy(p,productId,c.idemKey || '',null);
+       if(receipt.error) return sendErr(c,seq,receipt.error);
+@@ -6520,7 +6643,7 @@
+     grant.storage = Math.max(0, Math.trunc(Number(prod.storage) || 0));
+     // מוצר עם פריט — אין לגבות אם התיק מלא
+     const wantItem = prod.item && Math.trunc(Number(prod.item.itemId) || 0) > 0;
+-    if (wantItem && p.bag.length >= MAX_BAG) return sendErr(c, seq, 'INVENTORY_FULL');
++    if (wantItem && (!itemMeta(prod.item.itemId) || !canAddBag(p,itemMeta(prod.item.itemId).inv))) return sendErr(c, seq, 'INVENTORY_FULL');
+     p.credits -= price;
+     if (wantItem) {
+       const entry = giveItemToBag(p, Math.trunc(Number(prod.item.itemId) || 0), Math.trunc(Number(prod.item.validForDays) || 0));
+@@ -6536,7 +6659,7 @@
+     }
+     // בונוס מחסנית
+     const st = ecoState(p);
+-    if (grant.storage > 0) st.storageBonus = Math.max(0, (st.storageBonus | 0) + grant.storage);
++    if (grant.storage > 0) st.storageBonus = storageBonus(p) + grant.storage;
+     persist(p);
+     const popup = grant.gold > 0 ? ('קיבלת ' + grant.gold + ' זהב!')
+       : (grant.pioneer > 0 ? ('קיבלת ' + grant.pioneer + ' נקודות חלוץ')
+@@ -6703,16 +6826,18 @@
+     const base = acc ? 1000 : 0;
+     const used = new Set((p.bag || []).map((x) => Number(x.slotId) || 0));
+     let next = 0;
++    if (toStorage === (storageSlotIndex(b.inventoryType,slot)>=0)) return sendErr(c,seq,'STORAGE_SAME');
+     if (toStorage) {
+-      for (let x = base + 100; x <= base + 999; x++) if (!used.has(x)) { next = x; break; }
+-      if (!next) return sendErr(c, seq, 'STORAGE_FULL');
++      next=allocStorageSlot(p,b.inventoryType,used);
++      if (!next || (next>=2000&&!c.storageV2)) return sendErr(c, seq, 'STORAGE_FULL');
+     } else {
+       for (let x = base + 1; x <= base + 99; x++) if (!used.has(x)) { next = x; break; }
+       if (!next) return sendErr(c, seq, 'INVENTORY_FULL');
+     }
+     if (next === slot) return sendErr(c, seq, 'STORAGE_SAME');
+     b.slotId = next;
+-    persist(p);
++    if (Array.isArray(p.worn)) p.worn=p.worn.map(s=>Number(s)===slot?next:s);
++    if (!persist(p)) { b.slotId=slot; if(Array.isArray(p.worn))p.worn=p.worn.map(s=>Number(s)===next?slot:s); return sendErr(c,seq,'SERVER_ERROR'); }
+     sendOk(c, seq, { item: { itemId: b.itemId, slot: b.slotId, equipped: !!b.equipped, daysLeft: Math.max(0, Math.trunc(Number(b.daysLeft) || 0)), premium: false, inventoryType: Number(b.inventoryType) || 0 }, oldSlot: slot });
+   },
+ 
+@@ -6869,7 +6994,12 @@
+   const idemKey = (idem.length >= 16 && idem.length <= 64) ? (c.player.playerId + '|' + m.t + '|' + idem) : '';
+   if (idemKey) {
+     const cached = IDEM_CACHE.get(idemKey);
+-    if (cached) { sendOk(c, seq, Object.assign({}, cached.d, { replayed: true })); return; }
++    if (cached) {
++      if (m.t==='eco.credits.buy' && Number(cached.d.instanceId)!==Number(d.instanceId)) return sendErr(c,seq,'BAD_REQUEST');
++      if (m.t==='eco.credits.buy' && Number(cached.d.grant?.storage)>0 && d?.storageV2!==true) return sendErr(c,seq,'STORAGE_MAX');
++      const refresh=Number(cached.d.grant?.storage)>0 && m.t==='eco.credits.buy' ? {credits:c.player.credits,storageCapacity:storageCapacity(c.player)}:{};
++      sendOk(c, seq, Object.assign({}, cached.d, refresh, { replayed: true })); return;
++    }
+     c.idemKey = idemKey;
+   }
+   try { h(c, seq, d); } catch (e) {
+@@ -7106,7 +7236,7 @@
+         : (d.type && d.ordinal ? Number((ITEMS_BY_TYPE_ORD.get(Number(d.type) + ':' + Number(d.ordinal)) || {}).id || 0) : 0);
+       const meta = itemId ? itemMeta(itemId) : null;
+       if (!meta) result = 'item_not_found';
+-      else if (p.bag.length >= MAX_BAG) result = 'inventory_full';
++      else if (!canAddBag(p,meta.inv)) result = 'inventory_full';
+       else if (ecoCoinAmount(meta) > 0) {
+         // חבילת אקו-קויינז — נוספת ליתרת הקרדיטים, לא לתיק
+         p.credits = (p.credits | 0) + ecoCoinAmount(meta);
+@@ -7851,7 +7981,7 @@
+       let cmeta = null;
+       if (crow.item_id) {
+         cmeta = itemMeta(Number(crow.item_id));
+-        if (cmeta && (cpl.bag || []).length >= MAX_BAG) return json(res, 200, { status: 'inventory_full' });
++        if (cmeta && !canAddBag(cpl,cmeta.inv)) return json(res, 200, { status: 'inventory_full' });
+       }
+       if (!claimIssuedCode(crow.id)) return json(res, 200, { status: 'bad_card' });
+       let citem = null;
