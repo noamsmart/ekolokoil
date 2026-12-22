@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מי אמור לפתוח את סדר הקולות?</question>
+      <answer id="1">השכונה</answer>
+      <answer id="2">פעימת המים</answer>
+      <answer id="3">השמש</answer>
+      <answer id="4">קול היער</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>גיליתם שפנס אחד מהבהב חזק מדי. מה כדאי לנסות בחזרה?</question>
+      <answer id="1">להפעיל את כולם יחד</answer>
+      <answer id="2">להגביר את עוצמת השיר</answer>
+      <answer id="3">להזיז את נקודת המפגש לחושך מוחלט</answer>
+      <answer id="4">להנמיך אותו ולבדוק שגם כך הסימון ברור</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>נתיך חילוף נשמר בארגז. מה יעזור לצוות הבא למצוא אותו?</question>
+      <answer id="1">תווית ברורה ורשימת חלקים</answer>
+      <answer id="2">להחביא את הארגז מתחת לבמה</answer>
+      <answer id="3">לתת לארגז צבע בלי להסביר מה בתוכו</answer>
+      <answer id="4">לזרוק את הרשימה אחרי החזרה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה עושים כשקול היער נעלם בחזרה?</question>
+      <answer id="1">מחליפים מיד את כל הקולות</answer>
+      <answer id="2">ממשיכים בלי לעדכן איש</answer>
+      <answer id="3">בודקים את האות שלו בנפרד ואת התור שנקבע לו</answer>
+      <answer id="4">משמיעים אותו בקול כפול</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>למה כדאי להשאיר דרך שקטה פתוחה עד סוף הערב?</question>
+      <answer id="1">כדי להעביר רק ציוד חדש</answer>
+      <answer id="2">כדי שכל אחד יוכל לעבור גם בלי להשתתף בחגיגה</answer>
+      <answer id="3">כדי לוותר על הכיכר</answer>
+      <answer id="4">כדי להסתיר את סימוני השביל</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

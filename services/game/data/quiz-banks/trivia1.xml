@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>501</questionTime>
+	<showCorrect>false</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>למרחק קצר, יכול#הקנגרו לפתח מהירות של</question>
+			<answer id="1">מאה ועשרים קמ"ש</answer>
+			<answer id="2">קילומטר בשעה</answer>
+			<answer id="3">מהירות הקול</answer>
+			<answer id="4">שבעים קמ"ש</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>הדביבון נקרא גם הדב הרוחץ בגלל</question>
+			<answer id="1">היי, כל התשובות נכונות</answer>
+			<answer id="2">שהוא שוטף את מזונו במקורות מים</answer>
+			<answer id="3">שהוא שוטף ידיים לפני כל ארוחה</answer>
+			<answer id="4">אפשר לאמן דביבונים לרחוץ כלים ולהופיע בקרקס</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>בעל החיים הקרוב ביותר לארמדיל הוא</question>
+			<answer id="1">קנגרו אדום</answer>
+			<answer id="2">דב נמלים</answer>
+			<answer id="3">קיפוד המדבר</answer>
+			<answer id="4">חדף הסהרה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>יונקים אפשר למצוא...</question>
+			<answer id="1">בחלל</answer>
+			<answer id="2">על האדמה, במים, במחילות מתחת לאדמה, ובאוויר</answer>
+			<answer id="3">באדמה ובמים</answer>
+			<answer id="4">רק על האדמה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>קיפודים יכולים לשחות ולטפס על עצים</question>
+			<answer id="1">מוזר, אבל נכון</answer>
+			<answer id="2">מה פתאום? תכף תגידו לי שחפרפרות עפות</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="6">
+			<question>הטיגריס יכול...</question>
+			<answer id="1">לאכול כארבעים ק"ג בשר בארוחה</answer>
+			<answer id="2">לארוב לחיות, לשחות ולטפס על עצים</answer>
+			<answer id="3">להסתוות היטב בשיחים בזכות הפסים שעל גופו</answer>
+			<answer id="4">אה. שוב כל התשובות נכונות</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="7">
+			<question>אם הבונה יפסיק להשתמש בשיניו הקדמיות</question>
+			<answer id="1">הן יהיו ענקיות, לכן הוא חייב להשתמש בהן כל הזמן</answer>
+			<answer id="2">לא יקרה כלום. מה כבר יכול לקרות</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="8">
+			<question>בחרו את החיה ששייכת למחלקת היונקים</question>
+			<answer id="1">כריש</answer>
+			<answer id="2">תנין</answer>
+			<answer id="3">קיפוד</answer>
+			<answer id="4">איגואנה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="9">
+			<question>הארמדיל ידוע בעיקר בגלל</question>
+			<answer id="1">השריון שעל גופו</answer>
+			<answer id="2">השפם הכי ארוך בעולם החי</answer>
+			<answer id="3">האופי הנוח שלו</answer>
+			<answer id="4">האף המחודד שלו</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="10">
+			<question>היונק הקרוב ביותר ליונקים הקדומים הוא</question>
+			<answer id="1">הקיפוד</answer>
+			<answer id="2">כלב הים</answer>
+			<answer id="3">העטלף</answer>
+			<answer id="4">הארמדיל</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="11">
+			<question>מה ארנבות לא אוכלות</question>
+			<answer id="1">פטריות</answer>
+			<answer id="2">גרגרים ופירות</answer>
+			<answer id="3">חרקים ומכרסמים</answer>
+			<answer id="4">צמחים וירקות</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="12">
+			<question>הארנבת...</question>
+			<answer id="1">יודעת לחתוך סלט יווני בעזרת שיניה הקדמיות</answer>
+			<answer id="2">מטפסת מצטיינת על סלעים ויודעת לשחות</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="13">
+			<question>הפנדה הוא יונק במשפחת</question>
+			<answer id="1">הארנבאים</answer>
+			<answer id="2">חיות הכיס</answer>
+			<answer id="3">הדוביים</answer>
+			<answer id="4">החתוליים</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="14">
+			<question>אגדות ומשלים רבים#נכתבו על השועל וייחסו לו</question>
+			<answer id="1">אומץ</answer>
+			<answer id="2">פיקחות וערמומיות</answer>
+			<answer id="3">נדיבות</answer>
+			<answer id="4">קריאת מחשבות</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

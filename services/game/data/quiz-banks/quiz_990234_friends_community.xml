@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איך כדאי לנהוג כשחבר חושב אחרת ממך?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">לצעוק עליו</answer>
+      <answer id="2">להקשיב ולדבר בכבוד</answer>
+      <answer id="3">למנוע ממנו לדבר</answer>
+      <answer id="4">ללעוג לו</answer>
+    </questionItem>
+    <questionItem id="2">
+      <question>שחקן חדש עומד לבדו. מה אפשר לעשות?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">להתעלם ממנו תמיד</answer>
+      <answer id="2">להסתיר ממנו את כללי המשחק</answer>
+      <answer id="3">לצחוק עליו</answer>
+      <answer id="4">להזמין אותו להצטרף</answer>
+    </questionItem>
+    <questionItem id="3">
+      <question>חבר ביקש את הסיסמה שלך. מה נכון לעשות?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">לא למסור סיסמה לאף אחד</answer>
+      <answer id="2">לשלוח אותה בצ'אט ציבורי</answer>
+      <answer id="3">לכתוב אותה על שלט</answer>
+      <answer id="4">למסור אותה לכל מי שמבקש</answer>
+    </questionItem>
+    <questionItem id="4">
+      <question>ראיתם שחקן שמציקים לו. מה כדאי לעשות?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">להצטרף להצקה</answer>
+      <answer id="2">לשתף את ההודעה</answer>
+      <answer id="3">לתמוך בו ולדווח למבוגר או למנהל</answer>
+      <answer id="4">להאשים את מי שנפגע</answer>
+    </questionItem>
+    <questionItem id="5">
+      <question>מהי דוגמה למשחק הוגן?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">לשנות את הכללים בסתר</answer>
+      <answer id="2">לשמור על הכללים גם כשמפסידים</answer>
+      <answer id="3">להסתיר נקודות</answer>
+      <answer id="4">להפריע ליריב</answer>
+    </questionItem>
+    <questionItem id="6">
+      <question>איך אפשר לפתור אי-הבנה בין חברים?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">להפיץ שמועות</answer>
+      <answer id="2">להפסיק להקשיב</answer>
+      <answer id="3">לכעוס בלי להסביר</answer>
+      <answer id="4">לדבר, להקשיב ולחפש פתרון יחד</answer>
+    </questionItem>
+    <questionItem id="7">
+      <question>אדם זר מבקש פרטים אישיים בצ'אט. מה עושים?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">לא משתפים פרטים ומספרים למבוגר</answer>
+      <answer id="2">שולחים כתובת</answer>
+      <answer id="3">מוסרים סיסמה</answer>
+      <answer id="4">קובעים להיפגש לבד</answer>
+    </questionItem>
+    <questionItem id="8">
+      <question>מה הופך מנהיגות לחיובית?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">להחליט הכול לבד</answer>
+      <answer id="2">להתעלם מהקבוצה</answer>
+      <answer id="3">לעזור לאחרים ולהוות דוגמה טובה</answer>
+      <answer id="4">לקחת קרדיט על עבודת אחרים</answer>
+    </questionItem>
+    <questionItem id="9">
+      <question>איך אפשר לתרום לקהילה במשחק?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">להפריע לשחקנים</answer>
+      <answer id="2">לעזור במשימה משותפת</answer>
+      <answer id="3">לזרוק פריטים על הרצפה</answer>
+      <answer id="4">לשמור מידע חשוב בסוד</answer>
+    </questionItem>
+    <questionItem id="10">
+      <question>איך כדאי להגיב כשחבר מצליח?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">להקטין את ההישג</answer>
+      <answer id="2">להסתיר ממנו את החדשות</answer>
+      <answer id="3">להאשים אותו בלי סיבה</answer>
+      <answer id="4">לברך אותו ולשמוח איתו</answer>
+    </questionItem>
+  </allQuestions>
+</data>

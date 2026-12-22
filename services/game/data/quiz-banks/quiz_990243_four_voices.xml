@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>שכנה הקליטה מנגינה לתרגול. מה צריך לבדוק לפני שמשמיעים אותה בכיכר?</question>
+      <answer id="1">אם ההקלטה נשמעת חזקה מספיק</answer>
+      <answer id="2">רק אם יש בה שקט</answer>
+      <answer id="3">אם קיבלנו ממנה רשות להשמיע אותה</answer>
+      <answer id="4">אם יש מקום בכיסא הראשון</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>חבר רוצה להגיע ולהקשיב בשקט. איפה יש לו מקום?</question>
+      <answer id="1">ליד הבמה או בשביל השקט לפי בחירתו</answer>
+      <answer id="2">רק מחוץ לכיכר</answer>
+      <answer id="3">רק מול המיקרופון</answer>
+      <answer id="4">רק ליד התוף</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איך מסמנים הקלטות כשהמשתתפים לא ביקשו לציין את שמם?</question>
+      <answer id="1">מוסיפים שמות אקראיים</answer>
+      <answer id="2">מוסיפים את כתובותיהם</answer>
+      <answer id="3">משאירים רק את ההקלטה החזקה</answer>
+      <answer id="4">נותנים מספר או תיאור קצר לצליל</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה עושים כשמישהו מתחרט לפני ההשמעה?</question>
+      <answer id="1">מגבירים כדי שהאירוע ייגמר מהר</answer>
+      <answer id="2">מוציאים את ההקלטה מרשימת ההשמעה</answer>
+      <answer id="3">מפעילים אותה ראשונה</answer>
+      <answer id="4">מבקשים ממנו להחליף מקום</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>איך דידה יכול להכין מקום לפתיחה השקטה של בונגו?</question>
+      <answer id="1">לתאם מראש מתי כל חלק מתחיל</answer>
+      <answer id="2">לנגן בקול חזק יותר בזמן הפתיחה</answer>
+      <answer id="3">להסתיר את רשימת סדר הנגינה</answer>
+      <answer id="4">לפתוח יחד בלי לתאם</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

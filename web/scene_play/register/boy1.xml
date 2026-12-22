@@ -1,0 +1,9 @@
+<avatar name="zorbaa" level="23">
+  <items>
+    <item type="2" name="EYES" ordinal="1"/>
+    <item type="1" name="HAIR" ordinal="50117"/>
+    <item type="4" name="SHIRT" ordinal="999999"/>
+    <item type="6" name="PANTS" ordinal="999999"/>
+    <item type="15" name="SKINTONE" ordinal="1"/>
+  </items>
+</avatar>

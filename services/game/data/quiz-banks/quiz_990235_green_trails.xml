@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<data>
+  <questionList>
+    <question value="1"/>
+    <question value="2"/>
+    <question value="3"/>
+    <question value="4"/>
+    <question value="5"/>
+    <question value="6"/>
+    <question value="7"/>
+    <question value="8"/>
+    <question value="9"/>
+    <question value="10"/>
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה מסבירים הסמלים שבמקרא של מפה?</question>
+      <answer id="1">את צבע הבגדים של הדמות</answer>
+      <answer id="2">את המשמעות של הסימנים במפה</answer>
+      <answer id="3">את מספר הקוקואים בכל חדר</answer>
+      <answer id="4">את שמות כל השחקנים</answer>
+      <correct id="2" />
+      <image></image>
+    </questionItem>
+    <questionItem id="2">
+      <question>מצאתם שלט שבור בשביל. מה כדאי לעשות?</question>
+      <answer id="1">להזיז אותו למקום אחר בלי לבדוק</answer>
+      <answer id="2">לצייר עליו סימן חדש</answer>
+      <answer id="3">להתעלם ממנו</answer>
+      <answer id="4">לדווח לתושב האחראי כדי שיתקנו אותו</answer>
+      <correct id="4" />
+      <image></image>
+    </questionItem>
+    <questionItem id="3">
+      <question>איזו הערה עוזרת לחוקר אחר למצוא מקום?</question>
+      <answer id="1">תיאור ברור של נקודת ציון והדרך אליה</answer>
+      <answer id="2">כינוי שאף אחד לא מכיר</answer>
+      <answer id="3">מספר אקראי בלי הסבר</answer>
+      <answer id="4">ציור בלי סימון של הכיוון</answer>
+      <correct id="1" />
+      <image></image>
+    </questionItem>
+    <questionItem id="4">
+      <question>איך שומרים על שביל נעים לבעלי החיים?</question>
+      <answer id="1">משאירים עטיפות ליד העצים</answer>
+      <answer id="2">רודפים אחרי חיות כדי לצלם</answer>
+      <answer id="3">אוספים פסולת ומשאירים צמחים במקומם</answer>
+      <answer id="4">מרעישים ליד הקן</answer>
+      <correct id="3" />
+      <image></image>
+    </questionItem>
+    <questionItem id="5">
+      <question>פגשתם חיית בר בזמן חיפוש. מה נכון לעשות?</question>
+      <answer id="1">לנסות לקחת אותה הביתה</answer>
+      <answer id="2">להתבונן מרחוק ולא להאכיל אותה</answer>
+      <answer id="3">לגעת בה כדי שתזוז</answer>
+      <answer id="4">לחסום לה את הדרך</answer>
+      <correct id="2" />
+      <image></image>
+    </questionItem>
+    <questionItem id="6">
+      <question>למה מסמנים מסלול בכמה נקודות ציון?</question>
+      <answer id="1">כדי להסתיר את הדרך מחברים</answer>
+      <answer id="2">כדי להאריך את ההליכה</answer>
+      <answer id="3">כדי שלא יהיה צורך במפה</answer>
+      <answer id="4">כדי שאפשר יהיה לעקוב אחריו בבטחה</answer>
+      <correct id="4" />
+      <image></image>
+    </questionItem>
+    <questionItem id="7">
+      <question>מה כדאי לרשום ביומן תצפיות?</question>
+      <answer id="1">מה ראיתם, איפה ומתי</answer>
+      <answer id="2">רק את שם המשתמש שלכם</answer>
+      <answer id="3">ניחוש בלי מקום או זמן</answer>
+      <answer id="4">רשימת ציוד של שחקן אחר</answer>
+      <correct id="1" />
+      <image></image>
+    </questionItem>
+    <questionItem id="8">
+      <question>איך ממחזרים בקבוק או פחית שמצאתם?</question>
+      <answer id="1">משאירים אותם על השביל</answer>
+      <answer id="2">זורקים אותם לנחל</answer>
+      <answer id="3">מניחים אותם במכל המחזור המתאים</answer>
+      <answer id="4">מחביאים אותם מתחת לאבן</answer>
+      <correct id="3" />
+      <image></image>
+    </questionItem>
+    <questionItem id="9">
+      <question>חבר רוצה להשתמש במפה שציירתם. מה כדאי להוסיף?</question>
+      <answer id="1">רק קישוטים בלי שמות</answer>
+      <answer id="2">מקרא קצר ונקודות ציון ברורות</answer>
+      <answer id="3">סימנים שרק אתם מבינים</answer>
+      <answer id="4">שביל שמסתיים בלי הסבר</answer>
+      <correct id="2" />
+      <image></image>
+    </questionItem>
+    <questionItem id="10">
+      <question>מה עושה מסלול בטוח ונוח לכל המטיילים?</question>
+      <answer id="1">ללכת מחוץ לשביל ולרמוס צמחים</answer>
+      <answer id="2">להסתיר שלטים כדי שתהיה הפתעה</answer>
+      <answer id="3">להשאיר מכשולים במעבר</answer>
+      <answer id="4">לשמור על השביל פנוי ולכבד את הסביבה</answer>
+      <correct id="4" />
+      <image></image>
+    </questionItem>
+  </allQuestions>
+</data>

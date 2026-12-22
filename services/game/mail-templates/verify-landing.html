@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אקולוקו · אימות כתובת המייל</title>
+<!--
+  דף הנחיתה של אימות המייל (GET /nx/auth/activate) — אותו חלון משחק אחד של
+  מיילי אקולוקו: סצנת ג'ונגל, מסגרת שכבות, לוגו ומדליון פורצים מהמסגרת.
+  מקומות למילוי מהשרת: {{TITLE}} {{MESSAGE}} {{EXTRA}}
+  (EXTRA = כפתור כניסה למשחק בהצלחה, או טופס שליחה מחדש בכשל)
+-->
+<style>
+  @font-face { font-family:'Fredoka'; src:url('https://ekolokoil.com/fonts/fredoka-hebrew-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Fredoka'; src:url('https://ekolokoil.com/fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; direction:rtl; background:#2e6b1e url('https://ekolokoil.com/art/mail/help-bg-jungle.jpg') top center / cover fixed no-repeat;
+         font-family:'Fredoka','Varela Round','Rubik','Segoe UI',Tahoma,Arial,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 12px 40px; }
+  .frame { width:588px; max-width:100%; background:#5e2d14; border-radius:32px; padding:3px; box-shadow:0 18px 50px rgba(20,40,5,.45); }
+  .cream { background:#e0cebb; border-radius:29px; padding:10px; }
+  .face { position:relative; border-radius:20px; padding:0 38px 30px;
+          background:radial-gradient(ellipse 340px 150px at 18% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%),
+                     radial-gradient(ellipse 300px 170px at 88% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%),
+                     linear-gradient(180deg,#c0e28e 0%,#b8e06f 34%,#a9d95c 78%,#a3c72f 100%); }
+  .logo { display:block; width:352px; max-width:82%; height:auto; margin:-34px auto 0; }
+  .mascot { position:absolute; top:-58px; left:-30px; width:128px; height:128px; }
+  h1 { margin:10px 0 0; text-align:center; font-size:34px; line-height:42px; font-weight:700; color:#fff;
+       text-shadow:2px 0 0 #5e2d14,-2px 0 0 #5e2d14,0 2px 0 #5e2d14,0 -2px 0 #5e2d14,2px 2px 0 #5e2d14,-2px -2px 0 #5e2d14,2px -2px 0 #5e2d14,-2px 2px 0 #5e2d14,0 4px 0 rgba(94,45,20,.45); }
+  .msg { margin-top:14px; font-size:18px; line-height:29px; font-weight:600; color:#452c14; text-align:center; }
+  .extra { margin-top:24px; text-align:center; }
+  .btn { display:inline-block; min-width:300px; padding:16px 34px 13px; border-radius:16px; text-decoration:none;
+         background:linear-gradient(180deg,#ffb100,#fc681c); color:#fff; font-family:inherit; font-size:24px; font-weight:700;
+         text-shadow:0 3px 0 #b33e08; box-shadow:0 7px 0 #d95817, 0 14px 24px rgba(90,35,0,.35); border:0; cursor:pointer; }
+  .btn:active { transform:translateY(4px); box-shadow:0 3px 0 #d95817, 0 8px 16px rgba(90,35,0,.35); }
+  form.rs { margin-top:4px; }
+  .rs input { width:100%; max-width:380px; padding:13px 16px; border-radius:12px; border:3px solid #8f7250; background:#fffef5;
+              font-family:inherit; font-size:17px; font-weight:600; color:#452c14; text-align:center; outline:none; }
+  .rs input:focus { border-color:#5e2d14; }
+  .rs .btn { margin-top:16px; min-width:260px; font-size:21px; }
+  .rsm { margin-top:14px; min-height:26px; font-size:16px; font-weight:700; color:#2f6b25; }
+  .cap { margin-top:16px; text-align:center; font-size:14px; font-weight:600; color:#ffffcc; }
+  .cap a { color:#ffffcc; font-weight:bold; text-decoration:none; }
+  @media (max-width:560px){ .face{padding:0 20px 24px;} .mascot{width:96px;height:96px;top:-44px;left:-16px;} h1{font-size:27px;line-height:34px;} }
+</style>
+</head>
+<body>
+  <div>
+    <div class="frame">
+      <div class="cream">
+        <div class="face">
+          <img class="mascot" src="https://ekolokoil.com/art/mail/help-mascot.png" alt="מאמא קולט">
+          <img class="logo" src="https://ekolokoil.com/art/mail/help-logo-il.png" alt="ekolokoil.com">
+          <h1>{{TITLE}}</h1>
+          <div class="msg">{{MESSAGE}}</div>
+          <div class="extra">{{EXTRA}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><a href="https://ekolokoil.com">ekolokoil.com</a> · נשלח באהבה מצוות אקולוקו, אלן</div>
+  </div>
+</body>
+</html>

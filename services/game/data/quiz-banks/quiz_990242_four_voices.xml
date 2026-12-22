@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איזה תיאור יעזור לזהות את אותו רשרוש שוב?</question>
+      <answer id="1">היה קצת מוזר</answer>
+      <answer id="2">שלושה רשרושים קצרים ליד השיח אחרי שהרוח נרגעה</answer>
+      <answer id="3">זה נשמע ירוק</answer>
+      <answer id="4">משהו זז מתישהו</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מצאתם קן ליד מקום המקלט. איפה תערכו את התצפית?</question>
+      <answer id="1">ליד הביצים</answer>
+      <answer id="2">ממש מעל הקן</answer>
+      <answer id="3">ממרחק ועל השביל</answer>
+      <answer id="4">מאחורי הקן בין הענפים</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>למה כדאי לחכות כמה רגעים אחרי שמגיעים לנקודת תצפית?</question>
+      <answer id="1">כדי שהרעשים של הצעדים ישקעו</answer>
+      <answer id="2">כדי להחליף את הצבע של המקלט</answer>
+      <answer id="3">כדי שהעלים יישרו קו</answer>
+      <answer id="4">כדי להסתיר את השביל</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>איזו שיטה מאפשרת להשוות שני קולות בלי להגביר אותם?</question>
+      <answer id="1">לכתוב רק את הקול החזק</answer>
+      <answer id="2">להאזין לשניהם בבת אחת ממקום אחר</answer>
+      <answer id="3">להדליק עוד פנס</answer>
+      <answer id="4">לתעד כל קול לחוד באותם תנאים</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מה עושה סימן של משבצת ריקה במקרא של מקס?</question>
+      <answer id="1">מסמן לשנות מסלול</answer>
+      <answer id="2">מסמן הפסקה שצריך לשמור</answer>
+      <answer id="3">מסמן שאף אחד לא יכול לעבור</answer>
+      <answer id="4">מסמן שהיער הפסיק להתקיים</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

@@ -1,0 +1,1 @@
+var e=80,t=new Set,n=()=>e;function r(n){if(n=Math.trunc(Number(n)),!(!Number.isFinite(n)||n<=0)){e=Math.min(120,Math.max(20,n));for(let n of t)n.maxLength=e}}function i(n){return n&&(n.maxLength=e,t.add(n),n)}var a=(t=e)=>Math.max(Math.ceil(t/5),15);export{r as i,a as n,i as r,n as t};

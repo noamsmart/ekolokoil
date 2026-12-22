@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>המפל השמיע שתי טיפות קרובות ואז הפסקה. מה כדאי לרשום?</question>
+      <answer id="1">גם את הטיפות וגם את ההפסקה</answer>
+      <answer id="2">רק את אורך הטיפה השנייה</answer>
+      <answer id="3">את הצבע של המפל</answer>
+      <answer id="4">רק את הטיפה הראשונה</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+    <questionItem id="2">
+      <question>מחאתם כף, ואז נשמע שוב צליל דומה מן הקיר. מה סביר ששמעתם?</question>
+      <answer id="1">טיפה</answer>
+      <answer id="2">רשרוש של עלה</answer>
+      <answer id="3">הד</answer>
+      <answer id="4">צליל של פנס</answer>
+      <correct id="3" />
+      <image />
+    </questionItem>
+    <questionItem id="3">
+      <question>איזו בדיקה עוזרת לזהות איפה נוצר האות?</question>
+      <answer id="1">להרים את הקול</answer>
+      <answer id="2">להקשיב מאותה נקודה רק פעם אחת</answer>
+      <answer id="3">לכסות את המקלט</answer>
+      <answer id="4">להקשיב בשתי נקודות מסומנות ולהשוות</answer>
+      <correct id="4" />
+      <image />
+    </questionItem>
+    <questionItem id="4">
+      <question>מה מצוף בדיקה יכול להראות?</question>
+      <answer id="1">איך נקראת הציפור הקרובה</answer>
+      <answer id="2">לאיזה כיוון המים זזים על פני השטח</answer>
+      <answer id="3">כמה צעדים צריך עד לכיכר</answer>
+      <answer id="4">מה היה צבע האות</answer>
+      <correct id="2" />
+      <image />
+    </questionItem>
+    <questionItem id="5">
+      <question>מתי כדאי לחזור על תצפית באגם?</question>
+      <answer id="1">כשהצליל התערבב עם רעש חולף</answer>
+      <answer id="2">רק אחרי שהמצוף נשבר</answer>
+      <answer id="3">רק אחרי שיודעים את התשובה</answer>
+      <answer id="4">כשהפנס כבוי במשך שבוע</answer>
+      <correct id="1" />
+      <image />
+    </questionItem>
+  </allQuestions>
+</data>

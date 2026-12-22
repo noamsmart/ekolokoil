@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>50</questionTime>
+	<showCorrect>false</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>אנו מעוניינים להפוך לסייר באקולוקו</question>
+			<answer id="1">כן</answer>
+			<answer id="2">לא</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>כסיירים ירוקים אנו מתחייבים#לשמור על החוקים באקולוקו</question>
+			<answer id="1">כן</answer>
+			<answer id="2">לא</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>כסיירים ירוקים אנו מתחייבים#לעזור לילדים חדשים באקולוקו</question>
+			<answer id="1">לא</answer>
+			<answer id="2">כן</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>כסיירים ירוקים אנו מתחייבים#לשמור על אקולוקו ותושביה</question>
+			<answer id="1">כן</answer>
+			<answer id="2">לא</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>כסיירים ירוקים אנו מתחייבים#לשמור על הסביבה#באקולוקו ובעולם האמיתי</question>
+			<answer id="1">לא</answer>
+			<answer id="2">כן</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

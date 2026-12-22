@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>70</questionTime>
+	<showCorrect>false</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>מי היה האדם הראשון שדרך על הירח?</question>
+			<answer id="1">יורי גגארין</answer>
+			<answer id="2">ניל ארמסטרונג</answer>
+			<answer id="3">באז אולדרין</answer>
+			<answer id="4">אדם גרינליף</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>מי היה אסטרונאוט הישראלי הראשון#בחלל?</question>
+			<answer id="1">אבי הר אבן</answer>
+			<answer id="2">יצחק בן ישראל</answer>
+			<answer id="3">יורי ריוזוביץ'</answer>
+			<answer id="4">אילן רמון</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>איזה כוכב לכת הוא הגדול ביותר#במערכת השמש שלנו?</question>
+			<answer id="1">צדק</answer>
+			<answer id="2">כדור הארץ</answer>
+			<answer id="3">הטרה</answer>
+			<answer id="4">מאדים</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>כיצד נקראת הגלקסיה שבה נמצאים#כדור הארץ ומערכת השמש שלנו?</question>
+			<answer id="1">אנדרומדה</answer>
+			<answer id="2">גלקסיית השוקו</answer>
+			<answer id="3">שביל החלב</answer>
+			<answer id="4">המגדלן הגדול</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>איזה מכוכבי הלכת הבאים מוגדר כיום#כ"כוכב לכת ננסי"?</question>
+			<answer id="1">נפטון</answer>
+			<answer id="2">אקולונה</answer>
+			<answer id="3">פלוטו</answer>
+			<answer id="4">אורנוס</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="6">
+			<question>מה קורה למטאורואיד#כשהוא נכנס לאטמוספירה של כדור הארץ?</question>
+			<answer id="1">הוא הופך לחור שחור קטן</answer>
+			<answer id="2">הוא הופך ללוויין</answer>
+			<answer id="3">נוצר שביל אור שנקרא מטאור</answer>
+			<answer id="4">הוא מתפוצץ ויוצר סופה שמשית</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="7">
+			<question>מהו "חור שחור"?</question>
+			<answer id="1">מקום ריק לחלוטין שאין בו כלום</answer>
+			<answer id="2">אזור בחלל עם כוח משיכה כל כך חזק,#שאפילו אור לא יכול לברוח ממנו</answer>
+			<answer id="3">כוכב לכת עשוי מפחם כהה</answer>
+			<answer id="4">המצאה של גוליית סמוג להשמדת אקולוקו</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="8">
+			<question>כיצד נקרא המרחק שעובר האור במשך שנה#אחת, המשמש למדידת מרחקים עצומים#ביקום?</question>
+			<answer id="1">שנת אור</answer>
+			<answer id="2">שנת חלל</answer>
+			<answer id="3">קילומטר</answer>
+			<answer id="4">מהירות האור</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

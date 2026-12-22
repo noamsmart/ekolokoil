@@ -1,0 +1,16 @@
+
+@font-face{font-family:WorldGuide;src:url('/fonts/eko/SFHebrewRounded.woff2') format('woff2');font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+:root{color-scheme:light;--ink:#192e26;--green:#185341;--line:#dae4dc;--muted:#476158;background:#f3f8f3;color:var(--ink);font-family:WorldGuide,Arial,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green)}a:focus-visible,summary:focus-visible{outline:3px solid #a6620f;outline-offset:3px}
+.wrap{width:min(960px,calc(100% - 2rem));margin-inline:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.top-inner{display:flex;min-height:4.4rem;gap:1rem;align-items:center;justify-content:space-between}
+.wordmark{font-size:1.35rem;font-weight:bold;text-decoration:none}.top nav{display:flex;flex-wrap:wrap;gap:.35rem}.top nav a,.play{padding:.5rem .7rem;border-radius:.65rem;text-decoration:none}
+.top nav a[aria-current=page],.top nav a:hover{background:#e5f0e6}.play{background:var(--green);color:#fff;white-space:nowrap}
+.hero{margin-block:1.6rem 1.5rem;padding:clamp(1.5rem,5vw,3.5rem);border-radius:1.4rem;background:linear-gradient(125deg,#d7f0d4,#f2eec6);border:1px solid #d8e7c9}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:0 0 .8rem;letter-spacing:-.035em}h2{font-size:1.2rem;margin:0 0 .55rem}
+p{line-height:1.7;margin:.5rem 0 0}.hero p{max-width:44rem;font-size:clamp(1rem,2vw,1.22rem);color:#264638}
+section,details{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.2rem;margin-block:0 .8rem}section p,details p{color:var(--muted)}
+summary{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 1rem}.grid section{margin:0}
+.links{display:flex;gap:.5rem .9rem;flex-wrap:wrap;margin-block:1rem}.links a{padding:.35rem 0;text-underline-offset:.22em}footer{border-top:1px solid var(--line);margin-top:2rem;padding:0 0 1rem}
+.eko-world-guide{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;position:fixed;z-index:23;inset:auto auto max(.6rem,env(safe-area-inset-bottom)) max(.6rem,env(safe-area-inset-left));background:#123c30f5;border:1px solid #b6dd9e;border-radius:.8rem;padding:.25rem;box-shadow:0 2px 8px #1a332850;direction:rtl}
+.eko-world-guide a{color:white;text-decoration:none;font:600 .9rem Arial,sans-serif;padding:.55rem .65rem;border-radius:.5rem}.eko-world-guide a:hover,.eko-world-guide a:focus-visible{background:#327659}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.top-inner{flex-wrap:wrap;gap:.25rem;padding-block:.5rem}.top nav{order:3;width:100%}.wrap{width:calc(100% - 1.4rem)}}

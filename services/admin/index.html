@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניהול שחקנים · אקולוקו</title>
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  @font-face { font-family: 'EkoRound'; src: url('/fonts/eko/SFHebrewRounded.woff2') format('woff2'); font-display: swap; }
+  :root {
+    --lime: #aad93d; --lime-hi: #d9f58a; --lime-lo: #86bb25;
+    --ink: #123c2d; --ink-soft: #2c6670; --ink-dim: #5f7a52;
+    --cream: #fff8e1; --cream-hi: #fffdf4; --cream-lo: #ffeebf;
+    --wood: #8a5a22; --wood-dark: #5c3a10; --wood-light: #c79a52;
+    --leaf-hi: #b6ef58; --leaf: #6fc724; --leaf-lo: #4a9f10; --leaf-edge: #337d06;
+    --berry-hi: #ff9a7a; --berry: #e2452b; --berry-lo: #b92a16; --berry-edge: #8c1b0b;
+  }
+  * { box-sizing: border-box; }
+  html { min-height: 100%; }
+  body {
+    margin: 0; color: var(--ink); font-size: 15px; line-height: 1.4;
+    font-family: 'EkoRound', 'Rubik', 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 8% -8%, rgba(217,245,138,.95) 0, rgba(217,245,138,0) 42%),
+      radial-gradient(circle at 96% -2%, rgba(122,179,33,.9) 0, rgba(122,179,33,0) 38%),
+      radial-gradient(circle at 86% 108%, rgba(31,96,52,.85) 0, rgba(31,96,52,0) 52%),
+      radial-gradient(circle at 4% 104%, rgba(46,139,87,.55) 0, rgba(46,139,87,0) 46%),
+      linear-gradient(180deg, #c3ec62 0%, #a6d43a 46%, #8ec22b 100%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 22px 14px 70px; }
+  h1 { font-size: 27px; margin: 0; color: #0f3b2b; letter-spacing: .2px; text-shadow: 0 2px 0 rgba(255,255,255,.5); }
+  h3 { margin: 0 0 12px; font-size: 19px; color: #0f3b2b; }
+  .sub { color: #1c4a33; font-size: 13.5px; margin-bottom: 14px; }
+  .muted { color: var(--ink-dim); font-size: 13px; }
+  .hidden { display: none !important; }
+
+  /* ---------- כרטיסי קלף ---------- */
+  .card {
+    background: linear-gradient(180deg, var(--cream-hi) 0%, var(--cream) 45%, var(--cream-lo) 100%);
+    border: 3px solid var(--wood); border-radius: 22px; padding: 16px 16px 18px; margin-bottom: 14px;
+    box-shadow: 0 6px 0 rgba(92,58,16,.55), 0 14px 28px rgba(24,60,10,.22), inset 0 2px 0 rgba(255,255,255,.8);
+  }
+
+  /* ---------- כפתורים ---------- */
+  button {
+    font: inherit; font-weight: 700; border: 0; border-radius: 14px; padding: 10px 18px; cursor: pointer; color: #fff;
+    background: linear-gradient(180deg, var(--leaf-hi) 0%, var(--leaf) 52%, var(--leaf-lo) 100%);
+    box-shadow: inset 0 0 0 2px var(--leaf-edge), inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 #3d8509, 0 4px 0 rgba(20,65,5,.4);
+    text-shadow: 0 1px 0 rgba(20,70,5,.55); transition: transform .1s ease, filter .12s ease; white-space: nowrap;
+  }
+  button:hover { filter: brightness(1.07); }
+  button:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--leaf-edge), inset 0 2px 0 rgba(255,255,255,.4), inset 0 -2px 0 #3d8509, 0 1px 0 rgba(20,65,5,.4); }
+  button.ghost {
+    background: linear-gradient(180deg, #fffdf2 0%, #ffefc2 100%); color: #5b3a10; text-shadow: none;
+    box-shadow: inset 0 0 0 2px var(--wood-light), 0 3px 0 rgba(92,58,16,.4);
+  }
+  button.ghost:active { box-shadow: inset 0 0 0 2px var(--wood-light), 0 1px 0 rgba(92,58,16,.4); }
+  button.danger {
+    background: linear-gradient(180deg, var(--berry-hi) 0%, var(--berry) 55%, var(--berry-lo) 100%);
+    box-shadow: inset 0 0 0 2px var(--berry-edge), inset 0 3px 0 rgba(255,255,255,.4), inset 0 -5px 0 var(--berry-edge), 0 4px 0 rgba(70,10,0,.35);
+    text-shadow: 0 1px 0 rgba(80,10,0,.5);
+  }
+  button.small { padding: 6px 12px; font-size: 13px; border-radius: 11px; }
+  button:disabled { opacity: .5; cursor: default; filter: grayscale(.4); }
+
+  /* ---------- שדות ---------- */
+  input, select {
+    font: inherit; background: #fffef8; color: #16382a; border: 2px solid var(--wood-light);
+    border-radius: 12px; padding: 9px 12px; box-shadow: inset 0 2px 3px rgba(92,58,16,.14);
+  }
+  input:focus, select:focus { outline: 3px solid rgba(111,199,36,.6); border-color: #5f9c1e; }
+  input::placeholder { color: #9a8a63; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #5f9c1e; box-shadow: none; }
+  label.check { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: #4a3312; cursor: pointer; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .note { font-size: 12.5px; color: var(--ink-dim); margin-top: 8px; }
+
+  /* ---------- הודעות ---------- */
+  .err, .okmsg {
+    padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; display: none; font-weight: 700;
+    border: 2px solid; box-shadow: 0 3px 0 rgba(0,0,0,.12);
+  }
+  .err { background: #ffe9e2; border-color: #e2452b; color: #7a1a0b; }
+  .okmsg { background: #ecf9d4; border-color: #5f9c1e; color: #2d5a0a; }
+
+  /* ---------- התחברות ---------- */
+  .loginbox { max-width: 420px; margin: 64px auto; padding: 26px 24px 24px; text-align: center; }
+  .loginbox .logo { width: 96px; height: 96px; border-radius: 26px; display: block; margin: 0 auto 10px;
+    box-shadow: 0 5px 0 rgba(92,58,16,.5), 0 0 0 4px #fff8e1, 0 0 0 6px var(--wood-light); background: #fff8e1; }
+  .loginbox h1 { font-size: 30px; }
+  .loginbox .sub { margin: 4px 0 14px; }
+  .loginbox input { width: 100%; margin-bottom: 10px; }
+  .loginbox button { width: 100%; font-size: 17px; padding: 12px 18px; }
+  .loginbox .err { text-align: right; }
+
+  /* ---------- פס עליון ---------- */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(255,253,244,.95), rgba(255,240,196,.95));
+    border: 3px solid var(--wood); border-radius: 24px; padding: 12px 18px; margin-bottom: 14px;
+    box-shadow: 0 6px 0 rgba(92,58,16,.55), 0 14px 26px rgba(24,60,10,.18);
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand img { width: 58px; height: 58px; border-radius: 16px; flex: none; background: #fff8e1;
+    box-shadow: 0 4px 0 rgba(92,58,16,.45), 0 0 0 3px var(--wood-light); }
+  .brand .sub { margin: 2px 0 0; }
+
+  /* ---------- טבלת שחקנים ---------- */
+  .tablecard { padding: 0; overflow: hidden; }
+  .tablewrap { overflow: auto; max-height: 68vh; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: linear-gradient(180deg, #f8e7ad 0%, #efd07a 100%); color: #5c3a10; font-weight: 800;
+    padding: 11px 9px; text-align: right; white-space: nowrap; position: sticky; top: 0; z-index: 1;
+    border-bottom: 2px solid var(--wood-light);
+  }
+  td { padding: 9px; border-bottom: 1px solid #f0dfb4; text-align: right; white-space: nowrap; color: #1d4032; }
+  tbody tr:nth-child(even) td { background: #fdf7e0; }
+  tbody tr:hover td { background: #f1f9cf; }
+  td.num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- תגיות ---------- */
+  .badge { display: inline-block; background: #3f9a1f; color: #fff; border-radius: 999px; padding: 1px 10px 2px; font-size: 12px; font-weight: 700; margin-inline-start: 6px; vertical-align: middle; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
+  .badge.warn { background: #d98a0b; }
+  .badge.ban { background: #d2371e; }
+  .badge.admin { background: #2f6fb7; }
+  .badge.off { background: #8a9a80; }
+  .badge.mute { background: #7b4fb0; }
+
+  /* ---------- סטטיסטיקות ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .stat { background: linear-gradient(180deg, #fffef8 0%, #fff4d2 100%); border: 2px solid var(--wood-light); border-radius: 18px; padding: 12px 14px; box-shadow: 0 4px 0 rgba(138,90,34,.28), inset 0 2px 0 rgba(255,255,255,.9); }
+  .stat .k { color: #7a5a1e; font-size: 12.5px; font-weight: 700; }
+  .stat .v { font-size: 27px; font-weight: 800; color: #0f3b2b; margin: 2px 0 9px; }
+  .stat input { width: 96px; padding: 6px 9px; border-radius: 10px; }
+
+  /* ---------- מודרציה ---------- */
+  .modcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .modcol { background: rgba(255,255,255,.55); border: 2px dashed rgba(138,90,34,.4); border-radius: 16px; padding: 12px; }
+  .modhead { font-weight: 800; color: #5c3a10; margin-bottom: 8px; font-size: 14.5px; }
+  .warnlist { max-height: 170px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+  .warnitem { background: #fff6da; border: 1.5px solid #e3bd6d; border-radius: 11px; padding: 6px 10px; font-size: 13px; }
+  .warnitem b { color: #7a3a00; }
+  .warnitem .wm { color: var(--ink-dim); font-size: 11.5px; }
+  .modcol .row { margin-top: 8px; }
+  .modcol input[placeholder], .modcol select { padding: 7px 10px; }
+  .modcol .muted { margin-top: 6px; }
+
+  /* ---------- טופס יצירת שחקן ---------- */
+  .newplayer { margin-top: 14px; padding-top: 14px; border-top: 2px dashed rgba(138,90,34,.4); }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .grid4 label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; color: #6a4a16; }
+  .grid4 input, .grid4 select { width: 100%; }
+
+  /* ---------- אקו קוינז / מראה / פריטים ---------- */
+  .coins { display: flex; gap: 12px; flex-wrap: wrap; }
+  .coin { background: #fffef8; border: 2px solid var(--wood-light); border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; min-width: 250px; box-shadow: 0 3px 0 rgba(138,90,34,.25); }
+  .coin .cnt { font-size: 20px; font-weight: 800; }
+  .outfit { display: flex; gap: 12px; flex-wrap: wrap; }
+  .outfit .part { background: #fffef8; border: 2px solid var(--wood-light); border-radius: 16px; padding: 10px; text-align: center; width: 122px; box-shadow: 0 3px 0 rgba(138,90,34,.25); }
+  .outfit .part .thumb { margin: 0 auto 6px; }
+  .thumb { width: 56px; height: 56px; flex: none; background: #fff9e8; border: 2px solid var(--wood-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .thumb.big { width: 82px; height: 82px; }
+  .thumb .ph { color: #a09370; font-size: 11px; text-align: center; padding: 2px; }
+  .searchresults { max-height: 330px; overflow: auto; border: 2px solid var(--wood-light); border-radius: 14px; background: #fffdf3; }
+  .searchresults .res { padding: 8px 10px; border-bottom: 1.5px solid #f0dfb4; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .searchresults .res:hover { background: #f1f9cf; }
+  .itemgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; max-height: 560px; overflow: auto; padding: 8px; border: 2px solid var(--wood-light); border-radius: 14px; background: #fffdf3; }
+  .itemcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 2px solid #ecd9a8; border-radius: 14px; background: #fffef8; cursor: pointer; text-align: center; }
+  .itemcard:hover { background: #f1f9cf; border-color: var(--wood); }
+  .itemcard .thumb { width: 64px; height: 64px; }
+  .itemcard .nm { font-weight: 800; font-size: 12px; color: #16382a; line-height: 1.25; word-break: break-word; }
+  .itemcard .meta { font-size: 11px; color: #8a7a52; line-height: 1.2; }
+  .row button[disabled] { opacity: .45; cursor: default; }
+  .bag { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .item { background: #fffef8; border: 2px solid var(--wood-light); border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 3px 0 rgba(138,90,34,.25); }
+  .item .nm { font-weight: 800; color: #16382a; }
+  .item .body { flex: 1; min-width: 0; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 8px 50px; }
+    h1 { font-size: 22px; }
+    .topbar { padding: 10px 12px; }
+    .brand img { width: 46px; height: 46px; }
+  }
+
+  /* 2026-12-22 — Ekoloko operations desk. Existing controls and handlers retained. */
+  :root{--ink:#273b26;--ink-dim:#687b61;--cream-hi:#fffef7;--cream:#fffef7;--cream-lo:#f3f6e8;--wood:#8fa47c;--wood-light:#cbd9bc;--forest:#25472d;--sage:#e1edc9;--line:#d6e1cf;--muted:#637960}
+  body{background:#eef3e7;color:var(--ink);font-size:15px;font-family:'EkoRound','Rubik','Segoe UI',Arial,sans-serif}
+  .wrap{max-width:initial;margin:0;padding:24px 28px 56px}
+  h1,h3{text-shadow:none;color:#263d28;letter-spacing:0}h1{font-size:30px}h3{font-size:20px}
+  .sub,.muted,.note{color:var(--muted)}
+  .card{background:#fffef8;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 12px #2e4b2310;padding:18px;margin-bottom:16px}
+  button{background:#628f3b;color:#fff;border:1px solid #587e33;border-radius:10px;padding:9px 14px;box-shadow:none;text-shadow:none;transition:background .15s}
+  button:hover{filter:none;background:#507c2e}button:active{transform:none;box-shadow:none}
+  button.ghost{background:#edf3e3;color:#304d2b;border:1px solid #d5e2ca;box-shadow:none}
+  button.ghost:hover{background:#dae9c7}button.ghost:active{box-shadow:none}
+  button.danger{background:#b94437;color:#fff;border-color:#9e3026;box-shadow:none;text-shadow:none}
+  button.danger:hover{background:#a3342a}button.small{border-radius:8px}
+  button:focus-visible,a:focus-visible{outline:3px solid #d7a638;outline-offset:2px}
+  input,select{background:#f6f8ef;border:1px solid #cbd9bf;border-radius:10px;box-shadow:none;min-width:0}
+  input:focus,select:focus{outline:2px solid #a3c86b;border-color:#799d4b}
+  input::placeholder{color:#758469}
+  .err,.okmsg{box-shadow:none;border-width:1px;position:relative}
+  .loginbox{background:#fffef6;max-width:430px;margin:9vh auto;border:1px solid #d2dfc3;padding:30px;box-shadow:0 10px 35px #3553311b;text-align:center}
+  .loginbox .logo{box-shadow:none;width:80px;height:80px;border:1px solid #cbd9bf;border-radius:20px}
+  #mainView{padding-inline-start:260px}
+  #dashboardNav{position:fixed;right:0;top:0;bottom:0;width:253px;background:#24472d;color:#eef3e6;padding:24px 16px;display:flex;flex-direction:column;overflow:auto;z-index:20;border-top:7px solid #a5cd57}
+  .nav-brand{background:#fff9e5;border-radius:15px;padding:12px;margin-bottom:19px;display:flex;justify-content:center;align-items:center;min-height:65px}
+  .nav-brand img{width:100%;height:auto;display:block}.nav-title{font-size:23px;font-weight:800;margin:3px 6px 3px;color:#fffde9}.nav-caption{font-size:13px;color:#bed1b0;margin:0 6px 22px}
+  .nav-rule{border-top:1px solid #49664c;margin:10px 5px}.navlinks{display:grid;gap:6px}
+  .navbtn{display:flex;align-items:center;gap:12px;text-align:right;justify-content:flex-start;color:#f2f6e9;background:transparent;border:0;padding:13px 12px;font-size:16px;font-weight:500;box-shadow:none}
+  .navbtn:hover{background:#365e3c}.navbtn.active{background:#dbedb5;color:#24472d;font-weight:800}.navbtn svg{width:22px;height:22px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .navfoot{margin-top:auto;padding-top:22px}.navfoot .nav-user{background:#315b38;padding:13px;border-radius:12px;color:#f5f8e9;overflow-wrap:anywhere}
+  .navfoot .nav-user small{display:block;color:#c0d3b0}
+  .topbar{background:none;box-shadow:none;border:0;border-radius:0;padding:0 0 12px;margin:0 0 14px;align-items:flex-start}
+  .brand{gap:10px}.brand img{display:none}.brand .sub{max-width:680px;color:var(--muted);font-size:14px}.brand h1{font-size:32px}
+  #bridgeStatus{border-radius:99px;background:#e1ead8;color:#365538;padding:7px 12px;font-weight:700;align-self:center}
+  .dash-hero{background:linear-gradient(110deg,#e0edc4,#ebf3d8);border:1px solid #ccdbb1;min-height:135px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+  .dash-hero h2{font-size:27px;margin:0 0 6px;color:#25472d}.dash-hero p{margin:0;color:#4b6541}.dash-hero img{width:116px;height:124px;object-fit:contain;object-position:center;flex:none;margin-inline-end:30px}
+  .overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+  .overview-tile{background:#fffef8;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:105px;position:relative}
+  .overview-tile .k{color:#61765b;font-weight:700;font-size:14px}.overview-tile .v{font-size:32px;font-weight:800;line-height:1.45;color:#273e29}.overview-tile .mini{font-size:12px;color:#637960}
+  .overview-tile .tile-icon{position:absolute;inset-inline-end:12px;top:13px;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e1edcf;color:#60804d;font-size:21px}
+  .overview-tile:nth-child(2) .tile-icon{background:#f3e6bb;color:#92711d}.overview-tile:nth-child(3) .tile-icon{background:#f8e6c8;color:#9d6c2c}.overview-tile:nth-child(4) .tile-icon{background:#dceae4;color:#3a816e}
+  .desk-grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:16px;align-items:start}.desk-primary{min-width:0}
+  .quick-card .navbtn{background:#f1f5e9;color:var(--forest);border:1px solid #d9e3cb;margin:6px 0;width:100%;font-size:14px;padding:11px}
+  .quick-card h3{margin:0 0 7px}.health-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #e5ebdf}
+  .health-row:last-child{border:0}.health-dot{display:inline-block;width:9px;height:9px;border-radius:99px;background:#a0a0a0;margin-inline-end:5px}.health-dot.good{background:#5c9c4d}.health-dot.bad{background:#cd5746}
+  .section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 12px}.section-title h2{font-size:22px;margin:0 0 4px}.section-title p{margin:0;color:var(--muted);font-size:13px}
+  .tablecard{padding:0;overflow:hidden}.tablewrap{overflow:auto;max-height:72vh}
+  table{color:#29422a;font-size:14px}th{background:#e8f0e0;color:#456442;border-bottom:1px solid #d2dfc9;position:sticky;top:0;padding:12px 9px;font-weight:800}td{border-bottom:1px solid #e6ece0;padding:10px 9px;color:#29422a}
+  tbody tr:nth-child(even) td{background:#fcfdf7}tbody tr:hover td{background:#edf5e2}
+  .badge{box-shadow:none;background:#dbead0;color:#3d6c38;font-size:12px;font-weight:700}.badge.admin{background:#dceaf4;color:#416c8f}.badge.ban{background:#f9d9d2;color:#a43b2a}.badge.mute{background:#e9e0f3;color:#755190}.badge.warn{background:#fae3b9;color:#8f621d}.badge.off{background:#e5ebe0;color:#637960}
+  .stat{background:#fffef8;border:1px solid var(--line);box-shadow:none;border-radius:15px}.stat .k{color:#637960}.stat .v{color:#29422a}
+  .modcol,.newplayer{border-color:#d0dfc5;background:#f8faf3}.modhead{color:#385237}
+  .warnitem{background:#fff4df;border-color:#efdbb7}
+  .coin,.outfit .part,.thumb,.item,.itemcard,.searchresults,.itemgrid{border-color:#d0dfc5;background:#fffef8;box-shadow:none}
+  .itemcard:hover,.searchresults .res:hover{background:#eef5e3;border-color:#92b474}
+  .detail-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .dashboard-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;border-top:1px solid #e5ebdf;padding-top:10px}
+  .dashboard-filter label{font-size:13px;color:#5f7358}.dashboard-filter select{max-width:190px}
+  .email-private td:nth-child(2),.email-private th:nth-child(2){display:none}
+  .overview-table td,.overview-table th{white-space:normal}
+  #catalogBrowseGrid{max-height:460px}
+  @media(max-width:1240px){.desk-grid{grid-template-columns:1fr}.desk-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.desk-side .card{margin:0}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:830px){.wrap{padding:14px 10px 40px}#mainView{padding-inline-start:0}#dashboardNav{position:relative;right:auto;top:auto;bottom:auto;width:auto;border-radius:14px;padding:12px;overflow:visible;margin-bottom:16px;display:block}.nav-brand{display:inline-flex;width:165px;margin:0 0 8px;min-height:36px;padding:7px}.nav-title,.nav-caption,.nav-rule,.navfoot{display:none}.navlinks{display:flex;overflow:auto;white-space:nowrap;gap:5px;padding:4px 0}.navbtn{font-size:14px;padding:11px;flex:none}.navbtn svg{width:18px;height:18px}.brand h1{font-size:26px}.dash-hero h2{font-size:22px}.dash-hero img{height:85px;width:55px;margin:0}.desk-side{grid-template-columns:1fr}.overview-tile .v{font-size:27px}.overview-tile .tile-icon{display:none}.row input{min-width:0!important}}
+  @media(max-width:450px){.card{padding:13px}.tablecard{padding:0}.overview-stats{gap:7px}.overview-tile{padding:11px;min-height:92px}.overview-tile .k{font-size:12px}.overview-tile .mini{font-size:11px}.topbar{gap:6px}.brand .sub{font-size:12px}.loginbox{margin:4vh auto}.dash-hero{min-height:110px}.dash-hero h2{font-size:19px}.dash-hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- כניסה -->
+  <div id="loginView" class="loginbox card hidden">
+    <img class="logo" src="/icons/icon-192.png" alt="אקולוקו">
+    <h1>ניהול אקולוקו</h1>
+    <div class="sub">כניסת מנהל עם שם המשתמש והסיסמה של המשחק</div>
+    <div id="loginErr" class="err"></div>
+    <input id="liUser" type="text" placeholder="שם משתמש" autocomplete="username">
+    <input id="liPass" type="password" placeholder="סיסמה" autocomplete="current-password">
+    <button id="liBtn">כניסה</button>
+  </div>
+
+  <!-- ראשי -->
+  <div id="mainView" class="hidden"><aside id="dashboardNav" aria-label="ניווט מנהלים"><div class="nav-brand"><img src="/ekoloko/website/common/images/logo-ekolokoil.png" alt="אקולוקו"></div><div class="nav-title">מרכז הניהול</div><p class="nav-caption">סביבת מנהלים בלבד</p><div class="nav-rule"></div><nav class="navlinks"><button type="button" class="navbtn active" data-dash-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg><span>סקירה כללית</span></button><button type="button" class="navbtn" data-dash-view="players"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>שחקנים</span></button><button type="button" class="navbtn" data-dash-view="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM8 12l3 3 5-6"/></svg><span>דיווחי שחקנים</span></button><button type="button" class="navbtn" data-dash-view="economy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>כלכלה וחלוצים</span></button><button type="button" class="navbtn" data-dash-view="codes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="12"/><path d="M12 9v12M2 6h20v3H2zM12 6c-5 0-7-4-4-4 3 0 4 4 4 4zm0 0c5 0 7-4 4-4-3 0-4 4-4 4z"/></svg><span>קודי מתנה</span></button><button type="button" class="navbtn" data-dash-view="catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16"/></svg><span>קטלוג פריטים</span></button><button type="button" class="navbtn" data-dash-view="audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg><span>יומן פעולות</span></button></nav><div class="navfoot"><div class="nav-user"><strong id="navMe">מנהל מערכת</strong><small>הרשאות ניהול</small></div><button type="button" id="sideLogout" class="navbtn">יציאה מהמערכת</button></div></aside>
+    <div class="topbar">
+      <div class="brand">
+        <img src="/icons/icon-192.png" alt="אקולוקו">
+        <div>
+          <h1 id="dashHeading">סקירה כללית</h1>
+          <div class="sub">מחוברים כ <b id="meName"></b> · השינויים מוחלים על השחקן החי תוך שניות, גם אם הוא בתוך המשחק עכשיו.</div>
+        </div>
+      </div>
+      <span id="bridgeStatus" class="muted" title="דופק גשר הניהול בשרת המשחק"></span>
+      <button class="ghost" id="logoutBtn">יציאה</button>
+    </div>
+    <div id="err" class="err"></div>
+    <div id="okmsg" class="okmsg"></div>
+    <div id="bridgeWarn" class="err">גשר הניהול בשרת המשחק לא מגיב כרגע. במצב הזה שינויים נכנסים רק לשחקנים שלא מחוברים למשחק.</div>
+
+    <div id="listView">
+      <section id="dashOverview">
+        <div class="card dash-hero"><div><h2>ברוכים הבאים לחדר הבקרה</h2><p>ניהול השחקנים, הכלכלה והעולם בצורה ברורה ובטוחה.</p></div><img src="/assets/storybook-20261222/adam.svg" alt="אדם גרינליף"></div>
+        <div class="overview-stats" aria-label="מדדי מערכת">
+          <article class="overview-tile"><div class="tile-icon">♟</div><div class="k">שחקנים רשומים</div><div class="v" id="statRegistered">—</div><div class="mini">כל החשבונות</div></article>
+          <article class="overview-tile"><div class="tile-icon">◉</div><div class="k">מנויי חלוץ פעילים</div><div class="v" id="statMembers">—</div><div class="mini">לפי ימים שטרם פגו</div></article>
+          <article class="overview-tile"><div class="tile-icon">!</div><div class="k">דיווחים פתוחים</div><div class="v" id="statReports">—</div><div class="mini">לטיפול מנהלים</div></article>
+          <article class="overview-tile"><div class="tile-icon">↻</div><div class="k">פעילות ב־24 שעות</div><div class="v" id="statRecent">—</div><div class="mini">לפי שמירת נתוני המשחק</div></article>
+        </div>
+      </section>
+      <div class="desk-grid"><div class="desk-primary">
+      <div class="card" id="playerSearchCard"><div class="section-title"><div><h2>ניהול שחקנים</h2><p>חיפוש, סינון ופעולות מהירות</p></div></div>
+        <div class="row">
+          <input id="q" type="text" placeholder="חיפוש לפי שם משתמש או מייל" style="flex:1; min-width:200px">
+          <button id="qBtn">חיפוש</button>
+          <button class="ghost" id="allBtn">כל השחקנים</button>
+          <button id="newPlayerBtn">+ שחקן חדש</button>
+          <button class="ghost" id="reportsBtn">דיווחי שחקנים</button>
+          <button class="ghost" id="codesBtn">קודי מתנה</button>
+        </div>
+        <div class="dashboard-filter">
+          <label for="playerStatusFilter">סטטוס</label><select id="playerStatusFilter"><option value="all">כל הסטטוסים</option><option value="active">פעיל</option><option value="banned">חסום</option><option value="muted">מושתק</option><option value="warned">בעלי אזהרות</option><option value="admin">מנהלים</option><option value="member">חלוצים פעילים</option></select>
+          <label for="playerSort">מיון</label><select id="playerSort"><option value="original">ברירת מחדל</option><option value="name">שם שחקן</option><option value="credits">אקו קוינז</option><option value="level">רמה</option><option value="days">ימי חלוץ</option></select>
+          <button class="small ghost" id="emailToggle" type="button">הצג מיילים</button><span id="playerCount" class="muted" aria-live="polite"></span>
+        </div><div id="newPlayerPanel" class="newplayer hidden">
+          <h3>יצירת שחקן חדש</h3>
+          <div class="grid4">
+            <label>שם משתמש<input id="npUser" type="text" placeholder="3-32 תווים באנגלית" autocomplete="off"></label>
+            <label>סיסמה<input id="npPass" type="password" placeholder="לפחות 6 תווים" autocomplete="off"></label>
+            <label>מייל (לא חובה)<input id="npEmail" type="email" placeholder="ברירת מחדל: @ekolokoil.com" autocomplete="off"></label>
+            <label>מין<select id="npGender"><option value="1">בן</option><option value="2">בת</option></select></label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="check"><input id="npAdmin" type="checkbox"> הרשאת מנהל בפאנל</label>
+            <div style="flex:1"></div>
+            <button class="ghost" id="npCancel">ביטול</button>
+            <button id="npCreate">צור שחקן</button>
+          </div>
+        </div>
+      </div>
+      <div class="card tablecard hidden" id="reportsCard">
+        <div class="row" style="padding:10px 12px">
+          <b>דיווחי שחקנים</b>
+          <button class="small ghost" id="reportsRefresh">רענון</button>
+          <button class="small ghost" id="reportsClose">סגירה</button>
+        </div>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>זמן</th><th>מדווח</th><th>על שחקן</th><th>נושא</th><th>תוכן</th><th>סטטוס</th><th></th></tr></thead>
+          <tbody id="reportsBody"></tbody>
+        </table>
+        </div>
+      </div>
+      <div class="card tablecard hidden" id="codesCard">
+        <div class="row" style="padding:10px 12px">
+          <b>קודי מתנה (אקו־קוד)</b>
+          <button class="small ghost" id="codesRefresh">רענון</button>
+          <button class="small ghost" id="codesClose">סגירה</button>
+        </div>
+        <div style="padding:0 12px 12px">
+          <div class="row">
+            <label>תבנית פרס <select id="codeTpl"></select></label>
+            <label>פורמט <select id="codeFormat">
+              <option value="panel11">פאנל המתנות במשחק (11 ספרות)</option>
+              <option value="card12">כרטיס אקו־קוד בהתחברות (11 ספרות)</option>
+            </select></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label class="check"><input type="radio" name="codeTarget" id="codeTargetOne" checked> שחקן אחד</label>
+            <label class="check"><input type="radio" name="codeTarget" id="codeTargetAll"> כל השחקנים המאומתים</label>
+          </div>
+          <div class="row" id="codePlayerRow" style="margin-top:8px">
+            <input id="codePlayerQ" type="text" placeholder="חיפוש שחקן לפי שם משתמש או מייל" style="flex:1; min-width:180px">
+            <button class="small ghost" id="codePlayerSearch">חיפוש</button>
+            <select id="codePlayerSel" style="flex:1; min-width:180px"></select>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button id="codeCreate">צור ושלח קוד</button>
+            <span class="muted">כל שחקן מקבל קוד אישי שונה, חד־פעמי, בתוקף ל־90 יום, שנשלח אליו במייל. אי אפשר להקליד קוד ידנית.</span>
+          </div>
+        </div>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>שחקן</th><th>תבנית</th><th>קוד</th><th>נוצר</th><th>תוקף עד</th><th>סטטוס</th><th>מקור</th><th></th></tr></thead>
+          <tbody id="codesBody"></tbody>
+        </table>
+        </div>
+      </div>
+      <div class="card tablecard email-private" id="playersTableCard">
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>שם משתמש</th><th>מייל</th><th>קוקואים</th><th>אקו קוינז</th><th>רמה</th><th>מנהיגות</th><th>נקודות חלוץ</th><th>ימי חלוץ</th><th>אזהרות</th><th>סטטוס</th><th>פריטים</th><th>פעילות אחרונה</th><th></th></tr></thead>
+          <tbody id="playersBody"></tbody>
+        </table>
+        </div>
+      </div>
+      <section id="economyCard" class="card hidden"><div class="section-title"><div><h2>כלכלה וחלוצים</h2><p>מסלולי המנוי מתוך הקטלוג הפעיל, באקו קוינז בלבד.</p></div><button class="small ghost" id="economyRefresh">רענון</button></div><div class="overview-stats" id="economyPlans"></div><p id="economyPurchases" class="muted"></p><button class="ghost" type="button" id="viewMembers">הצג חלוצים פעילים ברשימת השחקנים</button></section>
+      <section id="auditCard" class="card tablecard hidden"><div class="section-title" style="padding:15px"><div><h2>יומן פעולות מנהלים</h2><p>50 הפעולות האחרונות ללא פרטי סיסמה או תוכן רגיש.</p></div><button class="small ghost" id="auditRefresh">רענון</button></div><div class="tablewrap"><table class="overview-table"><thead><tr><th>תאריך</th><th>מנהל</th><th>פעולה</th><th>יעד</th></tr></thead><tbody id="auditBody"></tbody></table></div></section>
+      <section id="catalogCard" class="card hidden"><div class="section-title"><div><h2>קטלוג פריטי המשחק</h2><p>תצוגת חיפוש בלבד, בלי לתת פריטים בטעות. למתן פריט פתחו שחקן.</p></div></div><div class="row"><input id="catalogBrowseQ" placeholder="שם פריט או מזהה" style="flex:1"><select id="catalogBrowseType"><option value="all">כל הסוגים</option></select><button id="catalogBrowseSearch">חיפוש</button></div><div class="itemgrid" id="catalogBrowseGrid" style="margin-top:12px"></div><div class="row" style="justify-content:space-between;margin-top:12px"><button id="catalogBrowsePrev" class="small ghost">הקודם</button><span class="muted" id="catalogBrowseInfo"></span><button id="catalogBrowseNext" class="small ghost">הבא</button></div></section>
+      </div><aside class="desk-side"><div class="card quick-card"><h3>קיצורי דרך</h3><p class="muted">כלים נפוצים</p><button type="button" class="navbtn" data-dash-view="reports">מדור דיווחים</button><button type="button" class="navbtn" data-dash-view="codes">יצירת קוד מתנה</button><button type="button" class="navbtn" data-dash-view="economy">ניהול חלוצים</button><button type="button" class="navbtn" data-dash-view="audit">יומן ניהול</button></div><div class="card"><h3>מצב המערכת</h3><div class="health-row"><span>גשר המשחק</span><b id="deskBridge">בודק...</b></div><div class="health-row"><span>ממשק ניהול</span><b id="deskApi">בודק...</b></div><div class="health-row"><span>נתוני החנות</span><b id="deskStore">בודק...</b></div><button class="small ghost" id="refreshOverview" style="margin-top:12px">רענון מדדים</button></div></aside></div>
+    </div>
+
+    <div id="playerView" class="hidden">
+      <div class="row" style="margin-bottom:12px">
+        <button class="ghost" id="backBtn">→ חזרה לרשימה</button>
+        <h1 id="pTitle" style="margin:0"></h1>
+        <span id="pBadges"></span>
+      </div>
+      <div id="pMeta" class="sub" style="margin-bottom:12px"></div>
+
+      <div class="detail-jump" aria-label="ניווט בפרטי שחקן"><button class="small ghost" data-jump="statGrid">נתוני שחקן</button><button class="small ghost" data-jump="modCard">מודרציה והרשאות</button><button class="small ghost" data-jump="coinsRow">אקו קוינז</button><button class="small ghost" data-jump="outfitRow">מראה</button><button class="small ghost" data-jump="itemResults">פריטי משחק</button><button class="small ghost" data-jump="bagGrid">תיק</button></div><div class="grid" id="statGrid"></div>
+
+      <div class="card" id="modCard">
+        <h3>חסימות, אזהרות וניהול חשבון</h3>
+        <div class="modcols">
+          <div class="modcol">
+            <div class="modhead">אזהרות <span id="warnCount" class="badge warn"></span></div>
+            <div id="warnList" class="warnlist"></div>
+            <div class="row">
+              <input id="warnReason" type="text" placeholder="סיבת האזהרה" style="flex:1;min-width:140px">
+              <button class="small" id="warnBtn">הוסף אזהרה</button>
+            </div>
+            <div class="row"><button class="small ghost" id="clearWarnsBtn">אפס אזהרות</button></div>
+          </div>
+          <div class="modcol">
+            <div class="modhead">חסימת גישה <span id="banBadge"></span></div>
+            <div id="banInfo" class="muted"></div>
+            <div class="row">
+              <select id="banDur">
+                <option value="3600">שעה</option>
+                <option value="86400">24 שעות</option>
+                <option value="604800" selected>7 ימים</option>
+                <option value="2592000">30 ימים</option>
+                <option value="perm">לצמיתות</option>
+              </select>
+              <input id="banReason" type="text" placeholder="סיבת החסימה" style="flex:1;min-width:140px">
+            </div>
+            <div class="row">
+              <button class="small danger" id="banBtn">חסום שחקן</button>
+              <button class="small ghost hidden" id="unbanBtn">הסר חסימה</button>
+            </div>
+            <div class="modhead" style="margin-top:14px">השתקת צ׳אט <span id="muteInfo" class="muted"></span></div>
+            <div class="row">
+              <select id="muteDur">
+                <option value="3600">שעה</option>
+                <option value="86400">24 שעות</option>
+                <option value="604800">7 ימים</option>
+                <option value="0">בטל השתקה</option>
+              </select>
+              <button class="small" id="muteBtn">השתק</button>
+            </div>
+          </div>
+          <div class="modcol">
+            <div class="modhead">פעולות נוספות</div>
+            <div class="row">
+              <button class="small ghost" id="kickBtn">נתק מהמשחק</button>
+              <button class="small ghost" id="adminBtn">הרשאת מנהל</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <input id="newPw" type="password" placeholder="סיסמה חדשה" style="flex:1;min-width:140px" autocomplete="off">
+              <button class="small" id="pwBtn">אפס סיסמה</button>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="small danger" id="deleteBtn">מחק שחקן</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>אקו קוינז</h3>
+        <div class="coins" id="coinsRow"></div>
+        <div class="note">כל לחיצה מוסיפה פריט אקו קוינז לארנק של השחקן (מתווסף מיד, גם כשהוא מחובר).</div>
+      </div>
+
+      <div class="card">
+        <h3>המראה הנוכחי</h3>
+        <div class="outfit" id="outfitRow"></div>
+      </div>
+
+      <div class="card">
+        <h3>מתן פריט (בגד או חפץ)</h3>
+        <div class="row">
+          <input id="itemQ" type="text" placeholder="חיפוש לפי שם או מספר (לא חובה)" style="flex:1; min-width:170px">
+          <select id="itemType" style="min-width:130px"><option value="all">כל הסוגים</option></select>
+          <button id="itemQBtn">חיפוש</button>
+        </div>
+        <div id="itemResults" class="itemgrid" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:10px; align-items:center; justify-content:space-between">
+          <button class="small ghost" id="itemPrev">הקודם</button>
+          <span id="itemPageInfo" class="muted"></span>
+          <button class="small ghost" id="itemNext">הבא</button>
+        </div>
+        <div class="muted" style="margin-top:8px">כל הפריטים מוצגים עם תמונה. לחצו על פריט כדי לתת אותו לשחקן.</div>
+      </div>
+
+      <div class="card">
+        <h3>הארנק של השחקן</h3>
+        <div class="bag" id="bagGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let current = null;
+
+// ---------- תמונות פריטים: הארט הוא JSON וקטורי, מציירים אותו כ-SVG ----------
+const ABBR = { 1: 'HFR', 4: 'SHT', 6: 'PTS', 7: 'SHZ', 8: 'GLS', 9: 'EAR', 10: 'NEK', 11: 'RNG', 12: 'HOV', 13: 'HAT', 14: 'SKT', 16: 'MKP' };
+const PART_NAMES = { hair: 'שיער', shirt: 'חולצה', pants: 'מכנסיים', shoes: 'נעליים', glasses: 'משקפיים', earrings: 'עגילים', necklace: 'שרשרת', ring: 'טבעת', hover: 'רחף', hat: 'כובע', skates: 'סקייטים', makeup: 'איפור' };
+const PART_TYPES = { hair: 1, shirt: 4, pants: 6, shoes: 7, glasses: 8, earrings: 9, necklace: 10, ring: 11, hover: 12, hat: 13, skates: 14, makeup: 16 };
+let ART_BASE = null;
+const artCache = new Map();
+
+async function initArt() {
+  try {
+    const r = await fetch('/nx/content/version', { cache: 'no-store' });
+    const d = await r.json();
+    const rel = d && d.version && d.version.release;
+    if (rel) ART_BASE = '/content/' + rel + '/art/';
+  } catch (e) {}
+  if (!ART_BASE) ART_BASE = '/content/0b0be99afa2deb7827617caecd469afe1bb95089dcda2cdc9d9b19c879626cb4/art/';
+}
+function artUrl(type, ordinal) {
+  return ART_BASE + 'items/images/' + (ABBR[Number(type)] || 'EMPTY') + '_' + Number(ordinal) + '.json';
+}
+function loadArt(type, ordinal) {
+  const url = artUrl(type, ordinal);
+  if (!artCache.has(url)) {
+    artCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return artCache.get(url);
+}
+const escAttr = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function artToSvg(art, jsonUrl) {
+  if (!art || !Array.isArray(art.shapes)) return '';
+  const frame = (art.anims && art.anims.still && Array.isArray(art.anims.still.f) && art.anims.still.f[0]) || [];
+  const box = { x0: 0, y0: 0, x1: 90, y1: 90 };
+  let defs = '';
+  let seq = 0;
+  const track = (m, pts) => {
+    for (const [x, y] of pts) {
+      const tx = m[0] * x + m[2] * y + m[4];
+      const ty = m[1] * x + m[3] * y + m[5];
+      if (tx < box.x0) box.x0 = tx;
+      if (ty < box.y0) box.y0 = ty;
+      if (tx > box.x1) box.x1 = tx;
+      if (ty > box.y1) box.y1 = ty;
+    }
+  };
+  const pathPts = (d) => {
+    const nums = String(d).match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || [];
+    const pts = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) pts.push([Number(nums[i]), Number(nums[i + 1])]);
+    return pts;
+  };
+  const bitmapUrl = (bm) => {
+    const dir = jsonUrl.slice(0, jsonUrl.lastIndexOf('/') + 1);
+    if (bm.indexOf('@a/') === 0) return { webp: ART_BASE + 'lib/' + bm.slice(3) + '.webp', png: ART_BASE + 'lib/' + bm.slice(3) + '.png' };
+    if (/\.png$/i.test(bm)) return { webp: dir + bm.replace(/\.png$/i, '.webp'), png: dir + bm };
+    return { webp: dir + bm, png: dir + bm };
+  };
+  const shapeSvg = (s, m) => {
+    if (!s || typeof s.d !== 'string') return '';
+    if (typeof s.f === 'string') { track(m, pathPts(s.d)); return '<path d="' + escAttr(s.d) + '" fill="' + escAttr(s.f) + '"/>'; }
+    if (s.f && typeof s.f === 'object' && Array.isArray(s.f.s)) {
+      const id = 'g' + (seq++);
+      const stops = s.f.s.map((st) => '<stop offset="' + (Number(st[0]) * 100) + '%" stop-color="' + escAttr(st[1]) + '"/>').join('');
+      const p = s.f.p || [0, 0, 1, 1];
+      if (s.f.t === 'l') defs += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[2] + '" y2="' + p[3] + '">' + stops + '</linearGradient>';
+      else defs += '<radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] || 1) + '">' + stops + '</radialGradient>';
+      track(m, pathPts(s.d));
+      return '<path d="' + escAttr(s.d) + '" fill="url(#' + id + ')"/>';
+    }
+    if (typeof s.s === 'string') {
+      track(m, pathPts(s.d));
+      return '<path d="' + escAttr(s.d) + '" fill="none" stroke="' + escAttr(s.s) + '" stroke-width="' + (Number(s.w) || 1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    if (s.bm) {
+      const id = 'c' + (seq++);
+      const bm = s.m || [1, 0, 0, 1, 0, 0];
+      const w = Number(s.w) || 0, h = Number(s.h) || 0;
+      const u = bitmapUrl(s.bm);
+      const corners = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => [bm[0] * x + bm[2] * y + bm[4], bm[1] * x + bm[3] * y + bm[5]]);
+      track(m, corners);
+      defs += '<clipPath id="' + id + '"><path d="' + escAttr(s.d) + '"/></clipPath>';
+      return '<g clip-path="url(#' + id + ')"><image href="' + escAttr(u.webp) + '" data-png="' + escAttr(u.png) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none" transform="matrix(' + bm.join(' ') + ')" onerror="this.setAttribute(\'href\', this.getAttribute(\'data-png\'))"/></g>';
+    }
+    return '';
+  };
+  const drawEntries = (entries) => {
+    let out = '';
+    for (const r of entries || []) {
+      if (!Array.isArray(r)) continue;
+      if (r[0] === 'clip') {
+        const id = 'k' + (seq++);
+        defs += '<clipPath id="' + id + '">' + drawEntries(r[1]) + '</clipPath>';
+        out += '<g clip-path="url(#' + id + ')">' + drawEntries(r[2]) + '</g>';
+        continue;
+      }
+      if (typeof r[0] !== 'number') continue;   // fx / n — מדלגים
+      const layer = art.shapes[r[0]];
+      if (!Array.isArray(layer)) continue;
+      const m = [r[1], r[2], r[3], r[4], r[5], r[6]];
+      out += '<g transform="matrix(' + m.join(' ') + ')">' + layer.map((s) => shapeSvg(s, m)).join('') + '</g>';
+    }
+    return out;
+  };
+  const body = drawEntries(frame);
+  const w = Math.max(1, box.x1 - box.x0), h = Math.max(1, box.y1 - box.y0);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + box.x0 + ' ' + box.y0 + ' ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet">' +
+    (defs ? '<defs>' + defs + '</defs>' : '') + body + '</svg>';
+}
+
+function thumb(type, ordinal, big) {
+  const el = document.createElement('div');
+  el.className = 'thumb' + (big ? ' big' : '');
+  el.innerHTML = '<span class="ph">…</span>';
+  if (!(Number(ordinal) > 0)) { el.innerHTML = '<span class="ph">אין</span>'; return el; }
+  const url = artUrl(type, ordinal);
+  loadArt(type, ordinal).then((art) => {
+    const svg = art ? artToSvg(art, url) : '';
+    el.innerHTML = svg || '<span class="ph">אין תמונה</span>';
+  });
+  return el;
+}
+
+// ---------- תקשורת ----------
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}));
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && !path.includes('login')) { showLogin(); throw new Error('לא מחוברים'); }
+  if (!r.ok) throw new Error(d.error || ('שגיאה ' + r.status));
+  return d;
+}
+let errTimer = null, okTimer = null;
+function showErr(msg) { const e = $('err'); e.textContent = msg; e.style.display = 'block'; clearTimeout(errTimer); errTimer = setTimeout(() => e.style.display = 'none', 6500); }
+function showOk(msg) { const e = $('okmsg'); e.textContent = msg; e.style.display = 'block'; clearTimeout(okTimer); okTimer = setTimeout(() => e.style.display = 'none', 5000); }
+function showLogin() { $('mainView').classList.add('hidden'); $('loginView').classList.remove('hidden'); }
+function showMain(name) { $('loginView').classList.add('hidden'); $('mainView').classList.remove('hidden'); $('meName').textContent = name; $('navMe').textContent=name; loadOverview(); }
+function formatPlayerDate(value){if(!value)return '—';const numeric=Number(value);const d=Number.isFinite(numeric)?new Date(numeric<1e12?numeric*1000:numeric):new Date(String(value).replace(' ','T')+(String(value).includes('T')?'':'Z'));return Number.isFinite(d.getTime())?d.toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'}):'—';}
+function fmtDate(sec) { try { return new Date(Number(sec) * 1000).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } }
+
+function appliedNote(d) {
+  if (d && d.bridge === undefined) return '';
+  if (d && d.bridge && d.applied) return 'הוחל בהצלחה';
+  if (d && d.bridge && !d.applied) return 'נשלח לשרת אבל לא הוחל — נסו שוב';
+  return 'נשמר במסד (השחקן לא מחובר כרגע)';
+}
+async function act(path, body, okText) {
+  try {
+    const d = await api(path, { method: 'POST', body: JSON.stringify(body || {}) });
+    if (d.player) renderPlayer(d.player);
+    const note = appliedNote(d);
+    showOk((okText || 'עודכן') + (note ? ' · ' + note : ''));
+    return d;
+  } catch (e) { showErr(e.message); return null; }
+}
+
+$('liBtn').onclick = async () => {
+  $('loginErr').style.display = 'none';
+  try {
+    const d = await api('/admin/api/login', { method: 'POST', body: JSON.stringify({ username: $('liUser').value, password: $('liPass').value }) });
+    await initArt();
+    showMain(d.username);
+    loadPlayers('');
+  } catch (e) { const el = $('loginErr'); el.textContent = e.message; el.style.display = 'block'; }
+};
+$('liPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('liBtn').click(); });
+$('logoutBtn').onclick = async () => { await api('/admin/api/logout', { method: 'POST', body: '{}' }).catch(() => {}); location.reload(); };
+
+async function checkBridge() {
+  try {
+    const d = await api('/admin/api/me');
+    $('bridgeWarn').style.display = d.bridge ? 'none' : 'block';
+    const el = $('bridgeStatus'); $('deskBridge').textContent=d.bridge?'פעיל':'לא מגיב'; $('deskBridge').style.color=d.bridge?'#3b7740':'#b94437';
+    if (el) {
+      if (d.bridgeAgeSec == null) el.textContent = 'גשר: אין דופק';
+      else if (d.bridge) el.textContent = 'גשר: חי (לפני ' + (d.bridgeAgeSec <= 1 ? 'שנייה' : d.bridgeAgeSec + ' שניות') + ')';
+      else el.textContent = 'גשר: לא מגיב (לפני ' + d.bridgeAgeSec + ' שניות)';
+    }
+  } catch { }
+}
+setInterval(checkBridge, 15000);
+async function loadPlayers(q) {
+  checkBridge();
+  try {
+    const d = await api('/admin/api/players' + (q ? '?q=' + encodeURIComponent(q) : ''));
+    loadedPlayers=d.players||[]; renderPlayers();
+  } catch (e) { showErr(e.message); }
+}
+let loadedPlayers=[];
+function renderPlayers() {
+    const tb = $('playersBody');
+    tb.innerHTML = '';
+    const filter=$('playerStatusFilter').value,sort=$('playerSort').value;
+    let rows=loadedPlayers.filter(p=>filter==='all'||(filter==='active'&&!p.banned&&!p.muted)||(filter==='banned'&&p.banned)||(filter==='muted'&&p.muted)||(filter==='warned'&&p.warns>0)||(filter==='admin'&&p.isAdmin)||(filter==='member'&&p.pioneerDays>0));
+    if(sort==='name')rows.sort((a,b)=>String(a.username).localeCompare(String(b.username),'he'));
+    else if(sort!=='original'){const k={credits:'credits',level:'level',days:'pioneerDays'}[sort];if(k)rows.sort((a,b)=>(Number(b[k])||0)-(Number(a[k])||0));}
+    $('playerCount').textContent=rows.length+' מתוך '+loadedPlayers.length+' שחקנים שנטענו'+(loadedPlayers.length===200?' (עד 200 תוצאות, השתמשו בחיפוש)':'');
+    for (const p of rows) {
+      const tr = document.createElement('tr');
+      const nameTd = document.createElement('td');
+      const b = document.createElement('b'); b.textContent = p.username; nameTd.appendChild(b);
+      if (p.isAdmin) { const s = document.createElement('span'); s.className = 'badge admin'; s.textContent = 'מנהל'; nameTd.appendChild(s); }
+      tr.appendChild(nameTd);
+      const cells = [p.email || '', p.gold, p.credits, p.level, p.leadership || 0, p.pioneer || 0, p.pioneerDays || 0, p.warns || 0, null, p.bagCount, formatPlayerDate(p.updatedAt || p.createdAt)];
+      for (const v of cells) {
+        const td = document.createElement('td');
+        if (v === null) {
+          if (p.banned) { const s = document.createElement('span'); s.className = 'badge ban'; s.textContent = 'חסום'; td.appendChild(s); }
+          else if (p.muted) { const s = document.createElement('span'); s.className = 'badge mute'; s.textContent = 'מושתק'; td.appendChild(s); }
+          else { const s = document.createElement('span'); s.className = 'badge'; s.textContent = 'פעיל'; td.appendChild(s); }
+        } else {
+          td.textContent = v;
+          if (typeof v === 'number') td.className = 'num';
+        }
+        tr.appendChild(td);
+      }
+      const tdBtn = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.className = 'small'; btn.textContent = 'ניהול';
+      btn.onclick = () => openPlayer(p.id);
+      tdBtn.appendChild(btn);
+      tr.appendChild(tdBtn);
+      tb.appendChild(tr);
+    }
+    if (!rows.length) tb.innerHTML = '<tr><td colspan="13" class="muted">לא נמצאו שחקנים</td></tr>';
+}
+$('qBtn').onclick = () => loadPlayers($('q').value);
+$('allBtn').onclick = () => { $('q').value = ''; $('playerStatusFilter').value='all'; loadPlayers(''); };
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadPlayers($('q').value); });
+
+// ---------- יצירת שחקן ----------
+$('newPlayerBtn').onclick = () => { $('newPlayerPanel').classList.toggle('hidden'); if (!$('newPlayerPanel').classList.contains('hidden')) $('npUser').focus(); };
+$('npCancel').onclick = () => $('newPlayerPanel').classList.add('hidden');
+$('npCreate').onclick = async () => {
+  const body = {
+    username: $('npUser').value.trim(), password: $('npPass').value, email: $('npEmail').value.trim(),
+    gender: Number($('npGender').value), admin: $('npAdmin').checked
+  };
+  if (!body.username) { showErr('צריך למלא שם משתמש'); return; }
+  if (body.password.length < 6) { showErr('סיסמה חייבת להיות באורך 6 תווים לפחות'); return; }
+  try {
+    if(body.admin&&!confirm('ליצור את השחקן עם הרשאת מנהל בפאנל?')) return;
+    $('npCreate').disabled = true;
+    const d = await api('/admin/api/players', { method: 'POST', body: JSON.stringify(body) });
+    $('npUser').value = ''; $('npPass').value = ''; $('npEmail').value = ''; $('npAdmin').checked = false;
+    $('newPlayerPanel').classList.add('hidden');
+    showOk('השחקן ' + d.player.username + ' נוצר');
+    await loadPlayers($('q').value);
+    openPlayer(d.player.id);
+  } catch (e) { showErr(e.message); }
+  finally { $('npCreate').disabled = false; }
+};
+
+// ---------- כרטיס נתון ----------
+function statCard(key, label, value, actions) {
+  const div = document.createElement('div');
+  div.className = 'stat';
+  div.innerHTML = '<div class="k"></div><div class="v"></div>';
+  div.children[0].textContent = label;
+  div.children[1].textContent = value;
+  const row = document.createElement('div');
+  row.className = 'row';
+  const inp = document.createElement('input');
+  inp.type = 'number'; inp.min = '0'; inp.placeholder = 'כמות';
+  row.appendChild(inp);
+  for (const a of actions) {
+    const b = document.createElement('button');
+    b.className = 'small' + (a.ghost ? ' ghost' : '');
+    b.textContent = a.text;
+    b.onclick = async () => {
+      const raw = inp.value.trim();
+      const v = Number(raw);
+      if (raw === '' || !Number.isFinite(v) || v < 0) { showErr('צריך למלא כמות תקינה'); return; }
+      if (a.addOnly && v <= 0) { showErr('כדי להוסיף צריך כמות גדולה מאפס'); return; }
+      await act('/admin/api/players/' + current.id + '/' + key, a.body(v));
+    };
+    row.appendChild(b);
+  }
+  div.appendChild(row);
+  return div;
+}
+
+function renderPlayer(p) {
+  current = p;
+  $('listView').classList.add('hidden');
+  $('playerView').classList.remove('hidden');
+  setDashNav('players');
+  $('pTitle').textContent = p.username;
+
+  // תגיות
+  const pb = $('pBadges'); pb.innerHTML = '';
+  const addBadge = (cls, txt) => { const s = document.createElement('span'); s.className = 'badge ' + cls; s.textContent = txt; pb.appendChild(s); };
+  if (p.isAdmin) addBadge('admin', 'מנהל');
+  if (p.mod) addBadge('', 'צוות');
+  if (p.moderation && p.moderation.banned) addBadge('ban', p.moderation.bannedUntil === -1 ? 'חסום לצמיתות' : 'חסום');
+  if (p.moderation && p.moderation.mutedUntil > Math.floor(Date.now() / 1000)) addBadge('mute', 'מושתק');
+  if (p.moderation && p.moderation.warns > 0) addBadge('warn', p.moderation.warns + ' אזהרות');
+
+  $('pMeta').textContent =
+    'מייל: ' + (p.email || '') + ' · נרשם: ' + (p.createdAt || '') + ' · מין: ' + (p.gender === 2 ? 'בת' : 'בן') +
+    ' · מדריך: ' + (p.tutorialDone ? 'הושלם' : 'שלב ' + p.tutorialStep) + ' · חיות: ' + p.petsCount + ' · בית: ' + (p.houseType ?? 'אין') +
+    ' · סייר: ' + (p.rangerLevel || 'לא') + ' · צוות: ' + (p.mod ? 'כן' : 'לא') + ' · מנהל פאנל: ' + (p.isAdmin ? 'כן' : 'לא');
+
+  const g = $('statGrid');
+  g.innerHTML = '';
+  g.appendChild(statCard('gold', 'מטבעות זהב', p.gold, [
+    { text: 'הוסף', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+  g.appendChild(statCard('credits', 'קרדיטים', p.credits, [
+    { text: 'הוסף', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+  g.appendChild(statCard('xp', 'ניסיון בתוך הרמה', p.xp, [
+    { text: 'הוסף', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+  const lvl = document.createElement('div');
+  lvl.className = 'stat';
+  lvl.innerHTML = '<div class="k">רמה</div><div class="v"></div>';
+  lvl.children[1].textContent = p.level;
+  const lrow = document.createElement('div'); lrow.className = 'row';
+  const linp = document.createElement('input'); linp.type = 'number'; linp.min = '1'; linp.max = '200'; linp.style.width = '96px'; linp.placeholder = 'רמה';
+  const lbtn = document.createElement('button'); lbtn.className = 'small'; lbtn.textContent = 'קבע רמה';
+  lbtn.onclick = async () => {
+    const v = Number(linp.value);
+    if (!v || v < 1) { showErr('צריך רמה תקינה'); return; }
+    await act('/admin/api/players/' + current.id + '/level', { level: v }, 'הרמה עודכנה');
+  };
+  lrow.appendChild(linp); lrow.appendChild(lbtn); lvl.appendChild(lrow); g.appendChild(lvl);
+
+  const rg = document.createElement('div');
+  rg.className = 'stat';
+  rg.innerHTML = '<div class="k">דרגת סייר</div><div class="v"></div>';
+  rg.children[1].textContent = p.rangerLevel || '—';
+  const rgRow = document.createElement('div'); rgRow.className = 'row';
+  const rgInp = document.createElement('input'); rgInp.type = 'number'; rgInp.min = '0'; rgInp.max = '50'; rgInp.style.width = '96px'; rgInp.placeholder = 'דרגה';
+  const rgBtn = document.createElement('button'); rgBtn.className = 'small'; rgBtn.textContent = 'קבע דרגה';
+  rgBtn.onclick = async () => {
+    const raw = rgInp.value.trim();
+    if (raw === '' || !Number.isFinite(Number(raw)) || Number(raw) < 0) { showErr('צריך דרגת סייר תקינה (0-50)'); return; }
+    await act('/admin/api/players/' + current.id + '/ranger', { level: Number(raw) }, 'דרגת הסייר עודכנה');
+  };
+  rgRow.appendChild(rgInp); rgRow.appendChild(rgBtn); rg.appendChild(rgRow); g.appendChild(rg);
+
+  const md = document.createElement('div');
+  md.className = 'stat';
+  md.innerHTML = '<div class="k">צוות (מוד)</div><div class="v" style="font-size:20px"></div>';
+  md.children[1].textContent = p.mod ? 'כן' : 'לא';
+  const mdRow = document.createElement('div'); mdRow.className = 'row';
+  const mdBtn = document.createElement('button'); mdBtn.className = 'small' + (p.mod ? ' danger' : ''); mdBtn.textContent = p.mod ? 'הסר הרשאת צוות' : 'תן הרשאת צוות';
+  mdBtn.onclick = () => act('/admin/api/players/' + current.id + '/mod', { on: !p.mod }, p.mod ? 'הרשאת הצוות הוסרה' : 'ניתנה הרשאת צוות');
+  mdRow.appendChild(mdBtn); md.appendChild(mdRow); g.appendChild(md);
+
+  g.appendChild(statCard('pioneer', 'נקודות חלוץ', p.pioneer, [
+    { text: 'הוסף', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+
+  const pd = document.createElement('div');
+  pd.className = 'stat';
+  pd.innerHTML = '<div class="k">ימי חלוץ</div><div class="v"></div>';
+  pd.children[1].textContent = p.pioneerDays || '—';
+  const pdRow = document.createElement('div'); pdRow.className = 'row';
+  const pdInp = document.createElement('input'); pdInp.type = 'number'; pdInp.min = '0'; pdInp.max = '3650'; pdInp.style.width = '96px'; pdInp.placeholder = 'ימים';
+  const pdBtn = document.createElement('button'); pdBtn.className = 'small'; pdBtn.textContent = 'קבע ימים';
+  pdBtn.onclick = async () => {
+    const raw = pdInp.value.trim();
+    if (raw === '' || !Number.isFinite(Number(raw)) || Number(raw) < 0) { showErr('צריך מספר ימים תקין'); return; }
+    await act('/admin/api/players/' + current.id + '/pioneer-days', { days: Number(raw) }, 'ימי החלוץ עודכנו');
+  };
+  pdRow.appendChild(pdInp); pdRow.appendChild(pdBtn); pd.appendChild(pdRow); g.appendChild(pd);
+
+  // ---- נקודות מנהיגות (חדש) ----
+  g.appendChild(statCard('leadership', 'נקודות מנהיגות', p.leadership || 0, [
+    { text: 'הוסף', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+
+  // ---- ותק (דור) ----
+  g.appendChild(statCard('seniority', 'ותק — ' + (p.seniorityDays || 0) + ' ימי ותק', 'דור ' + (p.seniorityGen || 0), [
+    { text: 'הוסף ימים', addOnly: true, body: (v) => ({ amount: v, mode: 'add' }) },
+    { text: 'קבע ימים', ghost: true, body: (v) => ({ amount: v, mode: 'set' }) }
+  ]));
+
+  // ---- מודרציה ----
+  const m = p.moderation || { warns: 0, warnLog: [], banned: false, bannedUntil: 0, banReason: '', bannedBy: '', bannedAt: 0, mutedUntil: 0 };
+  $('warnCount').textContent = m.warns || 0;
+  const wl = $('warnList');
+  wl.innerHTML = '';
+  const log = (m.warnLog || []).slice().reverse();
+  if (!log.length) wl.innerHTML = '<div class="muted">אין אזהרות</div>';
+  for (const w of log) {
+    const div = document.createElement('div');
+    div.className = 'warnitem';
+    const b = document.createElement('b'); b.textContent = w.reason || 'ללא סיבה';
+    div.appendChild(b);
+    const meta = document.createElement('div'); meta.className = 'wm';
+    meta.textContent = (w.at ? fmtDate(w.at) : '') + (w.by ? ' · מאת ' + w.by : '');
+    div.appendChild(meta);
+    wl.appendChild(div);
+  }
+  $('warnReason').value = '';
+  const bb = $('banBadge'); bb.innerHTML = '';
+  if (m.banned) {
+    const s = document.createElement('span'); s.className = 'badge ban'; s.textContent = m.bannedUntil === -1 ? 'חסום לצמיתות' : 'חסום'; bb.appendChild(s);
+    $('banInfo').textContent = 'סיבה: ' + (m.banReason || '—') + (m.bannedBy ? ' · מאת ' + m.bannedBy : '') +
+      (m.bannedUntil === -1 ? ' · ללא הגבלת זמן' : (m.bannedUntil ? ' · עד ' + fmtDate(m.bannedUntil) : ''));
+  } else {
+    $('banInfo').textContent = 'השחקן לא חסום.';
+  }
+  $('unbanBtn').classList.toggle('hidden', !m.banned);
+  const nowSec = Math.floor(Date.now() / 1000);
+  $('muteInfo').textContent = m.mutedUntil > nowSec ? ('מושתק עד ' + fmtDate(m.mutedUntil)) : 'לא מושתק';
+  $('adminBtn').textContent = p.isAdmin ? 'הסר הרשאת מנהל' : 'תן הרשאת מנהל';
+  $('adminBtn').className = 'small ' + (p.isAdmin ? 'danger' : 'ghost');
+  $('newPw').value = '';
+
+  // ---- אקו קוינז ----
+  const coins = $('coinsRow');
+  coins.innerHTML = '';
+  const coinSum = document.createElement('div');
+  coinSum.style.cssText = 'width:100%;margin-bottom:2px;font-size:14px;color:#2c6670';
+  coinSum.textContent = 'יתרת אקו קוינז אצל השחקן: ';
+  const coinSumVal = document.createElement('b');
+  coinSumVal.style.cssText = 'font-size:20px;color:#16382a';
+  coinSumVal.textContent = String(p.credits ?? 0);
+  coinSum.appendChild(coinSumVal);
+  coins.appendChild(coinSum);
+  if (!p.coins || !p.coins.length) coins.innerHTML = '<div class="muted">לא נמצאו פריטי אקו קוינז בקטלוג</div>';
+  for (const c of (p.coins || [])) {
+    const box = document.createElement('div');
+    box.className = 'coin';
+    box.appendChild(thumb(c.type, c.ordinal));
+    const body = document.createElement('div');
+    body.style.flex = '1';
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.style.fontWeight = '800'; nm.textContent = c.name;
+    const cnt = document.createElement('div'); cnt.className = 'muted'; cnt.textContent = 'מתווסף ליתרה מיד';
+    body.appendChild(nm); body.appendChild(cnt);
+    box.appendChild(body);
+    const btn = document.createElement('button');
+    btn.className = 'small'; btn.textContent = 'הוסף';
+    btn.onclick = () => act('/admin/api/players/' + current.id + '/give-item', { itemId: c.id }, 'נוסף ' + c.name);
+    box.appendChild(btn);
+    coins.appendChild(box);
+  }
+
+  // ---- המראה הנוכחי ----
+  const outfit = $('outfitRow');
+  outfit.innerHTML = '';
+  const o = p.outfit || {};
+  let any = false;
+  for (const part of Object.keys(PART_TYPES)) {
+    const ord = Number(o[part]);
+    if (!(ord > 0)) continue;
+    any = true;
+    const d = document.createElement('div');
+    d.className = 'part';
+    d.appendChild(thumb(PART_TYPES[part], ord, true));
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.style.fontWeight = '800'; nm.textContent = PART_NAMES[part];
+    const meta = document.createElement('div'); meta.className = 'muted'; meta.textContent = 'מספר ' + ord;
+    d.appendChild(nm); d.appendChild(meta);
+    outfit.appendChild(d);
+  }
+  if (!any) outfit.innerHTML = '<div class="muted">אין מראה שמור</div>';
+
+  // ---- הארנק ----
+  const bag = $('bagGrid');
+  bag.innerHTML = '';
+  if (!p.bag.length) bag.innerHTML = '<div class="muted">הארנק ריק</div>';
+  for (const it of p.bag) {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.appendChild(thumb(it.itemType, it.ordinal));
+    const body = document.createElement('div');
+    body.className = 'body';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name || ('פריט ' + it.itemId);
+    body.appendChild(nm);
+    if (it.equipped) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = 'לבוש'; body.appendChild(b); }
+    const meta = document.createElement('div'); meta.className = 'muted';
+    meta.textContent = it.typeName + ' · מספר ' + it.itemId + ' · אורדינל ' + it.ordinal;
+    body.appendChild(meta);
+    const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '8px';
+    const eq = document.createElement('button'); eq.className = 'small ghost'; eq.textContent = it.equipped ? 'הסר מלבוש' : 'לבש';
+    eq.onclick = () => act('/admin/api/players/' + current.id + '/equip', { slotId: it.slotId }, it.equipped ? 'הוסר מהלבוש' : 'הפריט נלבש');
+    const rm = document.createElement('button'); rm.className = 'small danger'; rm.textContent = 'הסר מהארנק';
+    rm.onclick = async () => {
+      if (!confirm('להסיר את הפריט מהארנק?')) return;
+      await act('/admin/api/players/' + current.id + '/remove-item', { slotId: it.slotId }, 'הפריט הוסר');
+    };
+    row.appendChild(eq); row.appendChild(rm); body.appendChild(row);
+    div.appendChild(body);
+    bag.appendChild(div);
+  }
+}
+
+// ---------- פעולות מודרציה ----------
+$('warnBtn').onclick = () => {
+  const reason = $('warnReason').value.trim();
+  act('/admin/api/players/' + current.id + '/warn', { reason }, 'האזהרה נוספה');
+  $('warnReason').value = '';
+};
+$('clearWarnsBtn').onclick = async () => {
+  if (!confirm('לאפס את כל האזהרות של השחקן?')) return;
+  await act('/admin/api/players/' + current.id + '/clear-warns', {}, 'האזהרות אופסו');
+};
+$('banBtn').onclick = async () => {
+  const dur = $('banDur').value;
+  const reason = $('banReason').value.trim();
+  const body = dur === 'perm' ? { permanent: true, reason } : { seconds: Number(dur), reason };
+  if(!confirm('לאשר חסימת גישה לשחקן '+current.username+'?'))return;
+  const r = await act('/admin/api/players/' + current.id + '/ban', body, dur === 'perm' ? 'השחקן נחסם לצמיתות' : 'השחקן נחסם');
+  if (r) $('banReason').value = '';
+};
+$('unbanBtn').onclick = async () => {
+  await act('/admin/api/players/' + current.id + '/unban', {}, 'החסימה הוסרה');
+};
+$('muteBtn').onclick = async () => {
+  const secs = Number($('muteDur').value);
+  await act('/admin/api/players/' + current.id + '/mute', { seconds: secs }, secs ? 'השחקן הושתק' : 'ההשתקה בוטלה');
+};
+$('kickBtn').onclick = async () => {
+  if (!confirm('לנתק את השחקן מהמשחק עכשיו?')) return;
+  await act('/admin/api/players/' + current.id + '/kick', {}, 'השחקן נותק מהמשחק');
+};
+$('adminBtn').onclick = async () => {
+  const on = !(current.isAdmin);
+  if (!confirm((on?'להעניק הרשאת מנהל ל-':'להסיר את הרשאת המנהל מ-') + current.username + '?')) return;
+  await act('/admin/api/players/' + current.id + '/admin', { on }, on ? 'ניתנה הרשאת מנהל' : 'הרשאת המנהל הוסרה');
+};
+$('pwBtn').onclick = async () => {
+  const pw = $('newPw').value;
+  if (pw.length < 6) { showErr('סיסמה חייבת להיות באורך 6 תווים לפחות'); return; }
+  if(!confirm('לאפס את הסיסמה של '+current.username+'?'))return;
+  const r = await act('/admin/api/players/' + current.id + '/password', { password: pw }, 'הסיסמה אופסה');
+  if (r) $('newPw').value = '';
+};
+$('deleteBtn').onclick = async () => {
+  const name = current.username;
+  if (!confirm('למחוק לצמיתות את השחקן ' + name + '? כל הנתונים יימחקו ואי אפשר לשחזר.')) return;
+  if (!confirm('בטוח? מחיקה סופית של ' + name)) return;
+  try {
+    await api('/admin/api/players/' + current.id, { method: 'DELETE' });
+    showOk('השחקן ' + name + ' נמחק');
+    current = null;
+    $('playerView').classList.add('hidden');
+    $('listView').classList.remove('hidden');
+    loadPlayers($('q').value);
+  } catch (e) { showErr(e.message); }
+};
+
+async function openPlayer(id) {
+  try {
+    const d = await api('/admin/api/players/' + id);
+    renderPlayer(d.player);
+    $('itemQ').value = '';
+    itemsState.q = ''; itemsState.type = 'all'; itemsState.offset = 0;
+    $('itemType').value = 'all';
+    loadItems(true);
+  } catch (e) { showErr(e.message); }
+}
+$('backBtn').onclick = () => { $('playerView').classList.add('hidden'); $('listView').classList.remove('hidden'); loadPlayers($('q').value); };
+
+// ---------- גלריית פריטים: כל הפריטים עם תמונות, סינון ועמודים ----------
+const ITEM_PAGE_SIZE = 48;
+const itemsState = { q: '', type: 'all', offset: 0, total: 0 };
+function renderItemTypes(types) {
+  const sel = $('itemType');
+  if (sel.dataset.ready === '1') return;
+  for (const t of (types || [])) {
+    const o = document.createElement('option');
+    o.value = String(t.type);
+    o.textContent = t.name + ' (' + t.count + ')';
+    sel.appendChild(o);
+  }
+  sel.dataset.ready = '1';
+}
+async function loadItems(reset) {
+  if (!current) return;
+  if (reset) itemsState.offset = 0;
+  const box = $('itemResults');
+  const params = new URLSearchParams();
+  if (itemsState.q) params.set('q', itemsState.q);
+  if (itemsState.type && itemsState.type !== 'all') params.set('type', itemsState.type);
+  params.set('limit', String(ITEM_PAGE_SIZE));
+  params.set('offset', String(itemsState.offset));
+  try {
+    const d = await api('/admin/api/items?' + params.toString());
+    renderItemTypes(d.types || []);
+    itemsState.total = d.total || 0;
+    box.innerHTML = '';
+    if (!d.items || !d.items.length) {
+      box.innerHTML = '<div class="muted" style="padding:10px">לא נמצאו פריטים</div>';
+    } else {
+      for (const it of d.items) {
+        const card = document.createElement('div');
+        card.className = 'itemcard';
+        card.title = 'לחצו כדי לתת את הפריט לשחקן';
+        card.appendChild(thumb(it.type, it.ordinal));
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name || 'פריט';
+        const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = it.typeName + ' · ' + it.id;
+        card.appendChild(nm); card.appendChild(meta);
+        card.onclick = async () => {
+          const r = await act('/admin/api/players/' + current.id + '/give-item', { type: it.type, ordinal: it.ordinal }, 'נוסף: ' + (it.name || 'פריט'));
+          if (r) card.style.borderColor = '#3b9a4b';
+        };
+        box.appendChild(card);
+      }
+    }
+    const page = Math.floor(itemsState.offset / ITEM_PAGE_SIZE) + 1;
+    const pages = Math.max(1, Math.ceil(itemsState.total / ITEM_PAGE_SIZE));
+    $('itemPageInfo').textContent = 'עמוד ' + page + ' מתוך ' + pages + ' · ' + itemsState.total + ' פריטים';
+    $('itemPrev').disabled = itemsState.offset <= 0;
+    $('itemNext').disabled = itemsState.offset + ITEM_PAGE_SIZE >= itemsState.total;
+    box.scrollTop = 0;
+  } catch (e) { showErr(e.message); }
+}
+let itemQTimer = null;
+$('itemQBtn').onclick = () => { itemsState.q = $('itemQ').value.trim(); loadItems(true); };
+$('itemQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') { itemsState.q = $('itemQ').value.trim(); loadItems(true); } });
+$('itemQ').addEventListener('input', () => { clearTimeout(itemQTimer); itemQTimer = setTimeout(() => { itemsState.q = $('itemQ').value.trim(); loadItems(true); }, 350); });
+$('itemType').addEventListener('change', () => { itemsState.type = $('itemType').value; loadItems(true); });
+$('itemPrev').onclick = () => { if (itemsState.offset >= ITEM_PAGE_SIZE) { itemsState.offset -= ITEM_PAGE_SIZE; loadItems(false); } };
+$('itemNext').onclick = () => { if (itemsState.offset + ITEM_PAGE_SIZE < itemsState.total) { itemsState.offset += ITEM_PAGE_SIZE; loadItems(false); } };
+
+// FIX(2026-12-20 alan fixround3, w8a item29): reports view
+async function loadReports() {
+  const d = await api('/admin/api/reports');
+  const tb = $('reportsBody'); tb.innerHTML = '';
+  for (const r of (d.reports || [])) {
+    const tr = document.createElement('tr');
+    const cells = [r.id, fmtDate(r.createdAt), r.username || r.playerId, r.targetName || (r.targetPlayerId || ''), r.subjectId || '', r.body || '', r.handled ? 'טופל' : 'פתוח'];
+    for (const v of cells) { const td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); }
+    const tdB = document.createElement('td');
+    if (!r.handled) {
+      const b = document.createElement('button'); b.className = 'small'; b.textContent = 'סמן כטופל';
+      b.onclick = async () => { await api('/admin/api/reports/' + r.id + '/handled', { method: 'POST', body: '{}' }); loadReports(); };
+      tdB.appendChild(b);
+    }
+    tr.appendChild(tdB);
+    tb.appendChild(tr);
+  }
+  if (!(d.reports || []).length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.textContent = 'אין דיווחים'; tr.appendChild(td); tb.appendChild(tr); }
+}
+$('reportsBtn').onclick = () => { $('reportsCard').classList.remove('hidden'); loadReports().catch((e) => showErr(e.message)); };
+$('reportsRefresh').onclick = () => loadReports().catch((e) => showErr(e.message));
+$('reportsClose').onclick = () => $('reportsCard').classList.add('hidden');
+
+// ADMIN-CODES(2026-12-21): קודי מתנה — יצירה, רשימה וביטול
+const CODE_STATUS = { pending: 'ממתין', redeemed: 'מומש', expired: 'פג תוקף', revoked: 'בוטל' };
+async function loadCodeTemplates() {
+  const d = await api('/admin/api/codes/templates');
+  const sel = $('codeTpl'); sel.innerHTML = '';
+  for (const t of (d.templates || [])) {
+    const o = document.createElement('option'); o.value = t.id;
+    o.textContent = (t.name || t.id) + ' — ' + t.reward;
+    sel.appendChild(o);
+  }
+}
+async function loadCodes() {
+  const d = await api('/admin/api/codes');
+  const tb = $('codesBody'); tb.innerHTML = '';
+  for (const c of (d.codes || [])) {
+    const tr = document.createElement('tr');
+    const cells = [c.id, c.username, c.templateName, c.mask, fmtDate(c.createdAt), fmtDate(c.expiresAt), CODE_STATUS[c.status] || c.status, c.source || ''];
+    for (const v of cells) { const td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); }
+    const tdB = document.createElement('td');
+    if (c.status === 'pending') {
+      const b = document.createElement('button'); b.className = 'small'; b.textContent = 'בטל קוד';
+      b.onclick = async () => {
+        if (!confirm('לבטל את הקוד של ' + c.username + '? הקוד יפסיק לעבוד מיד.')) return;
+        try { await api('/admin/api/codes/' + c.id + '/revoke', { method: 'POST', body: '{}' }); showOk('הקוד בוטל'); loadCodes(); }
+        catch (e) { showErr(e.message); }
+      };
+      tdB.appendChild(b);
+    }
+    tr.appendChild(tdB);
+    tb.appendChild(tr);
+  }
+  if (!(d.codes || []).length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9; td.textContent = 'אין קודים עדיין'; tr.appendChild(td); tb.appendChild(tr); }
+}
+async function searchCodePlayers() {
+  const q = $('codePlayerQ').value.trim();
+  const d = await api('/admin/api/players' + (q ? '?q=' + encodeURIComponent(q) : ''));
+  const sel = $('codePlayerSel'); sel.innerHTML = '';
+  for (const pl of (d.players || [])) {
+    const o = document.createElement('option'); o.value = pl.id;
+    o.textContent = pl.username + (pl.email ? ' · ' + pl.email : '');
+    sel.appendChild(o);
+  }
+  if (!(d.players || []).length) showErr('לא נמצאו שחקנים');
+}
+$('codeTargetOne').onchange = () => { $('codePlayerRow').style.display = ''; };
+$('codeTargetAll').onchange = () => { $('codePlayerRow').style.display = 'none'; };
+$('codePlayerSearch').onclick = () => searchCodePlayers().catch((e) => showErr(e.message));
+$('codeCreate').onclick = async () => {
+  const body = { template: $('codeTpl').value, format: $('codeFormat').value };
+  if ($('codeTargetAll').checked) {
+    if (!confirm('ליצור ולשלוח קוד אישי לכל השחקנים המאומתים? כל אחד יקבל קוד שונה במייל.')) return;
+    body.all = true;
+  } else {
+    const sel = $('codePlayerSel');
+    if (!sel.value) { showErr('צריך לבחור שחקן מהרשימה'); return; }
+    body.accountId = Number(sel.value);
+  }
+  const btn = $('codeCreate'); btn.disabled = true;
+  try {
+    const d = await api('/admin/api/codes', { method: 'POST', body: JSON.stringify(body) });
+    if (body.all) showOk('נוצרו ' + d.created + ' קודים מתוך ' + d.total + ' שחקנים' + (d.failed ? ' · ' + d.failed + ' נכשלו' : ''));
+    else showOk('הקוד נוצר ונשלח במייל אל ' + d.username);
+    loadCodes().catch(() => {});
+  } catch (e) { showErr(e.message); }
+  btn.disabled = false;
+};
+$('codesBtn').onclick = () => { $('codesCard').classList.remove('hidden'); loadCodeTemplates().catch((e) => showErr(e.message)); loadCodes().catch((e) => showErr(e.message)); searchCodePlayers().catch(() => {}); };
+$('codesRefresh').onclick = () => loadCodes().catch((e) => showErr(e.message));
+$('codesClose').onclick = () => $('codesCard').classList.add('hidden');
+
+
+const dashLabels={overview:'סקירה כללית',players:'ניהול שחקנים',reports:'דיווחי שחקנים',economy:'כלכלה וחלוצים',codes:'קודי מתנה',catalog:'קטלוג פריטים',audit:'יומן פעולות'};
+const deskSections=['playerSearchCard','playersTableCard','reportsCard','codesCard','economyCard','auditCard','catalogCard'];
+let dashboardView='overview';
+function setDashNav(view){
+ dashboardView=view;
+ $('dashHeading').textContent=dashLabels[view]||dashLabels.overview;
+ document.querySelectorAll('#dashboardNav [data-dash-view]').forEach(b=>{b.classList.toggle('active',b.dataset.dashView===view);b.setAttribute('aria-current',b.dataset.dashView===view?'page':'false');});
+}
+function dashboardShow(view){
+ setDashNav(view);$('playerView').classList.add('hidden');$('listView').classList.remove('hidden');
+ $('dashOverview').classList.toggle('hidden',view!=='overview');
+ for(const id of deskSections)$(id).classList.add('hidden');
+ if(view==='overview'||view==='players'){$('playerSearchCard').classList.remove('hidden');$('playersTableCard').classList.remove('hidden');loadPlayers($('q').value);if(view==='overview')loadOverview();}
+ else if(view==='reports'){$('reportsCard').classList.remove('hidden');loadReports().catch(e=>showErr(e.message));}
+ else if(view==='codes'){$('codesCard').classList.remove('hidden');loadCodeTemplates().catch(e=>showErr(e.message));loadCodes().catch(e=>showErr(e.message));searchCodePlayers().catch(()=>{});}
+ else if(view==='economy'){$('economyCard').classList.remove('hidden');loadOverview();}
+ else if(view==='audit'){$('auditCard').classList.remove('hidden');loadAudit();}
+ else if(view==='catalog'){$('catalogCard').classList.remove('hidden');loadCatalogBrowse(true);}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function num(n){return Number.isFinite(Number(n))?new Intl.NumberFormat('he-IL').format(Number(n)):'—';}
+async function loadOverview(){
+ try {
+  const d=await api('/admin/api/overview');
+  $('statRegistered').textContent=num(d.registered);$('statMembers').textContent=num(d.members);$('statReports').textContent=num(d.openReports);$('statRecent').textContent=num(d.recent);
+  $('deskApi').textContent='תקין';$('deskStore').textContent=Array.isArray(d.plans)&&d.plans.length?'טעון':'לא זמין';
+  $('deskBridge').textContent=d.bridge?'פעיל':'לא מגיב';
+  const box=$('economyPlans');box.innerHTML='';
+  for(const p of d.plans||[]){
+   const el=document.createElement('div');el.className='overview-tile';
+   for(const [cls,txt] of [['k',p.name],['v',num(p.price)],['mini',p.premiumDays+' ימי חלוץ · '+num(p.gold)+' קוקואים · '+num(p.pioneer)+' נקודות חלוץ']]){
+    const e=document.createElement('div');e.className=cls;e.textContent=txt;el.appendChild(e);}
+   box.appendChild(el);
+  }
+  $('economyPurchases').textContent=d.purchases==null?'מספר הרכישות אינו זמין':'רכישות מתועדות מאז השקת החנות: '+num(d.purchases);
+ }catch(e){$('deskApi').textContent='לא זמין';$('deskStore').textContent='לא זמין';showErr(e.message);}
+}
+const auditNames={'report-handled':'דיווח סומן כטופל','login':'התחברות','logout':'התנתקות','gold':'שינוי קוקואים','credits':'שינוי אקו קוינז','pioneer-days':'שינוי ימי חלוץ','give-item':'הענקת פריט','remove-item':'הסרת פריט','ban':'חסימת שחקן','unban':'הסרת חסימה','admin':'שינוי הרשאה','password':'איפוס סיסמה','warn':'אזהרה','delete':'מחיקה'};
+async function loadAudit(){
+ try{const d=await api('/admin/api/audit/summary'),tb=$('auditBody');tb.innerHTML='';
+  for(const item of d.audit||[]){const tr=document.createElement('tr');for(const v of [item.at,item.admin,auditNames[item.action]||item.action,item.target]){const td=document.createElement('td');td.textContent=String(v||'—');tr.appendChild(td);}tb.appendChild(tr);}
+  if(!(d.audit||[]).length)tb.innerHTML='<tr><td colspan="4" class="muted">אין פעולות מתועדות</td></tr>';
+ }catch(e){showErr(e.message);}
+}
+const catalogBrowse={offset:0,total:0};
+async function loadCatalogBrowse(reset){
+ if(reset)catalogBrowse.offset=0;
+ try{
+  const q=new URLSearchParams({q:$('catalogBrowseQ').value.trim(),type:$('catalogBrowseType').value||'all',limit:'48',offset:String(catalogBrowse.offset)});
+  const d=await api('/admin/api/items?'+q.toString()),box=$('catalogBrowseGrid'),sel=$('catalogBrowseType');
+  if(sel.dataset.ready!=='1'){for(const t of d.types||[]){const opt=document.createElement('option');opt.value=String(t.type);opt.textContent=t.name+' ('+t.count+')';sel.appendChild(opt);}sel.dataset.ready='1';}
+  box.innerHTML='';catalogBrowse.total=d.total||0;
+  for(const it of d.items||[]){const div=document.createElement('div');div.className='itemcard';div.style.cursor='default';div.appendChild(thumb(it.type,it.ordinal));const n=document.createElement('div');n.className='nm';n.textContent=it.name||'פריט';div.appendChild(n);const meta=document.createElement('div');meta.className='meta';meta.textContent=it.typeName+' · '+it.id;div.appendChild(meta);box.appendChild(div);}
+  if(!(d.items||[]).length)box.innerHTML='<p class="muted">לא נמצאו פריטים</p>';
+  $('catalogBrowseInfo').textContent='עמוד '+(Math.floor(catalogBrowse.offset/48)+1)+' מתוך '+Math.max(1,Math.ceil(catalogBrowse.total/48))+' · '+num(catalogBrowse.total)+' פריטים';
+  $('catalogBrowsePrev').disabled=catalogBrowse.offset<=0;$('catalogBrowseNext').disabled=catalogBrowse.offset+48>=catalogBrowse.total;
+ }catch(e){showErr(e.message);}
+}
+document.querySelectorAll('[data-dash-view]').forEach(b=>b.addEventListener('click',()=>dashboardShow(b.dataset.dashView)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'})));
+$('sideLogout').onclick=()=>$('logoutBtn').click();
+$('playerStatusFilter').onchange=renderPlayers;$('playerSort').onchange=renderPlayers;
+$('emailToggle').onclick=()=>{const hidden=$('playersTableCard').classList.toggle('email-private');$('emailToggle').textContent=hidden?'הצג מיילים':'הסתר מיילים';};
+$('refreshOverview').onclick=loadOverview;$('economyRefresh').onclick=loadOverview;$('auditRefresh').onclick=loadAudit;
+$('viewMembers').onclick=()=>{$('playerStatusFilter').value='member';$('q').value='';dashboardShow('players');};
+$('catalogBrowseSearch').onclick=()=>loadCatalogBrowse(true);$('catalogBrowseQ').addEventListener('keydown',e=>{if(e.key==='Enter')loadCatalogBrowse(true);});
+$('catalogBrowseType').onchange=()=>loadCatalogBrowse(true);$('catalogBrowsePrev').onclick=()=>{if(catalogBrowse.offset>=48){catalogBrowse.offset-=48;loadCatalogBrowse(false);}};$('catalogBrowseNext').onclick=()=>{if(catalogBrowse.offset+48<catalogBrowse.total){catalogBrowse.offset+=48;loadCatalogBrowse(false);}};
+$('reportsBtn').onclick=()=>dashboardShow('reports');$('codesBtn').onclick=()=>dashboardShow('codes');$('reportsClose').onclick=()=>dashboardShow('players');$('codesClose').onclick=()=>dashboardShow('players');
+$('backBtn').onclick=()=>dashboardShow('players');
+
+(async () => {
+  try {
+    const d = await api('/admin/api/me');
+    await initArt();
+    showMain(d.username);
+    loadPlayers('');
+  } catch { showLogin(); }
+})();
+</script>
+</body>
+</html>

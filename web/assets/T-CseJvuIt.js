@@ -1,0 +1,4 @@
+var e={probed:!1,reorders:!1,probe(){this.probed||(this.probed=!0,this.reorders=!1)},get runtimeReorders(){return this.reorders},heb(t){return this.reorders?t:e.visual(t)},visual(t){if(t.indexOf(`
+`)>=0)return t.split(`
+`).map(t=>e.visual(t)).join(`
+`);if(!/[א-ת]/.test(t))return t;let n=[];for(let e=t.length-1;e>=0;e--){let r=t.charCodeAt(e);r>=8206&&r<=8238||n.push(t.charAt(e))}let r=e=>{let t=e.charCodeAt(0);return t>=48&&t<=57||t>=65&&t<=90||t>=97&&t<=122||t===43},i=-1;for(let e=0;e<=n.length;e++)if(e<n.length&&r(n[e]))i<0&&(i=e);else if(i>=0){let t=n.slice(i,e).reverse();for(let e=0;e<t.length;e++)n[i+e]=t[e];i=-1}return n.join(``)}};export{e as t};

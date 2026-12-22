@@ -1,0 +1,3017 @@
+{
+ "storeName": "home-and-garden (house-static namespace)",
+ "note": "Stocked from house-static.json store==1 items + plants. NOT a stores.json store: house items are bought via house.item.buy / house.plant.buy from the HOUSE_ITEMS catalog, whose ids 1..491 collide with items-info clothing ids, so a stores.json entry would sell the wrong item. See w9-content.md item 51.",
+ "items": [
+  {
+   "houseItemId": 1,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 2,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 3,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 4,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 5,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 6,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 7,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 8,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 9,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 10,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 11,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 12,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 13,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 14,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 15,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 16,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 17,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 18,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 19,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 20,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 21,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 22,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 23,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 24,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 25,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 26,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 27,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 28,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 29,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 30,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 31,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 32,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 33,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 34,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 35,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 36,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 37,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 38,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 39,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 40,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 43,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 44,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 45,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 46,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 47,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 48,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 49,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 50,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 51,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 52,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 53,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 54,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 55,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 56,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 57,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 58,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 59,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 60,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 61,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 62,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 63,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 235,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 236,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 237,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 238,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 239,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 240,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 241,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 242,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 243,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 244,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 245,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 246,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 247,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 248,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 249,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 250,
+   "type": 1,
+   "typeAbbr": "ROF",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 6
+  },
+  {
+   "houseItemId": 251,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 252,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 253,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 254,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 255,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 256,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 257,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 258,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 259,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 260,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 261,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 262,
+   "type": 2,
+   "typeAbbr": "WOT",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 4
+  },
+  {
+   "houseItemId": 263,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 264,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 265,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 266,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 267,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 268,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 269,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 270,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 271,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 272,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 273,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 274,
+   "type": 3,
+   "typeAbbr": "WBK",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 1
+  },
+  {
+   "houseItemId": 275,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 276,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 277,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 278,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 279,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 280,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 281,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 282,
+   "type": 4,
+   "typeAbbr": "WPP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 2
+  },
+  {
+   "houseItemId": 283,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 284,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 285,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 286,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 287,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 288,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 289,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 290,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 291,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 292,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 293,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 294,
+   "type": 5,
+   "typeAbbr": "FLR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 3
+  },
+  {
+   "houseItemId": 295,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 296,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 297,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 298,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 299,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 300,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 301,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 302,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 303,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 304,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 305,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 306,
+   "type": 6,
+   "typeAbbr": "WIN",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 5
+  },
+  {
+   "houseItemId": 307,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 308,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 309,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 310,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 311,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 312,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 313,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 314,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 315,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 316,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 317,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 318,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 319,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 320,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 321,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 322,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 323,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 324,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 325,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 326,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 327,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 328,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 329,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 330,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 331,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 332,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 333,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 334,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 335,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 336,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 337,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 338,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 339,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 340,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 341,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 342,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 343,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 344,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 345,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 346,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 347,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 348,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 349,
+   "type": 8,
+   "typeAbbr": "CHR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 350,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 351,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 352,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 353,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 354,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 355,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 356,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 357,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 358,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 359,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 360,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 361,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 362,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 363,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 364,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 365,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 366,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 367,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 368,
+   "type": 9,
+   "typeAbbr": "TBL",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 369,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 370,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 371,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 372,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 373,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 374,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 375,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 376,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 377,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 378,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 379,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 380,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 381,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 382,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 383,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 384,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 385,
+   "type": 10,
+   "typeAbbr": "ELE",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 386,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 387,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 388,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 389,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 390,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 391,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 392,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 393,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 394,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 395,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 396,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 397,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 398,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 399,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 400,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 401,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 402,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 403,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 404,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 405,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 10
+  },
+  {
+   "houseItemId": 406,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 407,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 408,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 409,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 410,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 411,
+   "type": 11,
+   "typeAbbr": "LMP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 412,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 413,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 414,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 415,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 416,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 417,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 418,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 419,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 420,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 421,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 422,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 423,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 424,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 425,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 426,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 427,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 428,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 429,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 430,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 431,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 432,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 433,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 434,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 435,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 436,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 437,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 438,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 439,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 440,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 441,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 442,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 443,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 444,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 445,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 446,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 447,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 448,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 449,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 450,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 451,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 452,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 453,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 454,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 455,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 456,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 457,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 458,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 459,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 460,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 461,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 462,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 463,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 9
+  },
+  {
+   "houseItemId": 464,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 465,
+   "type": 12,
+   "typeAbbr": "DCR",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 14
+  },
+  {
+   "houseItemId": 466,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 467,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 468,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 469,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 470,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 471,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 472,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 473,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 474,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 475,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 476,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 477,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 478,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 479,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 480,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 481,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 482,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 483,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 484,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 485,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 486,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 487,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 488,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 489,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 490,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 491,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 492,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 493,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 494,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 495,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 496,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 497,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 498,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  },
+  {
+   "houseItemId": 499,
+   "type": 13,
+   "typeAbbr": "CRP",
+   "price": 250,
+   "sellPrice": 0,
+   "houseTypes": 7,
+   "location": 11
+  }
+ ],
+ "plants": [
+  {
+   "plantId": 101,
+   "price": 10,
+   "gardenerLevel": 1
+  },
+  {
+   "plantId": 102,
+   "price": 12,
+   "gardenerLevel": 2
+  },
+  {
+   "plantId": 103,
+   "price": 15,
+   "gardenerLevel": 3
+  },
+  {
+   "plantId": 104,
+   "price": 18,
+   "gardenerLevel": 2
+  },
+  {
+   "plantId": 105,
+   "price": 20,
+   "gardenerLevel": 4
+  },
+  {
+   "plantId": 106,
+   "price": 24,
+   "gardenerLevel": 6
+  },
+  {
+   "plantId": 201,
+   "price": 10,
+   "gardenerLevel": 2
+  },
+  {
+   "plantId": 202,
+   "price": 40,
+   "gardenerLevel": 4
+  },
+  {
+   "plantId": 203,
+   "price": 80,
+   "gardenerLevel": 5
+  },
+  {
+   "plantId": 301,
+   "price": 10,
+   "gardenerLevel": 2
+  },
+  {
+   "plantId": 302,
+   "price": 40,
+   "gardenerLevel": 4
+  },
+  {
+   "plantId": 303,
+   "price": 70,
+   "gardenerLevel": 5
+  },
+  {
+   "plantId": 401,
+   "price": 10,
+   "gardenerLevel": 2
+  },
+  {
+   "plantId": 402,
+   "price": 40,
+   "gardenerLevel": 4
+  },
+  {
+   "plantId": 403,
+   "price": 80,
+   "gardenerLevel": 5
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "events": [
+  {
+   "id": 1,
+   "instanceId": 1325091705,
+   "type": 0,
+   "seconds": 600,
+   "startsAfter": 120,
+   "roomA": 504,
+   "allowReject": false,
+   "name": "מזל של מנצחים"
+  },
+  {
+   "id": 2,
+   "instanceId": 1325091706,
+   "type": 0,
+   "seconds": 600,
+   "startsAfter": 300,
+   "roomA": 151,
+   "allowReject": true,
+   "name": "מזל של חלוצים"
+  },
+  {
+   "id": 3,
+   "instanceId": 1325091707,
+   "type": 0,
+   "seconds": 600,
+   "startsAfter": 0,
+   "roomA": 205,
+   "allowReject": true,
+   "name": "אוצר הדיונה"
+  },
+  {
+   "id": 4,
+   "instanceId": 1325091708,
+   "type": 0,
+   "seconds": 600,
+   "startsAfter": 0,
+   "roomA": 104,
+   "allowReject": true,
+   "name": "מסיבת האגם"
+  },
+  {
+   "id": 5,
+   "instanceId": 1325091709,
+   "type": 0,
+   "seconds": 600,
+   "startsAfter": 0,
+   "roomA": 212,
+   "allowReject": true,
+   "name": "רוחות המדבר"
+  }
+ ],
+ "peaksRooms": [
+  "151",
+  "159",
+  "160",
+  "161",
+  "501",
+  "502",
+  "503",
+  "504"
+ ]
+}

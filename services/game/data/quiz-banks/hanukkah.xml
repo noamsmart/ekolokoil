@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>75</questionTime>
+	<showCorrect>true</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>באיזה תאריך חל חג החנוכה בלוח העברי?</question>
+			<answer id="1">בכ"ה בכסלו</answer>
+			<answer id="2">בט"ו בשבט</answer>
+			<answer id="3">בי"ד באדר</answer>
+			<answer id="4">בא' בניסן</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>כמה ימים נמשך חג החנוכה?</question>
+			<answer id="1">שבעה</answer>
+			<answer id="2">שמונה</answer>
+			<answer id="3">תשעה</answer>
+			<answer id="4">עשרה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>מהו הנס שאותו מציינים בחנוכה?</question>
+			<answer id="1">ניצחון החשמונאים על היוונים</answer>
+			<answer id="2">פך השמן שהספיק לשמונה ימים</answer>
+			<answer id="3">שניהם נכונים</answer>
+			<answer id="4">אף תשובה אינה נכונה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>כמה נרות מדליקים בסך הכול לאורך#כל ימי החנוכה (בלי השמש)?</question>
+			<answer id="1">36</answer>
+			<answer id="2">44</answer>
+			<answer id="3">28</answer>
+			<answer id="4">8</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>מה שמו של המרד שהוביל#לגירוש הגזירות היווניות?</question>
+			<answer id="1">מרד בר כוכבא</answer>
+			<answer id="2">מרד החשמונאים</answer>
+			<answer id="3">מרד המכבים</answer>
+			<answer id="4">גם 2 וגם 3 נכונים</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="6">
+			<question>כיצד נקרא הנר הנוסף#שמשתמשים בו להדלקה?</question>
+			<answer id="1">עזר</answer>
+			<answer id="2">מאיר</answer>
+			<answer id="3">שמש</answer>
+			<answer id="4">פתיל</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="7">
+			<question>באיזו צורה מצווה להניח#את החנוכייה בבית?</question>
+			<answer id="1">בחלון או בפתח הפונה לרשות הרבים</answer>
+			<answer id="2">בחדר נטול חלונות</answer>
+			<answer id="3">על הרצפה בכניסה</answer>
+			<answer id="4">מתחת לשולחן</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="8">
+			<question>איזו מאכל מסורתי אוכלים#בחנוכה בגלל נס השמן?</question>
+			<answer id="1">סופגניות ולביבות</answer>
+			<answer id="2">מצות</answer>
+			<answer id="3">דגים ממולאים</answer>
+			<answer id="4">חלה מתוקה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="9">
+			<question>מה משמעות האותיות נ-ג- ה-פ#שעל סביבון ישראלי?</question>
+			<answer id="1">נס גדול היה פה</answer>
+			<answer id="2">נרות גדולים הדלקנו פה</answer>
+			<answer id="3">ניצחון גדול, היוונים פחדו</answer>
+			<answer id="4">נגמרו גזרות היוונים פה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="10">
+			<question>באיזה צד מדליקים את הנרות בכל ערב?</question>
+			<answer id="1">מימין לשמאל</answer>
+			<answer id="2">איך שבא</answer>
+			<answer id="3">משמאל לימין</answer>
+			<answer id="4">רק את הנר החדש</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="11">
+			<question>מי היה הכהן הגדול#ואביו של יהודה המכבי?</question>
+			<answer id="1">מתתיהו בן יוחנן</answer>
+			<answer id="2">אלעזר</answer>
+			<answer id="3">שמעון</answer>
+			<answer id="4">יונתן</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="12">
+			<question>מהי ברכת "שעשה ניסים"#שאומרים בהדלקת נרות?</question>
+			<answer id="1">ברכה על האוכל</answer>
+			<answer id="2">ברכה על מצווה אחרת</answer>
+			<answer id="3">ברכה על הנס שנעשה לאבותינו#בימים ההם בזמן הזה</answer>
+			<answer id="4">אין ברכה כזו</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

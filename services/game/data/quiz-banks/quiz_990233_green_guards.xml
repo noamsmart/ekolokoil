@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>מה כדאי לעשות בזמן צחצוח שיניים כדי לחסוך מים?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">להשאיר אותו פתוח</answer>
+      <answer id="2">לסגור את הברז</answer>
+      <answer id="3">למלא את הכיור שוב ושוב</answer>
+      <answer id="4">להשתמש במים חמים בלבד</answer>
+    </questionItem>
+    <questionItem id="2">
+      <question>איזה מהדברים מתאים למחזור?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">קליפת בננה</answer>
+      <answer id="2">מרק שנשאר</answer>
+      <answer id="3">פחית שתייה נקייה</answer>
+      <answer id="4">אדמה מהגינה</answer>
+    </questionItem>
+    <questionItem id="3">
+      <question>מה פירוש שימוש חוזר?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">לקנות שני פריטים חדשים</answer>
+      <answer id="2">לזרוק הכול לפח אחד</answer>
+      <answer id="3">לשטוף את הרחוב</answer>
+      <answer id="4">להשתמש בפריט שוב במקום לזרוק אותו</answer>
+    </questionItem>
+    <questionItem id="4">
+      <question>מה צמח זקוק לו כדי לגדול?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">אור, מים ואדמה מתאימה</answer>
+      <answer id="2">רק צעצועים</answer>
+      <answer id="3">רק מוזיקה</answer>
+      <answer id="4">רק צבע</answer>
+    </questionItem>
+    <questionItem id="5">
+      <question>איזו חיה מסייעת להאבקה של פרחים?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">כריש</answer>
+      <answer id="2">דבורה</answer>
+      <answer id="3">פינגווין</answer>
+      <answer id="4">צב ים</answer>
+    </questionItem>
+    <questionItem id="6">
+      <question>איך אפשר לשמור על פארק נקי?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">להשאיר עטיפות על הדשא</answer>
+      <answer id="2">לשבור ענפים</answer>
+      <answer id="3">להשליך פסולת לפח</answer>
+      <answer id="4">לשפוך צבע לנחל</answer>
+    </questionItem>
+    <questionItem id="7">
+      <question>למה עצים חשובים לסביבה?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">הם מייצרים פלסטיק</answer>
+      <answer id="2">הם מחממים את הים</answer>
+      <answer id="3">הם מחליפים את כל בעלי החיים</answer>
+      <answer id="4">הם מספקים צל ותורמים לאוויר נקי</answer>
+    </questionItem>
+    <questionItem id="8">
+      <question>מה עושים כשפוגשים חיית בר?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">מתבוננים מרחוק ולא מאכילים אותה</answer>
+      <answer id="2">רודפים אחריה</answer>
+      <answer id="3">לוקחים אותה הביתה</answer>
+      <answer id="4">צועקים כדי שתתקרב</answer>
+    </questionItem>
+    <questionItem id="9">
+      <question>איזה חומר אפשר למחזר במכל המתאים?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">אוכל חם</answer>
+      <answer id="2">חול רטוב</answer>
+      <answer id="3">בקבוק זכוכית</answer>
+      <answer id="4">עלה טרי</answer>
+    </questionItem>
+    <questionItem id="10">
+      <question>איך עדיף להגיע למקום קרוב כשאפשר?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">בכמה מכוניות נפרדות</answer>
+      <answer id="2">בהליכה או באופניים</answer>
+      <answer id="3">בנסיעה ארוכה סביב העיר</answer>
+      <answer id="4">במנוע שפועל בלי צורך</answer>
+    </questionItem>
+  </allQuestions>
+</data>

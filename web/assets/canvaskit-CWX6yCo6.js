@@ -1,0 +1,1 @@
+var e=`/assets/canvaskit-SCAxUyCS.wasm`;export{e as default};

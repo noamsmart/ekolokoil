@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>50</questionTime>
+	<showCorrect>false</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>מה שמו של המדבר באקולוקו</question>
+			<answer id="1">מדבר סהרה</answer>
+			<answer id="2">מדבר אקו אקו</answer>
+			<answer id="3">מדבר אקולוקו</answer>
+			<answer id="4">מדבר סמוג</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>מה היה שמו של שותק תמיד בטרה</question>
+			<answer id="1">רואה למרחק</answer>
+			<answer id="2">מה זאת אומרת? גם שם קראו לו שותק תמיד</answer>
+			<answer id="3">המביט קדימה</answer>
+			<answer id="4">רואה עתיד</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>באיזה משחק טום ודיואי אוהבים לשחק</question>
+			<answer id="1">כדורסל חללי</answer>
+			<answer id="2">מונופול</answer>
+			<answer id="3">באולינג</answer>
+			<answer id="4">פינג פונג במדבר</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>למי דידה מפסיד תמיד במשחקים</question>
+			<answer id="1">מקס</answer>
+			<answer id="2">ררריק</answer>
+			<answer id="3">קי לו וואטי</answer>
+			<answer id="4">לאף אחד. הוא האלוף</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>האם מותר לספר באקולוקו#באיזה בית ספר אתם לומדים</question>
+			<answer id="1">לא אבל רק לאקואים שאנחנו מכירים ממש טוב</answer>
+			<answer id="2">ברור שמותר</answer>
+			<answer id="3">אסור אם לא מציינים איזה כיתה</answer>
+			<answer id="4">אסור! בית-ספר הוא פרט אישי, שאסור לבקש ולמסור</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="6">
+			<question>מיהו המדען שעשה#ניסויים על עכבר-ראש</question>
+			<answer id="1">סיימון ג'יגאמט</answer>
+			<answer id="2">ד"ר גזונטהייט</answer>
+			<answer id="3">רון הונקי</answer>
+			<answer id="4">אנטון מיקרובוליס</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="7">
+			<question>שמה של החברה הבכירה#בחבורתו של גוליית סמוג הוא</question>
+			<answer id="1">סינה מאלאגווה</answer>
+			<answer id="2">אימאן סילאסי</answer>
+			<answer id="3">שיבא סמוג</answer>
+			<answer id="4">מסאימארה</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="8">
+			<question>מה יעשה יורי,# כאשר קי לו וואטי#תנצח אותו בשח-מט</question>
+			<answer id="1">יקנה לה זר פרחים ענקי</answer>
+			<answer id="2">ממש יתבאס</answer>
+			<answer id="3">יקח אותה לסיור במפעל השוקולד של ג'ים</answer>
+			<answer id="4">יפרוש, ויצא לטיול בספארי עם אימאן</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="9">
+			<question>מה עושה גרינטליגנצייה#בכל פעם שפאמפ פאמפ מתקרב</question>
+			<answer id="1">מוציאה את לוח השח-מט כדי להתחיל לשחק עמו</answer>
+			<answer id="2">מעמידה פנים שהיא צריכה לאתחל את עצמה</answer>
+			<answer id="3">מתחילה להתעטש</answer>
+			<answer id="4">שואלת אותו כל פעם שאלה אחרת כדי לחקור עליו</answer>
+			<image></image>
+		</questionItem>
+		<questionItem id="10">
+			<question>ג'ני ספיידז הגיעה לאקולוקו עם</question>
+			<answer id="1">עם אחיה, מייק בוננזה</answer>
+			<answer id="2">אדי סליק</answer>
+			<answer id="3">הגיעה רק בחללית שהגיעה אחרי האררט</answer>
+			<answer id="4">סלסט ג'וירייד</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

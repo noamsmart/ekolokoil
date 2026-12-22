@@ -1,0 +1,1 @@
+import{t as e}from"./rolldown-runtime-DK3Fl9T5.js";var t=e({A:()=>`/`,wallSeconds:()=>r}),n=`/`;function r(e,t,n=(()=>{var e,t;return(e=globalThis.performance)==null||(t=e.now)==null?void 0:t.call(e)})()??Date.now()){let r=e._wallAt==null?t:(n-e._wallAt)/1e3;return e._wallAt=n,Math.max(0,r)}export{t as n,r,n as t};

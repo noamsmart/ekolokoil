@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+	</questionList>
+	<questionTime>70</questionTime>
+	<showCorrect>false</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>בשעות היום, אני מרינט. רק עוד ילדה#רגילה, שיש לה חיים רגילים.</question>
+			<answer id="1">בדיקה</answer>
+			<answer id="2">בדיקה</answer>
+			<answer id="3">בדיקה</answer>
+			<answer id="4">בדיקה</answer>
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

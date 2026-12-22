@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <questionList>
+    <question value="1" />
+    <question value="2" />
+    <question value="3" />
+    <question value="4" />
+    <question value="5" />
+    <question value="6" />
+    <question value="7" />
+    <question value="8" />
+    <question value="9" />
+    <question value="10" />
+  </questionList>
+  <questionTime>70</questionTime>
+  <showCorrect>true</showCorrect>
+  <allQuestions>
+    <questionItem id="1">
+      <question>איזה כלי הקשה עוזר לשמור על הקצב?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">חליל</answer>
+      <answer id="2">תוף</answer>
+      <answer id="3">כינור</answer>
+      <answer id="4">נבל</answer>
+    </questionItem>
+    <questionItem id="2">
+      <question>מה פירוש המילה "קצב" במוזיקה?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">גובה הצליל</answer>
+      <answer id="2">עוצמת התאורה</answer>
+      <answer id="3">צבע הכלי</answer>
+      <answer id="4">מהירות הפעימות</answer>
+    </questionItem>
+    <questionItem id="3">
+      <question>איזה כלי מנגנים בדרך כלל באמצעות קלידים?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">חצוצרה</answer>
+      <answer id="2">תוף</answer>
+      <answer id="3">פסנתר</answer>
+      <answer id="4">מצלתיים</answer>
+    </questionItem>
+    <questionItem id="4">
+      <question>איך נקראים כמה אנשים ששרים יחד?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">מקהלה</answer>
+      <answer id="2">תזמורת</answer>
+      <answer id="3">קהל</answer>
+      <answer id="4">להקה שקטה</answer>
+    </questionItem>
+    <questionItem id="5">
+      <question>מה כדאי לעשות בחזרה לפני הופעה?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">לנגן כל אחד בלי לעצור</answer>
+      <answer id="2">להסתיר את התווים</answer>
+      <answer id="3">להחליף את הכלים באמצע</answer>
+      <answer id="4">להקשיב זה לזה ולתאם</answer>
+    </questionItem>
+    <questionItem id="6">
+      <question>מה עוזר לצלילים שונים להשתלב יחד?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">שתיקה ארוכה</answer>
+      <answer id="2">הרמוניה</answer>
+      <answer id="3">רעש אקראי</answer>
+      <answer id="4">מהירות בלבד</answer>
+    </questionItem>
+    <questionItem id="7">
+      <question>איזה חלק בכינור מפיק את הצליל כשפורטים עליו?</question>
+      <correct id="3" />
+      <image />
+      <answer id="1">הדוושה</answer>
+      <answer id="2">המקלדת</answer>
+      <answer id="3">המיתרים</answer>
+      <answer id="4">הפעמון</answer>
+    </questionItem>
+    <questionItem id="8">
+      <question>איך נכון לתת לחבר משוב על הופעה?</question>
+      <correct id="1" />
+      <image />
+      <answer id="1">בנימוס ובצורה מועילה</answer>
+      <answer id="2">לצעוק מול כולם</answer>
+      <answer id="3">ללעוג לטעויות</answer>
+      <answer id="4">לא להקשיב</answer>
+    </questionItem>
+    <questionItem id="9">
+      <question>מה כדאי לעשות אם חבר שוכח את התפקיד שלו בשיר?</question>
+      <correct id="2" />
+      <image />
+      <answer id="1">להפסיק לדבר איתו</answer>
+      <answer id="2">לעזור לו לחזור לקצב</answer>
+      <answer id="3">לקחת ממנו את הכלי</answer>
+      <answer id="4">להאשים אותו מיד</answer>
+    </questionItem>
+    <questionItem id="10">
+      <question>מה תפקידו של מנצח בתזמורת?</question>
+      <correct id="4" />
+      <image />
+      <answer id="1">לכתוב את כל המילים</answer>
+      <answer id="2">למכור כרטיסים</answer>
+      <answer id="3">לכבות את האורות</answer>
+      <answer id="4">לעזור לנגנים לנגן יחד ובתיאום</answer>
+    </questionItem>
+  </allQuestions>
+</data>

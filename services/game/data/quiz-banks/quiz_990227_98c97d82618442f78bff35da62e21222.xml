@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+	<questionList>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+		<question value="#"/>
+	</questionList>
+	<questionTime>70</questionTime>
+	<showCorrect>true</showCorrect>
+	<allQuestions>
+		<questionItem id="1">
+			<question>מהו כוכב הלכת הקרוב ביותר לשמש?</question>
+			<answer id="1">נוגה</answer>
+			<answer id="2">כוכב חמה</answer>
+			<answer id="3">מאדים</answer>
+			<answer id="4">כדור הארץ</answer>
+			<correct id="2" />
+			<image></image>
+		</questionItem>
+		<questionItem id="2">
+			<question>מהו כוכב הלכת הגדול ביותר במערכת השמש?</question>
+			<answer id="1">שבתאי</answer>
+			<answer id="2">נפטון</answer>
+			<answer id="3">צדק</answer>
+			<answer id="4">כדור הארץ</answer>
+			<correct id="3" />
+			<image></image>
+		</questionItem>
+		<questionItem id="3">
+			<question>איזה כוכב לכת מכונה הכוכב האדום?</question>
+			<answer id="1">מאדים</answer>
+			<answer id="2">נוגה</answer>
+			<answer id="3">צדק</answer>
+			<answer id="4">כוכב חמה</answer>
+			<correct id="1" />
+			<image></image>
+		</questionItem>
+		<questionItem id="4">
+			<question>מהו הלוויין הטבעי של כדור הארץ?</question>
+			<answer id="1">טיטאן</answer>
+			<answer id="2">הירח</answer>
+			<answer id="3">פובוס</answer>
+			<answer id="4">אירופה</answer>
+			<correct id="2" />
+			<image></image>
+		</questionItem>
+		<questionItem id="5">
+			<question>איזה כוכב לכת מפורסם בטבעות שסביבו?</question>
+			<answer id="1">נוגה</answer>
+			<answer id="2">מאדים</answer>
+			<answer id="3">שבתאי</answer>
+			<answer id="4">כוכב חמה</answer>
+			<correct id="3" />
+			<image></image>
+		</questionItem>
+		<questionItem id="6">
+			<question>איזה כוכב לכת הוא החם ביותר במערכת השמש?</question>
+			<answer id="1">כוכב חמה</answer>
+			<answer id="2">מאדים</answer>
+			<answer id="3">נוגה</answer>
+			<answer id="4">צדק</answer>
+			<correct id="3" />
+			<image></image>
+		</questionItem>
+		<questionItem id="7">
+			<question>כמה כוכבי לכת יש במערכת השמש?</question>
+			<answer id="1">שבעה</answer>
+			<answer id="2">תשעה</answer>
+			<answer id="3">שמונה</answer>
+			<answer id="4">עשרה</answer>
+			<correct id="3" />
+			<image></image>
+		</questionItem>
+		<questionItem id="8">
+			<question>השמש שלנו היא בעצם</question>
+			<answer id="1">כוכב לכת גדול</answer>
+			<answer id="2">כוכב</answer>
+			<answer id="3">שביט</answer>
+			<answer id="4">אסטרואיד</answer>
+			<correct id="2" />
+			<image></image>
+		</questionItem>
+		<questionItem id="9">
+			<question>איזה מהבאים מוגדר כיום ככוכב לכת ננסי?</question>
+			<answer id="1">פלוטו</answer>
+			<answer id="2">נפטון</answer>
+			<answer id="3">אורנוס</answer>
+			<answer id="4">כדור הארץ</answer>
+			<correct id="1" />
+			<image></image>
+		</questionItem>
+		<questionItem id="10">
+			<question>כמה זמן לוקח לכדור הארץ להקיף את השמש פעם אחת?</question>
+			<answer id="1">חודש אחד</answer>
+			<answer id="2">יום אחד</answer>
+			<answer id="3">שנה אחת</answer>
+			<answer id="4">שבוע אחד</answer>
+			<correct id="3" />
+			<image></image>
+		</questionItem>
+	</allQuestions>
+</data>

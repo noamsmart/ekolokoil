@@ -1,0 +1,4 @@
+var e=e=>/[A-Za-z]/.test(e)&&/[0-9]/.test(e);function t(t){return t.length<8||t.length>64?`length`:/^[\x20-\x7E]+$/.test(t)?e(t)?null:`letters_digits`:`chars`}var n={length:`change_pass_bad_new_pass_length`,chars:`change_pass_bad_new_password_chars`,letters_digits:`change_pass_bad_new_password_chars`,common:`change_pass_bad_new_password_common`,username:`change_pass_bad_new_password_contains_username`,same:`change_pass_pass_and_new_are_equal`},r=e=>n[e]||`change_pass_bad_new_pass_length`,i={change_pass_bad_new_pass_length:`על הסיסמה להכיל
+בין 8 ל־64 תווים`,change_pass_bad_new_password_chars:`על הסיסמה להכיל לפחות
+אות אחת באנגלית וספרה אחת`,change_pass_bad_new_password_common:`הסיסמה הזאת נפוצה מדי
+בחרו סיסמה אחרת`};function a(e,t){let n=e(t);return n&&n!==t?n:i[t]??n}export{r as i,t as n,a as r,e as t};
