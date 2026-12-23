@@ -102,6 +102,8 @@ python3 scripts/apply_sandworm_avatar_cache_overlay.py --check
 python3 scripts/apply_sandworm_avatar_cache_overlay.py
 python3 scripts/apply_sandworm_idle_overlay.py --check
 python3 scripts/apply_sandworm_idle_overlay.py
+python3 scripts/apply_leadership_hud_overlay.py --check
+python3 scripts/apply_leadership_hud_overlay.py
 python3 scripts/apply_fable_client_overlay.py --check
 python3 scripts/apply_fable_client_overlay.py
 python3 scripts/apply_turtle_manifest_overlay.py --check
@@ -145,3 +147,5 @@ The reviewed 117 classic-modern site templates include the finalized Fun page an
 Native custom turtle 1300 is included with its approved walk artwork, pet catalog and localization, subject to the existing level-one custom adoption policy. The turtle manifest overlay adds only the two exact verified Git-object-SHA1 artwork rows. The updated lake and science manifest overlays validate the two final room descriptors using the raw SHA1 format of the approved live education-room rows, accepting the known earlier row versions and refusing conflicts; both now converge on the same final two rows. The separate Fable client overlay applies only three bounded edits to each of the two WorldScene variants, after the collection/science overlay, preserving the prior science link. The alternate build is optional if absent in the reviewed source/archive. The exact scoped live manifest and both client output checksums were reproduced with check-only, apply, idempotence, and syntax tests; no whole private manifest, full untracked alternative bundle, or internal configuration is exported.
 
 The continuous-idle sandworm refinement changes only the species-3050 stationary (non-action, non-walking) native animation dispatch in both Avatar variants: five exact insertions each. It plays the existing native stand frames continuously rather than dispatching a random idle gesture, preserving native artwork, other pet behavior and walking/action selection. Run after the approved sandworm Avatar artwork revision overlay. Both output checksums and syntax/idempotence were verified against the live release. No full Avatar bundle is published.
+
+The leadership HUD display-only overlay uses the native field width and compact numeric formatting for large leadership values, with a native hover/touch tooltip for the full value. Both current UIScene variants are patched from exact reviewed prior hashes using three bounded edits each. Original leadership value, panel artwork, backend behavior and all player state remain unchanged. Apply after the earlier UI overlays. Both final hashes, syntax, and idempotence were verified; no full UIScene bundle or account data is published.
