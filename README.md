@@ -100,6 +100,8 @@ python3 scripts/apply_quest_icon_flash_overlay.py --check
 python3 scripts/apply_quest_icon_flash_overlay.py
 python3 scripts/apply_sandworm_avatar_cache_overlay.py --check
 python3 scripts/apply_sandworm_avatar_cache_overlay.py
+python3 scripts/apply_sandworm_idle_overlay.py --check
+python3 scripts/apply_sandworm_idle_overlay.py
 python3 scripts/apply_fable_client_overlay.py --check
 python3 scripts/apply_fable_client_overlay.py
 python3 scripts/apply_turtle_manifest_overlay.py --check
@@ -141,3 +143,5 @@ The final sandworm refinement preserves the approved crawl and adds opening/clos
 The reviewed 117 classic-modern site templates include the finalized Fun page and the corrected resident directory; the previously published Help v4 is unchanged. The final Science and Tortoise & Hare pages, art and scripts are directly included. Their existing reciprocal links are restored. Install the two scoped routing-map entries in `deploy/fable-route-map.entries.conf` inside the existing website path-to-file map (not as standalone server blocks). No full production Nginx configuration is included.
 
 Native custom turtle 1300 is included with its approved walk artwork, pet catalog and localization, subject to the existing level-one custom adoption policy. The turtle manifest overlay adds only the two exact verified Git-object-SHA1 artwork rows. The updated lake and science manifest overlays validate the two final room descriptors using the raw SHA1 format of the approved live education-room rows, accepting the known earlier row versions and refusing conflicts; both now converge on the same final two rows. The separate Fable client overlay applies only three bounded edits to each of the two WorldScene variants, after the collection/science overlay, preserving the prior science link. The alternate build is optional if absent in the reviewed source/archive. The exact scoped live manifest and both client output checksums were reproduced with check-only, apply, idempotence, and syntax tests; no whole private manifest, full untracked alternative bundle, or internal configuration is exported.
+
+The continuous-idle sandworm refinement changes only the species-3050 stationary (non-action, non-walking) native animation dispatch in both Avatar variants: five exact insertions each. It plays the existing native stand frames continuously rather than dispatching a random idle gesture, preserving native artwork, other pet behavior and walking/action selection. Run after the approved sandworm Avatar artwork revision overlay. Both output checksums and syntax/idempotence were verified against the live release. No full Avatar bundle is published.
