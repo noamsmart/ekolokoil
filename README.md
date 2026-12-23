@@ -75,8 +75,10 @@ git apply --check patches/neta-seed-rewards-public.patch
 git apply patches/neta-seed-rewards-public.patch
 git apply --check patches/tutorial-durable-public.patch
 git apply patches/tutorial-durable-public.patch
+git apply --check patches/chat-mute-public.patch
+git apply patches/chat-mute-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' '4adbac3193c203373e10c4b18ad812a61423c42cb218ccbbc1039578bca66023' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' '3652d3496df4763f97aa0aff2f489e45df60c458a863df3561a5518d5168f093' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -170,3 +172,6 @@ After the Neta client overlay, the optional alternate mobile TsWorld build recei
 
 ## Durable tutorial completion
 The final scoped server patch applies after the Neta seed-rewards patch. It prepares the completion flag, gift and home spawn coordinates in a detached draft, requires successful durable persistence before changing actual room presence or inventory, preserves old tutorial departure visibility, and makes a failed save return an error without publishing movement/reward. Successful replay does not repeat the reward or teleport. The four exact approved live diff hunks matched the prior sanitized public server uniquely and produce the public adapted checksum above; the verified live server SHA256 is `6cbd4890ad0449ecae0121ee78a30e5bda8d03dd34ad1ec68185d6abd21b067c`. The two hashes differ because previous public sanitization is preserved. The live release passed failure/retry/replay, SQLite rollback and normal room movement tests; public adaptation passed complete ordered patch application and Node syntax checks. No complete production server, account data, database or private settings are published.
+
+## Durable moderation chat mute
+The latest scoped server patch replaces only the native `mod.chatBlock` stub. It verifies moderator rank and lower-ranked online target, accepts the original enumerated UI reasons, rate-limits requests, atomically stores the ten-minute mute while preserving any longer existing mute, and acknowledges/notifies only after the durable write succeeds. Apply after the durable tutorial patch. The approved live server SHA256 is `aa3da6ceef86e64cc6363a51eddb842415496dd3b4e788cb296ba867817833c6`; the public adapted checksum above differs intentionally because prior source sanitization is preserved. The single exact live hunk matched the prior public source uniquely; full ordered patch application and Node syntax checks passed. No moderation records, player identifiers, production database, raw server, configuration or unrelated Sites migration source are included.

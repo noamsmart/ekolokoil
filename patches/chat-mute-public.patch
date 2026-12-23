@@ -1,0 +1,39 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -7138,7 +7138,35 @@
+   },
+ 
+   // ---- מודרציה ודיווחים
+-  'mod.chatBlock'(c, seq, d) { sendOk(c, seq, { minutes: 10 }); },
++  'mod.chatBlock'(c, seq, d) {
++    const p = c.player;
++    const rank = (v) => v.mod ? Math.max(5, v.rangerLevel | 0) : (v.rangerLevel | 0);
++    if (!p || p.deleted || rank(p) < 3) return sendErr(c, seq, 'MOD_FORBIDDEN');
++    const targetId = Number(d && d.playerId);
++    if (!Number.isSafeInteger(targetId) || targetId <= 0 || targetId === p.playerId) return sendErr(c, seq, 'MOD_TARGET_UNKNOWN');
++    const target = players.get(targetId);
++    if (!target || target.deleted || !target.conn) return sendErr(c, seq, 'MOD_TARGET_UNKNOWN');
++    if (rank(target) >= rank(p)) return sendErr(c, seq, 'MOD_RANK');
++    const reason = String(d && d.reason || '').trim();
++    // Exact original UI listBlockChatReasons_iw.action labels; never transmit arbitrary text.
++    if (!['שימוש בשפה פוגעת', 'בקשת פרטים אישיים', 'שימוש בפרטים אישיים', 'כינוי אסור', 'הטרדה'].includes(reason))
++      return sendErr(c, seq, 'BAD_REQUEST');
++    if (!take(c, 'mod.chatBlock', 3, 0.2)) return sendErr(c, seq, 'RATE_LIMITED', { retryAfterMs: 5000 });
++    const at = now();
++    let row;
++    try {
++      // One atomic statement, retaining any longer pre-existing admin mute.
++      row = db.prepare('INSERT INTO player_moderation (account_id, muted_until, updated_at) VALUES (?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET muted_until = MAX(player_moderation.muted_until, excluded.muted_until), updated_at = excluded.updated_at RETURNING muted_until').get(targetId, at + 600, at);
++    } catch (e) {
++      return sendErr(c, seq, 'SERVER_ERROR');
++    }
++    if (!row || !Number.isFinite(Number(row.muted_until)) || Number(row.muted_until) < at + 600)
++      return sendErr(c, seq, 'SERVER_ERROR');
++    const minutes = Math.ceil((Number(row.muted_until) - at) / 60);
++    // Only acknowledge and notify after the durable mute succeeds.
++    sendOk(c, seq, { minutes });
++    try { sendFrame(target.conn, { t: 'ev.mod.muted', d: { minutes, reason } }); } catch {}
++  },
+   'mod.invisible'(c, seq, d) {
+     const p = c.player;
+     p.badge.invisible = !!d.on;
