@@ -1,0 +1,10 @@
+/* Neta uses only exact frames rendered from the native game NPC candidate.
+   Keep the static accessible image in layout even when canvas animates. */
+.eko-classic-site .neta-motion-figure.neta-is-ready canvas{visibility:visible}
+.eko-classic-site .neta-motion-figure.neta-is-ready img{visibility:visible;opacity:0}
+.eko-classic-site.motion-paused .neta-motion-figure canvas{visibility:hidden!important}
+.eko-classic-site.motion-paused .neta-motion-figure img{opacity:1!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.eko-classic-site .neta-motion-figure canvas{visibility:hidden!important}.eko-classic-site .neta-motion-figure img{opacity:1!important;visibility:visible!important}}
+
+/* Long biography should not push the native character down below the first screen. Scoped to Neta only. */
+.eko-classic-profile.neta-profile .profile-cover{justify-content:flex-start}

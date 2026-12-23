@@ -1,0 +1,420 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -1277,6 +1277,7 @@
+ }
+ 
+ function activityQuestXp(quest) {
++  if (quest.gardenRequirement) return Math.max(0, Math.min(200, Math.trunc(Number(quest.reward?.xp)||0)));
+   const level = Math.max(1, Number(quest.level) || 1);
+   const target = Math.max(1, Number(quest.target) || 1);
+   const game = Number(quest.gameId);
+@@ -3999,7 +4000,108 @@
+   return { have, need, done, primary, primaryNeed };
+ }
+ // התקדמות נוכחית של משימה, לפי סוגה
++
++// Neta's optional home-garden side chain. This is progress on existing house
++// actions, not a second planting engine. All five milestones saturate once,
++// and actions after starting the chain may count for later steps.
++const NETA_FIRST_TASK = 73314, NETA_LAST_TASK = 73319;
++function netaGardenState(p) {
++  const d=p.progress?.netaGarden;
++  return d&&typeof d==='object'&&!Array.isArray(d)?d:null;
++}
++function netaGardenStart(p) {
++  if(netaGardenState(p))return netaGardenState(p);
++  const d={planted:0,watered:0,grown:0,harvested:0,recycled:0};
++  for(const plant of p.house?.plants||[]){
++    const def=HOUSE_PLANTS.get(Number(plant.plantId));
++    if(!def||!plantAlive(plant,def))continue;
++    d.planted=1;
++    if(plantWatered(plant))d.watered=1;
++    if(plantGrowOf(plant,def)>=1)d.grown=1;
++  }
++  p.progress={...(p.progress||{}),netaGarden:d};p.dirty=true;return d;
++}
++function netaGardenRecord(p, kind, count=1) {
++  const d=netaGardenState(p);
++  if(!d||questStateOf(p,NETA_LAST_TASK).state===QUEST_STATE.FINISHED||!Number.isFinite(count)||count<=0)return false;
++  // Garden progress comes from the actual owner in their own native house.
++  if(kind!=='recycled'&&Number(p.inHouse)!==Number(p.playerId))return false;
++  const keys=kind==='harvested'?['grown','harvested']:[kind];let changed=false;
++  for(const k of keys)if(['planted','watered','grown','harvested','recycled'].includes(k)&&!d[k]){d[k]=1;changed=true;}
++  if(changed)p.dirty=true;return changed;
++}
++function netaGardenEvidence(p) {
++  const d=netaGardenState(p);
++  if(!d||d.grown)return d;
++  // A mature living plant is genuine progress even before the harvest click.
++  for(const plant of p.house?.plants||[]){
++    const def=HOUSE_PLANTS.get(Number(plant.plantId));
++    if(def&&plantAlive(plant,def)&&plantGrowOf(plant,def)>=1){d.grown=1;p.dirty=true;break;}
++  }
++  return d;
++}
++function netaGardenQuestProgress(p,q) {
++  const d=netaGardenEvidence(p);
++  if(!d)return 0;
++  return Math.min(questTargetOf(q),Object.entries(q.gardenRequirement||{}).reduce((n,[k,need])=>n+Math.min(Math.max(0,Number(need)||0),Math.max(0,Number(d[k])||0)),0));
++}
++// Snapshot only the existing fields that a garden action actually changes.
++// Player house/ledger mutation and its progress are persisted together.
++function netaGardenSnapshot(p, force=false) {
++  if(!force&&!netaGardenState(p))return null;
++  return {plants:structuredClone(p.house?.plants||[]),gold:p.gold,credits:p.credits,xp:p.xp,level:p.level,activityPoints:p.activityPoints,gardenerLevel:p.gardenerLevel,gardenerPoints:p.gardenerPoints,
++    recycle:structuredClone(p.recycle||{}),progress:structuredClone(p.progress||{}),questStates:structuredClone(p.questStates||{}),dirty:p.dirty};
++}
++function restoreNetaGarden(p,s) {
++  if(!s)return;
++  if(p.house)p.house.plants=s.plants;
++  const {plants,...rest}=s;Object.assign(p,rest);
++}
++
++// Paid nursery seeds are private account stock; the recorded unit cost is used
++// only for the existing half-price planted-crop cancellation rule.
++const NURSERY_ROOM='119', SEED_STOCK_LIMIT=99, SEED_REWARD_OVERFLOW=6;
++function seedLots(p,id) {
++  const lots=p.progress?.nurserySeeds?.[String(id)];
++  return Array.isArray(lots)?lots.filter(n=>Number.isSafeInteger(n)&&n>=0&&n<=2147483647).slice(0,SEED_STOCK_LIMIT+SEED_REWARD_OVERFLOW):[];
++}
++function seedStock(p) {
++  return [...HOUSE_PLANTS.keys()].map(plantId=>({plantId,quantity:seedLots(p,plantId).length})).filter(x=>x.quantity>0);
++}
++function seedSetLots(p,id,lots) {
++  const current={...(p.progress?.nurserySeeds||{})};
++  if(lots.length) current[String(id)]=lots;else delete current[String(id)];
++  p.progress={...(p.progress||{}),nurserySeeds:current};p.dirty=true;
++}
++function seedRequestKey(kind,d) {
++  return typeof d.requestId==='string'&&/^[a-zA-Z0-9-]{16,64}$/.test(d.requestId)?'nursery:'+kind+':'+d.requestId:null;
++}
++function seedPrior(p,key,id,sig) {
++  if(!key)return null;
++  const prior=db.prepare('SELECT product_id,receipt FROM pioneer_orders WHERE account_id=? AND request_id=?').get(p.playerId,key);
++  if(!prior)return null;
++  const old=JSON.parse(prior.receipt);
++  return prior.product_id!==id||old.signature!==sig?{error:'IDEMPOTENCY_KEY_REUSED'}:{...old.reply,gold:p.gold,seedStock:seedStock(p),replayed:true};
++}
++function seedCommit(p,before,key,id,sig,reply,mutate) {
++  let tx=false;
++  try {
++    if(key){db.exec('BEGIN IMMEDIATE');tx=true;}
++    mutate(); Object.assign(reply,{gold:p.gold});
++    if(key)reply.seedStock=seedStock(p);
++    if(!persist(p))throw Error('persist');
++    if(key)db.prepare('INSERT INTO pioneer_orders (account_id,request_id,product_id,receipt) VALUES (?,?,?,?)').run(p.playerId,key,id,JSON.stringify({signature:sig,reply}));
++    if(tx){db.exec('COMMIT');tx=false;}
++    return true;
++  } catch(e) {if(tx)try{db.exec('ROLLBACK')}catch{} restoreNetaGarden(p,before);return false;}
++}
++function seedInfo(p) {
++  const h=p.house||{};
++  return {seedStock:seedStock(p),gold:p.gold,houseType:Number(h.type)||0,houseAge:houseAge(h),gardenerLevel:Math.max(1,p.gardenerLevel|0),gardenerPoints:Math.max(0,p.gardenerPoints|0),seniority:Math.max(1,seniorityInfo(p.seniorityDays).gen),premium:hasPremiumAccess(p),limit:SEED_STOCK_LIMIT};
++}
++
+ function questProgressOf(p, q) {
++  if(q.gardenRequirement)return netaGardenQuestProgress(p,q);
+   const type = Math.trunc(Number(q.type) || 0);
+   const collect = Array.isArray(q.collect) ? q.collect : [];
+   if (collect.length) return Math.min(questCollectState(p, q).have, questTargetOf(q));
+@@ -4023,6 +4125,7 @@
+ }
+ // האם המשימה מושלמת בפועל
+ function questComplete(p, q) {
++  if(q.gardenRequirement)return netaGardenQuestProgress(p,q)>=questTargetOf(q);
+   const type = Math.trunc(Number(q.type) || 0);
+   const collect = Array.isArray(q.collect) ? q.collect : [];
+   if (collect.length) return questCollectState(p, q).done;
+@@ -4051,7 +4154,7 @@
+     const s = questStateOf(p, q.taskId);
+     // סוג 0 — משימת דיבור עם NPC: הושלמה כשהשחקן נמצא בחדר שבו נמצא ה-NPC המבוקש.
+     // הבדיקה כאן מגנה על משימה שנקבלה (או שנבדקה) בזמן שכבר היינו בחדר ה-NPC.
+-    if (Math.trunc(Number(q.type) || 0) === 0 && !(Array.isArray(q.collect) && q.collect.length)) {
++    if (!q.gardenRequirement && Math.trunc(Number(q.type) || 0) === 0 && !(Array.isArray(q.collect) && q.collect.length)) {
+       const endNpc = Math.trunc(Number(q.endNpc) || 0);
+       if (endNpc && npcs.has(endNpc)) {
+         setQuestState(p, q.taskId, QUEST_STATE.FULFILLED, questTargetOf(q));
+@@ -4101,7 +4204,7 @@
+   let changed = false;
+   for (const q of activeQuestTasksFor(p)) {
+     const s = questStateOf(p, q.taskId);
+-    if (Math.trunc(Number(q.type) || 0) !== 0) continue;
++    if (q.gardenRequirement || Math.trunc(Number(q.type) || 0) !== 0) continue;
+     if (!npcIds.has(Math.trunc(Number(q.endNpc) || 0))) continue;
+     setQuestState(p, q.taskId, QUEST_STATE.FULFILLED, questTargetOf(q));
+     changed = true;
+@@ -4187,12 +4290,14 @@
+     if (cur.state === QUEST_STATE.FINISHED) {
+       return sendOk(c, seq, { task: publicQuestTask(q,QUEST_STATE.FINISHED,cur.progress) });
+     }
++    const netaBefore=q.gardenRequirement?netaGardenSnapshot(p,true):null;
+     // משימה שכבר הושלמה (FULFILLED) — נשמרת ככך כדי שאפשר יהיה למסור אותה ל-NPC
+     const s = cur.state === QUEST_STATE.FULFILLED
+       ? setQuestState(p, taskId, QUEST_STATE.FULFILLED, null)
+       : setQuestState(p, taskId, QUEST_STATE.IN_PROGRESS, null);
+     if (q.freshGame && cur.state === QUEST_STATE.INIT) s.gameBaseline = gameCountOf(p,q.gameId);
+-    persist(p);
++    if(q.gardenRequirement&&taskId===NETA_FIRST_TASK&&!netaGardenState(p))netaGardenStart(p);
++    if(!persist(p)&&netaBefore){restoreNetaGarden(p,netaBefore);return sendErr(c,seq,'SERVER_ERROR');}
+     // רענון מצבים: משימת דיבור שהשחקן כבר עומד בחדר ה-NPC תסמן מיד כהושלמה
+     questRefresh(p, { push: true });
+     const st = questStateOf(p, taskId);
+@@ -4237,7 +4342,7 @@
+     if (!q) return sendErr(c, seq, 'NOT_FOUND');
+     const s = questStateOf(p, taskId);
+     if (s.state === QUEST_STATE.FINISHED) {
+-      return sendOk(c, seq, { taskId, questId: q.questId, gold: 0, xp: 0, credits: 0, item: null, wallet: walletOf(p, false), replayed: true, alreadyPaid: true, tasks: questTasksFor(p) });
++      return sendOk(c, seq, { taskId, questId: q.questId, gold: 0, xp: 0, credits: 0, item: null, wallet: walletOf(p, false), replayed: true, alreadyPaid: true, tasks: questTasksFor(p), ...(d.seedRewards&&q.rewardSeed?{seedStock:seedStock(p)}:{}) });
+     }
+     // Atlas and side tasks are optional once-only contracts; no claiming future or unaccepted rewards.
+     if (q.taskId>=70901 && (Math.max(1,p.level|0)<Math.max(1,q.level|0) || (s.state!==QUEST_STATE.IN_PROGRESS && s.state!==QUEST_STATE.FULFILLED))) return sendErr(c,seq,'QUEST_NOT_COMPLETED');
+@@ -4248,7 +4353,7 @@
+       setQuestState(p,taskId,QUEST_STATE.IN_PROGRESS,prog);persist(p);
+       return sendErr(c,seq,'QUEST_NOT_COMPLETED',{progress:prog,target:questTargetOf(q)});
+     }
+-    if (s.state !== QUEST_STATE.FULFILLED && !questComplete(p, q)) {
++    if ((q.gardenRequirement || s.state !== QUEST_STATE.FULFILLED) && !questComplete(p, q)) {
+       setQuestState(p, taskId, QUEST_STATE.IN_PROGRESS, prog);
+       persist(p);
+       return sendErr(c, seq, 'QUEST_NOT_COMPLETED', { progress: prog, target: questTargetOf(q) });
+@@ -4257,6 +4362,17 @@
+     if (Math.trunc(Number(q.type) || 0) === 8 && Number(q.item) > 0 &&
+         !(p.bag || []).some((b) => Number(b.itemId) === Number(q.item))) {
+       return sendErr(c, seq, 'QUEST_NOT_COMPLETED', { progress: 0, target: questTargetOf(q) });
++    }
++    const netaBefore=q.gardenRequirement?netaGardenSnapshot(p,true):null;
++    // Only Neta's six authored garden rewards use this separate plant catalog.
++    // Paid stock caps at 99; six earned seeds may occupy reserved overflow.
++    let seedPrize=null,prizeLots=null;
++    if(q.gardenRequirement&&q.rewardSeed){
++      const plantId=Number(q.rewardSeed.plantId),quantity=Number(q.rewardSeed.quantity),plant=HOUSE_PLANTS.get(plantId);
++      if(!p.house||!plant||!Number.isSafeInteger(quantity)||quantity<1||quantity>1||housePlantRequirementError(p,plant))return sendErr(c,seq,'REQUIREMENTS_NOT_MET');
++      prizeLots=seedLots(p,plantId);
++      if(prizeLots.length+quantity>SEED_STOCK_LIMIT+SEED_REWARD_OVERFLOW)return sendErr(c,seq,'INVENTORY_FULL');
++      seedPrize={plantId,quantity};
+     }
+     const reward = q.reward || {};
+     const gold = Math.max(0, Math.trunc(Number(reward.gold) || 0));
+@@ -4286,14 +4402,15 @@
+       const used = Math.min(need, have);
+       if (used > 0) recycleAdd(p, itemId, -used);
+     }
++    if(seedPrize)seedSetLots(p,seedPrize.plantId,prizeLots.concat(Array(seedPrize.quantity).fill(0)));
+     setQuestState(p, taskId, QUEST_STATE.FINISHED, questTargetOf(q));
+     progressBump(p, 'questsDone', 1);
+     progressBump(p, 'goldEarned', gold);
+     progressBump(p, 'xpEarned', xp);
+-    persist(p);
++    if(!persist(p)&&netaBefore){restoreNetaGarden(p,netaBefore);return sendErr(c,seq,'SERVER_ERROR');}
+     // רענון אחרון: הפריט שנמסר יצא מהתיק, ומשימות אחרות עשויות להתקדם בעקבותיו
+     questRefresh(p, { push: true });
+-    sendOk(c, seq, { taskId, questId: q.questId, gold, xp, credits, item, wallet: walletOf(p, up), replayed: false, tasks: questTasksFor(p) });
++    sendOk(c, seq, { taskId, questId: q.questId, gold, xp, credits, item, wallet: walletOf(p, up), replayed: false, tasks: questTasksFor(p), ...(d.seedRewards&&seedPrize?{seedReward:seedPrize,seedStock:seedStock(p)}:{}) });
+     syncQuestRecycle(p,true);
+   },
+   'quest.help.candidates'(c, seq) { sendOk(c, seq, { gameId: 0, left: 0, seconds: 0, buddies: [] }); },
+@@ -4738,15 +4855,17 @@
+     // הגינה של בעל הבית — אורח לא משקה, קוצר או מוחק צמחים
+     if (owner.playerId !== p.playerId) return sendErr(c, seq, 'HOUSE_NOT_OWNER');
+     const tile = Math.trunc(Number(d.tile) || 0);
++    const netaBefore=netaGardenSnapshot(p);
+     const r = housePlantOp(p, owner, tile);
+     if (r.error) return sendErr(c, seq, r.error);
+-    persist(p);
++    const netaChanged=r.op==='water'?netaGardenRecord(p,'watered'):r.op==='crop'?netaGardenRecord(p,'harvested'):false;
++    if(!persist(p)&&netaBefore){restoreNetaGarden(p,netaBefore);return sendErr(c,seq,'SERVER_ERROR');}
+     if (owner.playerId !== p.playerId) persist(owner);
+     sendOk(c, seq, { op: r.op, plantId: r.plantId, gardenerLevel: p.gardenerLevel, gardenerPoints: p.gardenerPoints, levelUp: r.levelUp, crops: r.crops });
+     pushHouseNotes(p);
+     pushHouseStateToOthers(p);
+     // יבול שנכנס למלאי המיחזור מקדם משימות איסוף (כולל משימות הדחלילבוט בבית)
+-    if (r.op === 'crop') questRefresh(p, { push: true });
++    if (r.op === 'crop'||netaChanged) questRefresh(p, { push: true });
+     if (r.levelUp) adminPush(p, { t: 'ev.house.viewer', d: { gardenerLevel: p.gardenerLevel, gardenerPoints: p.gardenerPoints } });
+   },
+   'house.plant.op.many'(c, seq, d) {
+@@ -4756,21 +4875,24 @@
+     if (owner.playerId !== p.playerId) return sendErr(c, seq, 'HOUSE_NOT_OWNER');
+     const tiles = Array.isArray(d.tiles) ? d.tiles.slice(0, 100) : [];
+     const results = [], skipped = [], crops = [];
+-    let levelUp = false;
++    const netaBefore=netaGardenSnapshot(p);
++    let levelUp = false,netaChanged=false;
+     for (const t of tiles) {
+       const tile = Math.trunc(Number(t) || 0);
+       const r = housePlantOp(p, owner, tile);
+       if (r.error) { skipped.push(tile); continue; }
+       results.push({ tile, op: r.op, plantId: r.plantId });
++      if(r.op==='water')netaChanged=netaGardenRecord(p,'watered')||netaChanged;
++      if(r.op==='crop')netaChanged=netaGardenRecord(p,'harvested')||netaChanged;
+       for (const c of r.crops) crops.push(c);
+       if (r.levelUp) levelUp = true;
+     }
+-    persist(p);
++    if(!persist(p)&&netaBefore){restoreNetaGarden(p,netaBefore);return sendErr(c,seq,'SERVER_ERROR');}
+     if (owner.playerId !== p.playerId) persist(owner);
+     sendOk(c, seq, { results, skipped, gardenerLevel: p.gardenerLevel, gardenerPoints: p.gardenerPoints, levelUp, crops });
+     pushHouseNotes(p);
+     pushHouseStateToOthers(p);
+-    if (results.some((x) => x.op === 'crop')) questRefresh(p, { push: true });
++    if (results.some((x) => x.op === 'crop')||netaChanged) questRefresh(p, { push: true });
+   },
+   // ---- קניית חיה, האכלה וניקוי
+   'pet.buy'(c, seq, d) {
+@@ -5044,63 +5166,77 @@
+     sendOk(c, seq, { instanceId, wasPlaced, price, gold: p.gold, replayed: false });
+     pushHouseStateToOthers(p);
+   },
++  'house.seed.inventory'(c,seq) {
++    const p=c.player;
++    if(!p.house)return sendErr(c,seq,'HOUSE_NOT_OWNED');
++    sendOk(c,seq,seedInfo(p));
++  },
++  'house.seed.buy'(c,seq,d) {
++    const p=c.player;
++    if(!p.house)return sendErr(c,seq,'HOUSE_NOT_OWNED');
++    if(!p.tutorialDone||p.inHouse||String(p.roomId)!==NURSERY_ROOM||!roomNpcIds(p).has(17038))return sendErr(c,seq,'REQUIREMENTS_NOT_MET');
++    const plantId=Number(d.plantId),quantity=Number(d.quantity),plant=HOUSE_PLANTS.get(plantId),key=seedRequestKey('buy',d);
++    if(!key||!Number.isSafeInteger(quantity)||quantity<1||quantity>20||!Number.isSafeInteger(d.expectedPrice))return sendErr(c,seq,'BAD_REQUEST');
++    const sig=JSON.stringify([plantId,quantity,d.expectedPrice]),prior=seedPrior(p,key,plantId,sig);
++    if(prior)return prior.error?sendErr(c,seq,prior.error):sendOk(c,seq,prior);
++    if(!plant||!Number(plant.store))return sendErr(c,seq,'PLANT_NOT_AVAILABLE');
++    const err=housePlantRequirementError(p,plant);if(err)return sendErr(c,seq,err);
++    const each=Number(plant.price),lots=seedLots(p,plantId);
++    if(!Number.isSafeInteger(each)||each<0||each!==d.expectedPrice)return sendErr(c,seq,'BAD_REQUEST');
++    const price=each*quantity;
++    if(lots.length+quantity>SEED_STOCK_LIMIT)return sendErr(c,seq,'INVENTORY_FULL');
++    if(price>p.gold)return sendErr(c,seq,'NOT_ENOUGH_GOLD');
++    const before=netaGardenSnapshot(p,true),reply={plantId,quantity,price,gold:p.gold,replayed:false};
++    if(!seedCommit(p,before,key,plantId,sig,reply,()=>{p.gold-=price;seedSetLots(p,plantId,lots.concat(Array(quantity).fill(each)));}))return sendErr(c,seq,'SERVER_ERROR');
++    sendOk(c,seq,reply);
++  },
+   'house.plant.buy'(c, seq, d) {
+-    const p = c.player;
+-    if (!p.house) return sendErr(c, seq, 'HOUSE_NOT_OWNED');
+-    if (p.inHouse && p.inHouse !== p.playerId) return sendErr(c, seq, 'HOUSE_NOT_OWNER');
+-    const plantId = Math.trunc(Number(d.plantId) || 0);
+-    const plant = HOUSE_PLANTS.get(plantId);
+-    if (!plant) return sendErr(c, seq, 'PLANT_NOT_AVAILABLE');
+-    const requirementError = housePlantRequirementError(p, plant);
+-    if (requirementError) return sendErr(c, seq, requirementError);
+-    const price = Math.max(0, Math.trunc(Number(plant.price) || 0));
+-    if (price > p.gold) return sendErr(c, seq, 'NOT_ENOUGH_GOLD');
+-    const plants = Array.isArray(p.house.plants) ? p.house.plants : [];
+-    const maxTiles = houseGardenTiles(p.house);
+-    let tile = Math.trunc(Number(d.tile) || 0);
+-    if (!tile) {
+-      const used = new Set(plants.map((x) => Number(x.tile)));
+-      for (let t = 1; t <= maxTiles; t++) if (!used.has(t)) { tile = t; break; }
+-    }
+-    if (tile < 1 || tile > maxTiles) return sendErr(c, seq, 'GARDEN_TILE_INVALID');
+-    if (plants.some((x) => Number(x.tile) === tile)) return sendErr(c, seq, 'GARDEN_TILE_OCCUPIED');
+-    p.gold -= price;
+-    { const t0 = now(); plants.push({ id: nextPlantId(plants), plantId, tile, plantedAt: t0, wateredAt: 0, grownSec: 0, accruedAt: t0, alive: true, price }); }
+-    p.house.plants = plants;
+-    persist(p);
+-    sendOk(c, seq, { plantId, tile, price, gold: p.gold, replayed: false });
+-    pushHouseNotes(p);
+-    pushHouseStateToOthers(p);
+-  },
+-  'house.plant.buy.many'(c, seq, d) {
+-    const p = c.player;
+-    if (!p.house) return sendErr(c, seq, 'HOUSE_NOT_OWNED');
+-    if (p.inHouse && p.inHouse !== p.playerId) return sendErr(c, seq, 'HOUSE_NOT_OWNER');
+-    const plantId = Math.trunc(Number(d.plantId) || 0);
+-    const plant = HOUSE_PLANTS.get(plantId);
+-    if (!plant) return sendErr(c, seq, 'PLANT_NOT_AVAILABLE');
+-    const requirementError = housePlantRequirementError(p, plant);
+-    if (requirementError) return sendErr(c, seq, requirementError);
+-    const tiles = Array.isArray(d.tiles) ? d.tiles.map((t) => Math.trunc(Number(t) || 0)).slice(0, 50) : [];
+-    const each = Math.max(0, Math.trunc(Number(plant.price) || 0));
+-    const plants = Array.isArray(p.house.plants) ? p.house.plants : [];
+-    const maxTiles = houseGardenTiles(p.house);
+-    const used = new Set(plants.map((x) => Number(x.tile)));
+-    const planted = [], skipped = [];
+-    for (const t of tiles) {
+-      if (t <= 0 || t > maxTiles || used.has(t)) { skipped.push(t); continue; }
+-      used.add(t);
+-      planted.push(t);
+-    }
+-    const price = each * planted.length;
+-    if (price > p.gold) return sendErr(c, seq, 'NOT_ENOUGH_GOLD');
+-    p.gold -= price;
+-    { const t0 = now(); for (const t of planted) plants.push({ id: nextPlantId(plants), plantId, tile: t, plantedAt: t0, wateredAt: 0, grownSec: 0, accruedAt: t0, alive: true, price: each }); }
+-    p.house.plants = plants;
+-    persist(p);
+-    sendOk(c, seq, { plantId, planted, skipped, each, stopped: null, price, gold: p.gold, replayed: false });
+-    pushHouseNotes(p);
+-    pushHouseStateToOthers(p);
++    const p=c.player;
++    if(!p.house)return sendErr(c,seq,'HOUSE_NOT_OWNED');
++    if(p.inHouse&&p.inHouse!==p.playerId)return sendErr(c,seq,'HOUSE_NOT_OWNER');
++    const plantId=Math.trunc(Number(d.plantId)||0),plant=HOUSE_PLANTS.get(plantId),requestedTile=Math.trunc(Number(d.tile)||0),key=seedRequestKey('plant',d);
++    if(d.requestId&&!key)return sendErr(c,seq,'BAD_REQUEST');
++    const sig=JSON.stringify([plantId,requestedTile]),prior=seedPrior(p,key,plantId,sig);
++    if(prior)return prior.error?sendErr(c,seq,prior.error):sendOk(c,seq,prior);
++    if(!plant)return sendErr(c,seq,'PLANT_NOT_AVAILABLE');
++    const err=housePlantRequirementError(p,plant);if(err)return sendErr(c,seq,err);
++    const each=Math.max(0,Math.trunc(Number(plant.price)||0)),lots=seedLots(p,plantId);
++    // Existing clients may still buy normally. Seed stock can only be consumed in owner home.
++    const useOwned=p.inHouse===p.playerId&&lots.length>0,price=useOwned?0:each;
++    if(price>p.gold)return sendErr(c,seq,'NOT_ENOUGH_GOLD');
++    const plants=Array.isArray(p.house.plants)?p.house.plants:[],maxTiles=houseGardenTiles(p.house);
++    let tile=requestedTile;
++    if(!tile){const used=new Set(plants.map(x=>Number(x.tile)));for(let t=1;t<=maxTiles;t++)if(!used.has(t)){tile=t;break;}}
++    if(tile<1||tile>maxTiles)return sendErr(c,seq,'GARDEN_TILE_INVALID');
++    if(plants.some(x=>Number(x.tile)===tile))return sendErr(c,seq,'GARDEN_TILE_OCCUPIED');
++    const before=netaGardenSnapshot(p,true),reply={plantId,tile,price,gold:p.gold,replayed:false};let netaChanged=false;
++    if(!seedCommit(p,before,key,plantId,sig,reply,()=>{
++      const paid=useOwned?lots.shift():each;if(useOwned)seedSetLots(p,plantId,lots);
++      p.gold-=price;const t0=now();plants.push({id:nextPlantId(plants),plantId,tile,plantedAt:t0,wateredAt:0,grownSec:0,accruedAt:t0,alive:true,price:paid});
++      p.house.plants=plants;netaChanged=netaGardenRecord(p,'planted',1);
++    }))return sendErr(c,seq,'SERVER_ERROR');
++    sendOk(c,seq,reply);if(netaChanged)questRefresh(p,{push:true});pushHouseNotes(p);pushHouseStateToOthers(p);
++  },
++  'house.plant.buy.many'(c,seq,d) {
++    const p=c.player;
++    if(!p.house)return sendErr(c,seq,'HOUSE_NOT_OWNED');
++    if(p.inHouse&&p.inHouse!==p.playerId)return sendErr(c,seq,'HOUSE_NOT_OWNER');
++    const plantId=Math.trunc(Number(d.plantId)||0),plant=HOUSE_PLANTS.get(plantId),tiles=Array.isArray(d.tiles)?d.tiles.map(t=>Math.trunc(Number(t)||0)).slice(0,50):[],key=seedRequestKey('many',d);
++    if(d.requestId&&!key)return sendErr(c,seq,'BAD_REQUEST');
++    const sig=JSON.stringify([plantId,tiles]),prior=seedPrior(p,key,plantId,sig);
++    if(prior)return prior.error?sendErr(c,seq,prior.error):sendOk(c,seq,prior);
++    if(!plant)return sendErr(c,seq,'PLANT_NOT_AVAILABLE');
++    const err=housePlantRequirementError(p,plant);if(err)return sendErr(c,seq,err);
++    const each=Math.max(0,Math.trunc(Number(plant.price)||0)),plants=Array.isArray(p.house.plants)?p.house.plants:[],maxTiles=houseGardenTiles(p.house),used=new Set(plants.map(x=>Number(x.tile))),planted=[],skipped=[];
++    for(const t of tiles){if(t<=0||t>maxTiles||used.has(t)){skipped.push(t);continue;}used.add(t);planted.push(t);}
++    const lots=seedLots(p,plantId),covered=p.inHouse===p.playerId?Math.min(lots.length,planted.length):0,price=each*(planted.length-covered);
++    if(price>p.gold)return sendErr(c,seq,'NOT_ENOUGH_GOLD');
++    const before=netaGardenSnapshot(p,true),reply={plantId,planted,skipped,each,stopped:null,price,gold:p.gold,replayed:false};let netaChanged=false;
++    if(!seedCommit(p,before,key,plantId,sig,reply,()=>{
++      p.gold-=price;const t0=now();for(let i=0;i<planted.length;i++){const paid=i<covered?lots.shift():each;plants.push({id:nextPlantId(plants),plantId,tile:planted[i],plantedAt:t0,wateredAt:0,grownSec:0,accruedAt:t0,alive:true,price:paid});}
++      if(covered)seedSetLots(p,plantId,lots);p.house.plants=plants;netaChanged=netaGardenRecord(p,'planted',planted.length);
++    }))return sendErr(c,seq,'SERVER_ERROR');
++    sendOk(c,seq,reply);if(netaChanged)questRefresh(p,{push:true});pushHouseNotes(p);pushHouseStateToOthers(p);
+   },
+   'house.plant.cancel.many'(c, seq, d) {
+     const p = c.player;
+@@ -5488,7 +5624,7 @@
+     const items = Array.isArray(d.items) ? d.items.slice(0, 100) : [];
+     if (!items.length) return sendErr(c, seq, 'BAD_REQUEST');
+     let earned = 0;
+-    const taken = [];
++    const taken = [],netaBefore=netaGardenSnapshot(p);
+     for (const it of items) {
+       const itemId = Math.trunc(Number(it.itemId) || 0);
+       const want = Math.max(1, Math.trunc(Number(it.quantity) || 1));
+@@ -5501,8 +5637,12 @@
+     }
+     if (!taken.length) return sendErr(c, seq, 'ITEM_NOT_AVAILABLE');
+     p.gold += earned;
+-    persist(p);
++    // Normal bins accept the general 1/2/4/8/16 material types; crops are
++    // not forced into unsupported bin masks.
++    const netaChanged=taken.some(it=>RECYCLE_TRASH.some(t=>Number(t.id)===it.itemId&&(Number(t.type)&31)>0))&&netaGardenRecord(p,'recycled');
++    if(!persist(p)&&netaBefore){restoreNetaGarden(p,netaBefore);return sendErr(c,seq,'SERVER_ERROR');}
+     sendOk(c, seq, { gold: p.gold, earned, items: taken, replayed: false });
++    if(netaChanged)questRefresh(p,{push:true});
+   },
+   'eco.recycle.pick'(c, seq, d) {
+     const p = c.player;

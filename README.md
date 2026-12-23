@@ -71,8 +71,10 @@ git apply --check patches/storage-quiz-xp-public.patch
 git apply patches/storage-quiz-xp-public.patch
 git apply --check patches/collection-pet-release-public.patch
 git apply patches/collection-pet-release-public.patch
+git apply --check patches/neta-seed-rewards-public.patch
+git apply patches/neta-seed-rewards-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' '4a653bf79ee9db79ea025ba563e96f8c649846a3a593e11e3fec5c67d8378a6d' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' 'e2b55473dd0427d4414c9887d31d6cd859a7c28578c1452efa7db252fcc67822' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -108,6 +110,10 @@ python3 scripts/apply_fable_client_overlay.py --check
 python3 scripts/apply_fable_client_overlay.py
 python3 scripts/apply_turtle_manifest_overlay.py --check
 python3 scripts/apply_turtle_manifest_overlay.py
+python3 scripts/apply_neta_seed_client_overlay.py --check
+python3 scripts/apply_neta_seed_client_overlay.py
+python3 scripts/apply_neta_manifest_overlay.py --check
+python3 scripts/apply_neta_manifest_overlay.py
 ```
 
 The client overlay is idempotent, validates the expected baseline/result SHA256 of the native TsWorld bundle, verifies the two tracked native artwork files against their manifest hashes, and refuses conflicting manifest records or unrelated bundles. The intermediate pet client SHA256 is `0195de8f903259a073895b86be486b894389db9c85f6f9fe1354a3d346f71cf5`. The separately verified three-block tutorial client overlay must follow it; the final client SHA256 is `b0fb33c301a485b8c46e3421231e48dfbfc809ad0b00c3b1aa4df57560c6e211`. The tutorial overlay is idempotent and refuses a different client build. The public manifest is supplemented with two artwork rows; it may differ from the full live manifest due to previously restored source overlays. The source manifest checksums describe the checked-in baseline before these documented patches. All server patches were applied in sequence and syntax checked in an isolated public checkout; the client overlay was tested against the original public bundle and a scoped manifest copy. This is not a live account/player backup.
@@ -149,3 +155,8 @@ Native custom turtle 1300 is included with its approved walk artwork, pet catalo
 The continuous-idle sandworm refinement changes only the species-3050 stationary (non-action, non-walking) native animation dispatch in both Avatar variants: five exact insertions each. It plays the existing native stand frames continuously rather than dispatching a random idle gesture, preserving native artwork, other pet behavior and walking/action selection. Run after the approved sandworm Avatar artwork revision overlay. Both output checksums and syntax/idempotence were verified against the live release. No full Avatar bundle is published.
 
 The leadership HUD display-only overlay uses the native field width and compact numeric formatting for large leadership values, with a native hover/touch tooltip for the full value. Both current UIScene variants are patched from exact reviewed prior hashes using three bounded edits each. Original leadership value, panel artwork, backend behavior and all player state remain unchanged. Apply after the earlier UI overlays. Both final hashes, syntax, and idempotence were verified; no full UIScene bundle or account data is published.
+
+## Neta nursery, seed ownership and native side missions
+The approved native resident Neta (17038; native sprite 121_Neta_Alala) and nursery room 119, final motion, room layers, static map/room references, six gardening side missions 73314–73319, resident profile/directory and corrected public Garden FAQ are included directly. The active release reports 104 rooms and 323 quests, preserving the preceding mission catalog. The public server patch adds the verified native house seed inventory/reward flow and garden quest progress, scoped to the approved six tasks, with owner/eligibility/room requirements, request idempotence and rollback handling. This patch was applied to the prior sanitized public server and syntax checked; the resulting public source hash above intentionally differs from the live server's approved private-source hash (retained prior sanitization). No full production server, real account records, private settings or database data is included.
+
+After prior public client overlays, apply the exact five-bundle seed/nursery UI and wire overlay, covering the schema source, both TsWorld builds and both WorldScene builds. The three tracked primary public builds are required; two alternatives are optional if absent. All five exact before/after public bundle hashes were reproduced from scoped preimages, node syntax and idempotence passed. The native room/NPC manifest overlay checks exact tracked bytes and recorded hash algorithm (new room rows use raw SHA1 while NPC rows use Git-object SHA1), updates exactly 18 approved rows in native order; it reproduced the exact live manifest SHA256 `54375e1c4302535aaa42727e34c88b3cdae0141a63a30208bae66220fce24dba` from its exact prior live manifest. No whole client bundles or full manifest added to public repository. The earlier worm and leadership HUD overlays remain in their existing restore order. Garden FAQ linked to approved native resident profile and does not change gameplay.
