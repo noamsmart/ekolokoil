@@ -1,0 +1,94 @@
+--- a/services/game/server.mjs
++++ b/services/game/server.mjs
+@@ -2170,7 +2170,7 @@
+   p.dirty = true;
+   questNpcRoom(p, roomId);
+ }
+-function leaveRoom(p, how, to) {
++function leaveRoom(p, how, to, wasInTutorial) {
+   if (p.throwToken) { const ts = THROW_LIVE.get(p.throwToken) || throwLoad(p.throwToken, p.playerId); if (ts) { if (ts.out && ts.balls) throwRefundBalls(ts); throwCleanup(ts); } p.throwToken = null; } // FIX(2026-12-20 alan fixround1, bingame): leaving/disconnect refunds unthrown items
+   const from = p.roomId;
+   if (!from) return null;
+@@ -2180,7 +2180,14 @@
+   const frame = { t: 'ev.player.left', d: { playerId: p.playerId } };
+   if (how) frame.how = how;
+   if (to != null) frame.to = String(to);
+-  broadcastVisible(from, p, frame);
++  if (typeof wasInTutorial === 'boolean') {
++    // A durable tutorial completion has already flipped the stored flag.
++    // Deliver this departure to exactly the peers who saw the old tutorial presence.
++    for (const q of roomSet(from)) {
++      if (q === p || !q.conn) continue;
++      if (p.isAgent || q.isAgent || inTutorial(q) === wasInTutorial) sendFrame(q.conn, frame);
++    }
++  } else broadcastVisible(from, p, frame);
+   return from;
+ }
+ 
+@@ -2499,19 +2506,37 @@
+   'tutorial.complete'(c, seq) {
+     const p = c.player;
+     const replayed = !!p.tutorialDone;
+-    const items = [];
+-    if (!replayed && !p.bag.some((b) => Number(b.itemId) === 1212)) {
+-      // מתנת ההדרכה: מכנסי היפי שמחים (1212) — נשמרים בתיק, והלקוח מוסיף אותם לרשימת inventory.setItem
+-      const gift = addItemById(p, 1212, 0);
+-      if (gift) items.push({ id: 1212, slot: gift.slotId, days: 0 });
+-    }
+-    // Complete the transition promised by the native tutorial: normal home room,
+-    // normal room art and normal quest journal. Leave the old room *before*
+-    // changing tutorial visibility so only the old tutorial peers see departure.
+     const previousRoom = p.roomId ? String(p.roomId) : null;
+     const returnHome = !replayed && previousRoom !== HOME_ROOM && !!roomDef(HOME_ROOM);
+-    if (returnHome && previousRoom) leaveRoom(p, 'teleport', HOME_ROOM);
+-    p.tutorialDone = true; p.tutorialStep = 30; p.dirty = true;
++    const items = [];
++    // Prepare only the durable fields changed by completion. addItemById only
++    // appends to the bag and changes nextSlot; retain existing item objects.
++    // Keep the real player and room membership intact until the save succeeds.
++    const draft = { ...p, bag: [...(p.bag || [])], tutorialDone: true, tutorialStep: 30, dirty: true };
++    if (!replayed && !draft.bag.some((b) => Number(b.itemId) === 1212)) {
++      const gift = addItemById(draft, 1212, 0);
++      if (gift) items.push({ id: 1212, slot: gift.slotId, days: 0 });
++    }
++    // persist() stores coordinates but not room membership. Match enterRoom's
++    // normal home spawn coordinates in the durable row before publishing any move.
++    if (returnHome && ROOMS[HOME_ROOM]?.spawn) {
++      draft.x = ROOMS[HOME_ROOM].spawn[0];
++      draft.y = ROOMS[HOME_ROOM].spawn[1];
++    }
++    if (!persist(draft)) return sendErr(c, seq, 'SERVER_ERROR');
++
++    // Commit the exact durable fields before running room cleanup: a throw
++    // refund may itself call persist(p), and must never rewrite the old flag.
++    // Keep bag identity just as addItemById did in the old handler.
++    if (items.length) {
++      p.bag.push(...draft.bag.slice(p.bag.length));
++      p.nextSlot = draft.nextSlot;
++    }
++    p.tutorialDone = true; p.tutorialStep = 30; p.dirty = false;
++    if (returnHome) { p.x = draft.x; p.y = draft.y; }
++    // The observable old tutorial visibility is retained for this departure,
++    // even though durable flags are already committed.
++    if (returnHome && previousRoom) leaveRoom(p, 'teleport', HOME_ROOM, true);
+     if (returnHome) {
+       enterRoom(p, HOME_ROOM);
+       const joined = { t: 'ev.player.joined', d: playerView(p), how: 'teleport' };
+@@ -2520,14 +2545,12 @@
+       broadcastPet(p);
+       recycleNotifyRoom(HOME_ROOM, p);
+     } else if (!replayed) resyncPresence(p, true);
+-    persist(p);
++    // Core completion was saved above. Room-entry side effects remain dirty for
++    // the existing save loop (questNpcRoom may independently persist progress).
+     sendOk(c, seq, { gold: p.gold | 0, item: null, items, replayed });
+     // Existing native ev.room.moved adapter performs the real normal room load,
+-    // even for a short tutorial completed in the home room. Do not re-teleport
+-    // a completed player on a later repeat request.
++    // including short onboarding already at home. Replay never re-teleports.
+     if (!replayed && p.roomId) sendFrame(c, { t: 'ev.room.moved', d: { room: snapshot(p.roomId, p), reason: 'game' } });
+-    // The client tutorial helper cached only onboarding quests at login; publish
+-    // the full current strict-wire journal immediately, also on safe replay.
+     sendFrame(c, { t: 'ev.quest.tasks', d: { tasks: questTasksFor(p) } });
+   },
+   'tutorial.audit'(c, seq) { sendOk(c, seq, {}); },

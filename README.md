@@ -73,8 +73,10 @@ git apply --check patches/collection-pet-release-public.patch
 git apply patches/collection-pet-release-public.patch
 git apply --check patches/neta-seed-rewards-public.patch
 git apply patches/neta-seed-rewards-public.patch
+git apply --check patches/tutorial-durable-public.patch
+git apply patches/tutorial-durable-public.patch
 node --check services/game/server.mjs
-printf '%s  %s\n' 'e2b55473dd0427d4414c9887d31d6cd859a7c28578c1452efa7db252fcc67822' 'services/game/server.mjs' | sha256sum --check
+printf '%s  %s\n' '4adbac3193c203373e10c4b18ad812a61423c42cb218ccbbc1039578bca66023' 'services/game/server.mjs' | sha256sum --check
 
 # After restoring the checksummed assets, update the exact public client callback
 # and the two new native pet-art entries without replacing the full asset manifest.
@@ -165,3 +167,6 @@ After prior public client overlays, apply the exact five-bundle seed/nursery UI 
 
 ## Mobile tutorial parity
 After the Neta client overlay, the optional alternate mobile TsWorld build receives ten bounded exact edits for authoritative tutorial completion handoff and stale speculative door invalidation. The primary desktop bundle, server, seed inventory and quest rules are unchanged. The script accepts only the previous verified mobile SHA256 `cdd081243f43c6b2451ab4da3afcf0bd6e090821979f495fa3a32b952c89eb4f` or final `dcb3a3e4fc18d08a4a540f376327ebf4ace3da4014acf141d552fa68688c83db`. If the alternate build is absent from the public asset archive, the script skips it; if supplied, conflicting bytes fail closed. Native dispatch, checksum, node syntax and idempotence were verified against the approved live release. No complete alternative bundle was added to this public repo.
+
+## Durable tutorial completion
+The final scoped server patch applies after the Neta seed-rewards patch. It prepares the completion flag, gift and home spawn coordinates in a detached draft, requires successful durable persistence before changing actual room presence or inventory, preserves old tutorial departure visibility, and makes a failed save return an error without publishing movement/reward. Successful replay does not repeat the reward or teleport. The four exact approved live diff hunks matched the prior sanitized public server uniquely and produce the public adapted checksum above; the verified live server SHA256 is `6cbd4890ad0449ecae0121ee78a30e5bda8d03dd34ad1ec68185d6abd21b067c`. The two hashes differ because previous public sanitization is preserved. The live release passed failure/retry/replay, SQLite rollback and normal room movement tests; public adaptation passed complete ordered patch application and Node syntax checks. No complete production server, account data, database or private settings are published.
