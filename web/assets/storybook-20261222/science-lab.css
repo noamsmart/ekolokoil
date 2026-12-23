@@ -10,3 +10,87 @@
 @media(max-width:980px){.science-guide .wide-nav .site-nav{order:3;width:100%}.science-guide .wide-nav .nav-wrap{flex-wrap:wrap}.science-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:1fr}.lesson-copy{padding:.1rem .35rem}.science-quiz .quiz-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.science-nav{gap:.5rem}.science-nav a{grid-template-columns:2.25rem 1fr;padding:.55rem;gap:.1rem .4rem}.topic-mark{width:2.25rem;height:2.25rem;font-size:1.4rem}.science-nav strong{font-size:.95rem}.science-nav small{font-size:.75rem}.science-scene{height:12.2rem;min-height:12.2rem;padding-top:1.8rem}.scene-tag{font-size:.72rem}.science-scene figure img{height:130px}.lesson-title h2{font-size:1.4rem}.guide-avatar{width:3.5rem;height:3.5rem}.lesson-num{width:2.2rem;height:2.2rem;font-size:1.15rem}.experiment{padding:.75rem}.lesson-copy h3{font-size:1.15rem}.lesson-copy p{font-size:.97rem}.cycle-buttons,.presets,.plant-toggles{gap:.4rem}.cycle-buttons button,.presets button,.plant-toggles button{font-size:.86rem;padding:.5rem .6rem}.quiz-guide img{height:100px}.science-guide .wide-nav .wood{font-size:.8rem;padding:.45rem .55rem}.science-hero .hero-copy{padding:1rem}.science-hero .hero-copy p{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms!important;transition:none!important;scroll-behavior:auto!important}}
+/* Original native backgrounds; scientific overlays remain dedicated educational diagrams. */
+.science-lesson{background:linear-gradient(180deg,#eff5cb,#faf0cc);border:2px solid #9da45c;box-shadow:0 4px #879a4d55}
+.lesson-title{background:#e3ebb799;border-radius:.85rem;padding:.65rem 1rem;border-bottom:1px solid #a5ac66}
+.experiment{background:linear-gradient(#f8edcb,#fffae8);border:2px solid #968251;box-shadow:0 4px 0 #a59261, inset 0 1px 0 #fff9e7}
+.experiment h3{color:#654721;padding:.25rem 0}
+.water-figure,.plant-figure{position:relative;border:3px solid #788947;box-shadow:0 3px #556a37,inset 0 1px 4px #36482c80;border-radius:.75rem;overflow:hidden;isolation:isolate;background-color:#9be0db;background-size:cover;background-position:center}
+.water-figure{background-image:url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/5/bg_a.webp')}.plant-figure{background-image:url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/9/bg_a.webp')}
+.water-figure svg,.plant-figure svg{border:0;border-radius:0;background:transparent!important;filter:drop-shadow(0 1px 1px #254b2c6b)}
+.water-figure svg>circle,.water-figure svg>path:first-of-type{filter:drop-shadow(0 0 5px #fff8d2)}
+.water-stage path{stroke-width:4;paint-order:stroke;filter:drop-shadow(0 1px 1px white)}
+.water-figure[data-step="1"] [data-visual="1"] ellipse{animation:condense 2s ease-in-out infinite}
+@keyframes condense{50%{stroke-dashoffset:12;opacity:.7}}
+.plant-extra{transform-box:fill-box;transform-origin:center bottom;transition:opacity .4s,transform .4s;transform:scale(.92)}
+.plant-figure[data-ready="true"] .plant-extra{transform:scale(1)}
+.plant-figure[data-ready="true"] .plant-extra path{animation:leaf-sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes leaf-sway{50%{transform:rotate(1.6deg)}}
+.light-display{height:12.5rem;background:linear-gradient(#101e33aa,#101e33aa),url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/305/bg_a.webp') center/cover;border:3px solid #686554;box-shadow:inset 0 2px 6px #102030,0 3px #937b4e}
+.light-display>.beam{border-radius:0;clip-path:polygon(0 0,100% 36%,100% 64%,0 100%);width:46%;height:5rem;top:1.9rem;z-index:0;transition:opacity .15s;filter:blur(2px)}
+.light-display>.beam:nth-child(1){left:0;right:auto;transform:rotate(20deg);background:linear-gradient(90deg,#ff3636,#f007)}
+.light-display>.beam:nth-child(2){right:0;left:auto;transform:scaleX(-1) rotate(20deg);background:linear-gradient(90deg,#4aff4a,#0f07)}
+.light-display>.beam:nth-child(3){top:0;left:27%;transform:rotate(90deg);background:linear-gradient(90deg,#567dff,#00f7)}
+.lamp{position:absolute;width:2.2rem;height:2.5rem;border:3px solid #453e34;border-radius:.55rem;box-shadow:0 2px 2px #1c252d;background:linear-gradient(#d2c9a6,#7b7e78);z-index:1}
+.lamp:after{content:"";position:absolute;inset:.25rem;border:2px solid #49483d;border-radius:.25rem;background:var(--lamp);box-shadow:inset 0 0 5px #fff8}
+.lamp-red{--lamp:#f04145;left:.2rem;top:3.1rem;transform:rotate(22deg)}.lamp-green{--lamp:#73c244;right:.2rem;top:3.1rem;transform:rotate(-22deg)}.lamp-blue{--lamp:#4c77da;top:0;left:calc(50% - 1.1rem);transform:rotate(90deg)}
+.light-output{position:relative;z-index:2;width:5.5rem;height:5.5rem;margin-top:.8rem;border:5px solid #d7c89b;box-shadow:0 0 24px #fff9}
+.light-display b{z-index:3;bottom:.4rem;background:#3b3829df;border:1px solid #bca777;color:#fdf5d4}
+.gravity-lanes{gap:.65rem;direction:rtl}
+.lane{height:16rem;border:3px solid #73874a;border-radius:.7rem;box-shadow:0 3px #556b3e;background:url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/9/bg_a.webp') center/cover}
+.lane.moon{background:url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/301/bg_a.webp') center/cover;border-color:#807754;box-shadow:0 3px #6e6653}
+.lane>span{z-index:3;background:linear-gradient(#f9e9b7,#e3bf77);color:#594124;border:2px solid #8f6f37;box-shadow:0 2px #8f6f37;padding:.15rem .4rem;margin:.35rem .15rem;font-size:.86rem}
+.lane-time{position:absolute;top:2.7rem;z-index:3;border:1px solid #685f38;background:#fff5d9ee;border-radius:.4rem;padding:.15rem .35rem;font-size:.77rem;color:#453e28;direction:rtl}.lane-time b{font:700 .9rem Arial;direction:ltr}
+.drop-track{top:4.35rem;bottom:1.5rem;border-inline:1px dashed #fff9d9aa;width:34px;left:calc(50% - 17px);z-index:2;filter:drop-shadow(0 1px 1px #423b2f80)}
+.height-line{position:absolute;top:0;left:50%;height:100%;border-left:1px dashed #fff5c8bb}.height-line:before,.height-line:after{content:"";width:15px;position:absolute;left:-7px;border-top:2px solid #fff5c8}.height-line:before{top:0}.height-line:after{bottom:0}
+.fall-ball{width:26px;height:26px;top:0;left:3px;border:2px solid #67491f;background:radial-gradient(circle at 34% 27%,#fff5bb,#ffc951 36%,#d68629 75%);box-shadow:inset -3px -3px 0 #9a55161f,1px 2px 2px #46361966}
+.ground-shadow{position:absolute;bottom:1.38rem;left:calc(50% - 18px);border-radius:50%;width:36px;height:10px;background:#2a3025;opacity:calc(.15 + .35 * var(--progress,0));transform:scaleX(calc(.65 + .35 * var(--progress,0)));z-index:1}
+.ground{height:1.45rem;background:#6e9548dd;border-top:2px solid #d6e4ab;color:#fff9df;font-size:.69rem;font-weight:700;padding:.05rem;z-index:3}.moon .ground{background:#a99d79e6;border-color:#e2d1a7;color:#483d27}
+.lane[data-landed="true"] .lane-time{background:#e1f0ac;border-color:#7c9853}
+@media(max-width:680px){.lane{height:14.7rem}.lane>span{font-size:.73rem;padding:.15rem .3rem}.gravity-lanes{gap:.45rem}.light-display{height:11.2rem}.lesson-title{padding:.5rem}.science-lesson .experiment{padding:.65rem}}
+@media(prefers-reduced-motion:reduce){.science-guide *,.science-guide *::before,.science-guide *::after{animation:none!important;transition:none!important}}
+
+/* Page-specific classic website science content; shared header and frame provided by classic.css. */
+.classic-science .education-intro .hero-copy p{max-width:100%}.education-guide .education-guide-img{display:block;width:100%;height:182px;object-fit:contain;object-position:bottom}
+.classic-science .education-main{min-width:0}.classic-science .section{margin:22px 0 0;padding:0}
+.classic-science .side-nav a[aria-current=true]{border:12px solid transparent;border-image:var(--gold) 17 fill stretch;color:#68400d;padding:0}
+.experiment-picker{padding:20px 0 14px;border-bottom:1px solid #b9c98c}.experiment-picker p{font-size:15px;margin:0 0 10px;color:#496447}
+.science-props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.science-props .room-hotspot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;color:#315c2e;min-width:0;min-height:112px;padding:5px 1px;transition:filter .15s}
+.science-props .room-hotspot[aria-current=true]{color:#a45b11;text-decoration:underline;text-underline-offset:4px}
+.science-props .room-hotspot:hover{filter:brightness(1.08)}
+.object-art{width:100%;height:92px;display:flex;justify-content:center;align-items:flex-end;position:relative;min-width:0}
+.object-art img{display:block;max-width:100%;width:90%;height:100%;object-fit:contain;object-position:center bottom}.object-art.lake-art{background:url('/content/f269c76d1a788e3d5820c6b5822ffbcf816aabe92eff33a5d40e2207da509ff3/art/rooms/5/bg_a.webp') 43% 65%/250% auto no-repeat;border:1px solid #8ba85a;border-radius:.5rem;max-width:108px;max-height:75px;margin-bottom:6px}
+.object-art.table-prop .table-glow{position:absolute;inset:0;margin:auto;opacity:0;animation:classic-table-glow 3s steps(1,end) infinite}.object-art.table-prop .table-glow2{animation-delay:1.4s}
+@keyframes classic-table-glow{0%,100%{opacity:0}40%,70%{opacity:1}}
+.object-name{font:700 16px/1.25 EkoRound,EkoArial;min-height:35px;display:grid;place-items:center;text-align:center;padding-top:4px}
+.classic-science .science-lesson{background:none!important;border:0!important;box-shadow:none!important;scroll-margin-top:14px}
+.classic-science .lesson-title{background:none!important;border:0!important;border-bottom:1px solid #b9c98c!important;border-radius:0;margin:0 0 12px;padding:0 0 8px;gap:8px}
+.classic-science .lesson-title h2{font:700 27px/1.2 EkoRound,EkoArial;color:#285b36;margin:0}.classic-science .lesson-title p{font-size:15px;color:#53724b}
+.classic-science .lesson-num{width:31px;height:31px;box-shadow:none;background:#f5d77f;border:1px solid #b08a3c;font-size:18px;color:#714c13}
+.classic-science .guide-avatar{height:62px;width:59px;margin-inline-start:auto}.classic-science .back-room{font-size:13px;white-space:nowrap}
+.classic-science .lesson-grid{display:block}.classic-science .lesson-copy{padding:0 0 12px;max-width:70ch}.classic-science .lesson-copy h3{font:700 21px/1.3 EkoRound,EkoArial;color:#315c2e;margin:7px 0}
+.classic-science .lesson-copy p{font:16px/1.65 EkoArial;color:#36543b;margin:6px 0 10px}.classic-science .fact-label{background:transparent;border:0;padding:0;color:#b57022;font:700 14px EkoRound,EkoArial}
+.classic-science .think{background:#f9efbc;border:1px solid #d5bf75;border-radius:6px;padding:9px 12px;color:#624e27;font-size:15px}
+.classic-science .experiment{background:none!important;border:0!important;box-shadow:none!important;padding:0 !important}.classic-science .experiment h3{font:700 23px EkoRound,EkoArial;color:#285b36;margin:8px 0 6px}.classic-science .mini-note{font-size:14px;line-height:1.45;color:#53724b}
+.classic-science .experiment .water-figure,.classic-science .experiment .plant-figure,.classic-science .experiment .light-display{max-width:100%;border:1px solid #88a65a;box-shadow:none}
+.classic-science .light-display{height:15rem}.classic-science .gravity-lanes{gap:10px}.classic-science .lane{height:17rem;border:1px solid #8ba85a;box-shadow:none;border-radius:8px}
+.classic-science .lab-status{font-size:15px;line-height:1.55;border:1px solid #abc07f;border-radius:6px;background:#eef3c9;color:#345b2c;min-height:0}
+.classic-science .cycle-buttons button,.classic-science .presets button,.classic-science .plant-toggles button,.classic-science .start-drop,.classic-science .quiz-options button{border:11px solid transparent;border-image:var(--gold) 17 fill stretch;background:none;color:#68400d;text-shadow:none;box-shadow:none;border-radius:0;min-height:44px;padding:0 5px;font:700 15px EkoRound,EkoArial}
+.classic-science .cycle-buttons button[aria-pressed=true],.classic-science .plant-toggles button[aria-pressed=true],.classic-science .quiz-options button.is-right{border-image:url('/assets/storybook-20261222/science-explore-green.png') 22 fill stretch;color:#fff;text-shadow:0 1px #416c19}
+.classic-science .science-quiz,.classic-science .sources{border-top:1px solid #b9c98c;padding-top:18px;background:none}
+.classic-science .science-quiz .quiz-grid{display:grid;grid-template-columns:1fr minmax(110px,.35fr);gap:13px}
+.classic-science .quiz-board,.classic-science .quiz-guide{background:#f8f8dc;border:1px solid #b1c68d;border-radius:7px;box-shadow:none;color:#315c2e}
+.classic-science .quiz-guide{flex-direction:column;align-items:center;padding:12px 7px}.classic-science .quiz-guide img{height:108px;width:100%;object-fit:contain}
+.classic-science .quiz-guide h3,.classic-science .quiz-guide strong{font:700 17px EkoRound,EkoArial}
+.classic-science .sources h2{font:700 23px EkoRound,EkoArial;color:#315c2e}.classic-science .sources li,.classic-science .sources p{font:14px/1.5 EkoArial;color:#375a3c}
+.classic-science.motion-paused *, .classic-science.motion-paused *::before,.classic-science.motion-paused *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:1150px){.education-guide .education-guide-img{height:155px}}
+@media(max-width:820px){.classic-science .education-main{grid-row:3}.classic-science .side-nav{grid-row:2}.classic-science .parchment{gap:20px}.education-guide .education-guide-img{height:144px}.classic-science .science-quiz .quiz-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.education-guide .education-guide-img{height:112px}.science-props{gap:6px}.object-art{height:64px}.object-name{font-size:13px}.object-art.lake-art{max-height:60px}.classic-science .lesson-title h2{font-size:22px}.classic-science .guide-avatar{height:45px;width:43px}.classic-science .back-room{font-size:11px}.classic-science .lane{height:14.5rem}.classic-science .light-display{height:11rem}.classic-science .lesson-copy p{font-size:15px}.classic-science .cycle-buttons button,.classic-science .presets button,.classic-science .plant-toggles button{font-size:13px;border-width:8px}.classic-science .science-quiz .quiz-guide{flex-direction:row}}
+
+/* Balloon stays above the original guide artwork, never over the characters’ faces. */
+.classic-science .education-guide{padding-top:76px;min-height:258px}
+@media(max-width:1150px){.classic-science .education-guide{min-height:232px}}
+@media(max-width:820px){.classic-science .education-guide{min-height:217px;padding-top:69px}}
+@media(max-width:500px){.classic-science .education-guide{height:172px;min-height:172px;padding-top:54px}.classic-science .education-guide-img{height:108px}}

@@ -1294,6 +1294,32 @@
           "itemId": 0,
           "playerLevel": 1,
           "pioneerPoints": 0
+        },
+        {
+          "id": 1300,
+          "typeLevel": 1,
+          "maxAge": 18,
+          "price": 450,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
         }
       ]
     },
@@ -2591,6 +2617,32 @@
           "itemId": 0,
           "playerLevel": 1,
           "pioneerPoints": 0
+        },
+        {
+          "id": 1300,
+          "typeLevel": 1,
+          "maxAge": 18,
+          "price": 450,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
         }
       ]
     },
@@ -3569,6 +3621,32 @@
             },
             {
               "id": 10,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
+        },
+        {
+          "id": 1300,
+          "typeLevel": 1,
+          "maxAge": 18,
+          "price": 450,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 6,
               "price": 50
             }
           ],
@@ -4595,6 +4673,32 @@
           "itemId": 0,
           "playerLevel": 1,
           "pioneerPoints": 0
+        },
+        {
+          "id": 1300,
+          "typeLevel": 1,
+          "maxAge": 18,
+          "price": 450,
+          "quizId": 0,
+          "foodGroup": 1,
+          "foods": [
+            {
+              "id": 15,
+              "price": 50
+            },
+            {
+              "id": 20,
+              "price": 50
+            },
+            {
+              "id": 6,
+              "price": 50
+            }
+          ],
+          "cleanPrice": 15,
+          "itemId": 0,
+          "playerLevel": 1,
+          "pioneerPoints": 0
         }
       ]
     },
@@ -4949,5 +5053,5 @@
   "needTickMinutes": 120,
   "enabled": true,
   "gamePrice": 15,
-  "hash": "e86458e3e3ca33f5"
+  "hash": "a695d106eaf5c9df"
 }

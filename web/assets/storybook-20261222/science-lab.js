@@ -1,6 +1,15 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id), all=(q)=>Array.from(document.querySelectorAll(q));
+const topics=["water","light","plants","gravity"];
+function topicView(id){
+ if(!topics.includes(id))return;
+ topics.forEach(k=>{$(k).hidden=k!==id;});
+ all("[data-topic]").forEach(x=>x.dataset.topic===id?x.setAttribute("aria-current","true"):x.removeAttribute("aria-current"));
+}
+all("[data-topic]").forEach(a=>a.addEventListener("click",()=>topicView(a.dataset.topic)));
+window.addEventListener("hashchange",()=>topicView(location.hash.slice(1)));
+topicView(topics.includes(location.hash.slice(1))?location.hash.slice(1):"water");
 const water=[
  "התאדות: חום השמש גורם למים נוזליים להפוך לאדי מים בלתי נראים. החצים מסמנים את התהליך.",
  "התעבות: כשהאוויר מתקרר, אדי מים יכולים להפוך לטיפות מים זעירות או לגבישי קרח, וכך נוצרים עננים.",
@@ -42,6 +51,8 @@ function drawFall(t){
  [earth,moon].forEach((el,i)=>{
   const distance=Math.min(heights,.5*gs[i]*t*t), track=el.parentElement, pixels=Math.max(0,track.clientHeight-el.offsetHeight);
   el.style.setProperty("--fall",(pixels*distance/heights)+"px");
+  const lane=el.closest(".lane"); lane.style.setProperty("--progress",String(distance/heights));lane.dataset.landed=String(t>=times[i]);
+  $(i===0?"earth-time":"moon-time").textContent=Math.min(t,times[i]).toFixed(2);
  });
 }
 function completeFall(){
@@ -50,9 +61,10 @@ function completeFall(){
 }
 gravityButton.addEventListener("click",()=>{
  cancelAnimationFrame(gravityFrame);drawFall(0);gravityButton.disabled=true;$("gravity-status").textContent="הכדורים משתחררים מאותו גובה…";
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){completeFall();return}
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("motion-paused")){completeFall();return}
  let start=null;
  function frame(now){
+  if(document.body.classList.contains("motion-paused")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){completeFall();return}
   if(start===null)start=now;const simulated=(now-start)/2500;
   drawFall(simulated);
   if(simulated<times[1])gravityFrame=requestAnimationFrame(frame);else completeFall();
